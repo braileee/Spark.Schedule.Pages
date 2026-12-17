@@ -68,8 +68,9 @@ footer a{margin:0 4px}
 <li><a href="#install">3. Installation</a></li>
 <li><a href="#uninstall">4. Uninstallation</a></li>
 <li><a href="#quickstart">5. Getting started (2 minutes)</a></li>
-<li><a href="#window">6. The Spark Schedules window</a>
+<li><a href="#window">6. The Spark Schedules palette and window</a>
  <ol>
+ <li><a href="#palette">Palette or window</a></li>
  <li><a href="#window-browser">Schedule list (left)</a></li>
  <li><a href="#window-toolbar">Toolbar</a></li>
  <li><a href="#window-grid">Schedule grid</a></li>
@@ -82,6 +83,7 @@ footer a{margin:0 4px}
  <li><a href="#tab-filter">Filter tab</a></li>
  <li><a href="#tab-sorting">Sorting/Grouping tab</a></li>
  <li><a href="#tab-formatting">Formatting tab</a></li>
+ <li><a href="#tab-units">Units tab</a></li>
  <li><a href="#tab-appearance">Appearance tab</a></li>
  </ol></li>
 <li><a href="#fieldkinds">8. Field kinds</a>
@@ -96,6 +98,7 @@ footer a{margin:0 4px}
 <li><a href="#functions">10. Function reference</a></li>
 <li><a href="#scope">11. Scope: all objects, selection, xrefs</a></li>
 <li><a href="#editing">12. Editing cells and writing back</a></li>
+<li><a href="#units">12a. Units</a></li>
 <li><a href="#tables">13. AutoCAD tables</a></li>
 <li><a href="#export">14. Excel and CSV export</a></li>
 <li><a href="#templates">15. Templates (import/export)</a></li>
@@ -172,8 +175,11 @@ footer a{margin:0 4px}
 <div class="tip">Select objects in the drawing first, then open the window; in the <em>Scope</em> tab use <em>Use current selection</em> to schedule exactly those objects.</div>
 <p>Remember to save your drawing: schedules are saved with it.</p>
 
-<h2 id="window">6. The Spark Schedules window</h2>
-<p>The window is modeless: it can stay open while you draw. It follows the colour theme of AutoCAD (light or dark). Its size and the width of the schedule list are remembered. When you switch to another drawing the window shows the schedules of that drawing.</p>
+<h2 id="window">6. The Spark Schedules palette and window</h2>
+<h3 id="palette">Palette or window</h3>
+<p>By default Spark Schedules opens as a <strong>dockable palette</strong> like Properties or Tool Palettes: dock it to the left, right, top or bottom of AutoCAD, float it or auto-hide it. AutoCAD remembers where you put it. If you prefer a normal window, click the <strong>Settings</strong> button (the sliders icon next to Search), choose <em>Regular window</em> and click <em>Switch now</em> (or just OK: the choice applies the next time you open Spark Schedules). The command <code>SPKSCHEDULES</code> shows the palette (or window) that is already open instead of opening a second one. Closing the palette only hides it; while it is hidden it does not follow the drawing and refreshes when you show it again.</p>
+<p>Everything described below is the same in both. <kbd>F1</kbd> opens this help from the palette, the window and every dialog. Dialogs opened from the palette are AutoCAD modal dialogs; while one is open the drawing window waits.</p>
+<p>The palette or window is modeless: it can stay open while you draw. It follows the colour theme of AutoCAD (light or dark). Its size and the width of the schedule list are remembered. When you switch to another drawing the window shows the schedules of that drawing.</p>
 
 <h3 id="window-browser">Schedule list (left)</h3>
 <p>Lists the schedules stored in the active drawing, each with the object types, the number of fields and the note <em>with xrefs</em> if reference files are included. Hover to see the details.</p>
@@ -200,6 +206,7 @@ footer a{margin:0 4px}
 <tr><td><strong>Update all tables</strong></td><td>Rebuilds the AutoCAD tables of every schedule (tables do not update by themselves).</td></tr>
 <tr><td><strong>Apply table edits</strong></td><td>Writes values you typed into this schedule's AutoCAD tables back to the objects.</td></tr>
 <tr><td><strong>Search</strong></td><td>Quick search: shows only rows that contain every word you type. The schedule itself is not changed.</td></tr>
+<tr><td><strong>Settings</strong></td><td>Palette or regular window, and the automatic update checkbox (see <a href="#palette">Palette or window</a>).</td></tr>
 </table>
 
 <h3 id="window-grid">Schedule grid</h3>
@@ -309,8 +316,13 @@ footer a{margin:0 4px}
 <tr><td>Digit grouping</td><td>Thousands separators.</td></tr>
 <tr><td>Show zero as blank</td><td>Zero values are shown as empty cells.</td></tr>
 </table>
+<h4>Units of a field</h4>
+<p>Fields that are a length, area, volume or angle have three more options (see <a href="#units">Units</a>): <em>Dimension</em> (Automatic, None, Length, Area, Volume, Angle; use it to declare that a property-set or calculated value is a length), <em>Unit</em> (<em>Use schedule setting</em> or a unit of that dimension) and <em>Show unit</em>: <em>Use schedule setting</em>, <em>None</em>, <em>In header</em> (<code>Length [m]</code>), <em>In values</em> (<code>12.50 m</code>) or <em>Header and values</em>. Fields without a dimension never show a unit.</p>
 <h4>Conditional formatting</h4>
 <p>Data cells of the field get a background colour when a condition holds; the first matching condition wins. Click <strong>Add condition</strong>, choose a field, an operator, a value, and a colour from the swatches or type <code>#RRGGBB</code>. <strong>Remove</strong> deletes a condition. The colours also appear in the AutoCAD table and in the Excel export.</p>
+
+<h3 id="tab-units">Units tab</h3>
+<p>Shows the units of the active drawing (insertion units, linear and angular display units) and sets the units the schedule shows: <em>Length</em>, <em>Area</em>, <em>Volume</em> and <em>Angle</em> (each <em>Drawing units</em> by default = no conversion), the <em>length style</em> (Decimal, Drawing units' own style, Engineering, Architectural, Fractional), the decimals, <em>Show unit</em> for all fields (new schedules: <em>In header</em>; schedules from earlier versions: <em>None</em>) and <em>If the drawing has no units</em> (treat it as a chosen unit). See <a href="#units">Units</a>.</p>
 
 <h3 id="tab-appearance">Appearance tab</h3>
 <table>
@@ -432,6 +444,18 @@ pi() * Radius ^ 2</pre>
 <p>Cells of a row whose objects have different values are editable too (typing a value sets it for all). Objects on <strong>locked layers</strong> are refused and reported.</p>
 <div class="warn">Writing back changes your drawing. Check the confirmation message and save the drawing afterwards.</div>
 
+<h2 id="units">12a. Units</h2>
+<p>Spark Schedules reads the units of the drawing (<code>INSUNITS</code>, <code>LUNITS</code>, <code>LUPREC</code>, <code>AUNITS</code>, <code>AUPREC</code>, <code>MEASUREMENT</code>) and shows them above the schedule (the tooltip has the details). Values are shown in the units of the drawing unless you choose others in the <em>Units</em> tab of Schedule Properties: for example a drawing in millimetres can show lengths in metres, areas in m&sup2; or hectares, volumes in litres and angles in radians, gradians or degrees-minutes-seconds. A field can override the schedule's unit in the Formatting tab. Only schedules convert: the drawing, the objects and the AutoCAD settings are never changed.</p>
+<ul>
+<li><strong>What is converted:</strong> lengths (Length, Radius, Width, Elevation, point coordinates, geometry length and extents, ...), areas, volumes, angles and dynamic block distance / area properties. Names the app does not know, attributes, property sets and XData are not converted unless you declare a dimension for the field. Calculated values are not converted; the dimension you give them only labels them.</li>
+<li><strong>When:</strong> conversion happens before formatting, so totals, minimum / maximum, grouping, sorting, formulas and percentages all work with the converted values, and filter values are typed in the shown unit. In a formula, a property reference such as <code>[Length]</code> is the converted value.</li>
+<li><strong>Showing the unit:</strong> per field and as a schedule default: in the header (<code>Length [m]</code>), in the values (<code>12.50 m</code>), both, or not at all. This applies to the grid, AutoCAD tables (insert and update) and exports. In Excel the numbers stay numbers: the unit goes into the header, and <em>In values</em> becomes a number format (<code>0.00 "m"</code>). Architectural, engineering and fractional values already contain their marks and get no extra symbol.</li>
+<li><strong>Symbols:</strong> mm, cm, dm, m, km, in, ft, yd, mi, ft (US survey); mm&sup2;, cm&sup2;, m&sup2;, ha, km&sup2;, in&sup2;, ft&sup2;, yd&sup2;, ac, mi&sup2;; mm&sup3;, cm&sup3;, l, m&sup3;, in&sup3;, ft&sup3;, yd&sup3;; &deg;, rad, gon.</li>
+<li><strong>Writing back:</strong> a value you type is converted back to the drawing unit. You may type it with or without the unit (<code>12,5 m&sup2;</code>, <code>250 mm</code>, <code>3'-6 1/2"</code>); without a unit it is taken in the unit shown. Typing a unit in a drawing without units is refused.</li>
+<li><strong>Drawings without units</strong> (<code>INSUNITS</code> = Unitless) cannot be converted: the schedule shows a warning and the values as they are. Choose <em>If the drawing has no units</em> in the Units tab to treat them as, for example, millimetres.</li>
+<li>Surveyor's units are not supported. Existing schedules keep their look until you change their units.</li>
+</ul>
+
 <h2 id="tables">13. AutoCAD tables</h2>
 <h3>Insert</h3>
 <p>Select a schedule and click <strong>Insert table...</strong>. The dialog <em>Insert as AutoCAD table</em> asks:</p>
@@ -485,7 +509,7 @@ pi() * Radius ^ 2</pre>
 <tr><td>Right-click</td><td>Context menu (copy, sort, hide, select, zoom)</td></tr>
 <tr><td><kbd>Esc</kbd> in a dialog</td><td>Close the dialog like Cancel</td></tr>
 <tr><td><kbd>Enter</kbd> in a dialog</td><td>Default button (OK / Insert)</td></tr>
-<tr><td><kbd>F1</kbd></td><td>Opens this help online (<a href="https://braileee.github.io/Spark.Schedule.Pages/help/">braileee.github.io/Spark.Schedule.Pages/help</a>) in the Schedules window and in every dialog, and while the command <code>SPKSCHEDULES</code> is active. Without a browser the copy installed with the app opens. The <em>Help</em> and <em>Privacy policy</em> links at the bottom of the Schedules window, the ribbon button <em>Help</em> and the command <code>SPKSCHEDULESHELP</code> do the same.</td></tr>
+<tr><td><kbd>F1</kbd></td><td>Opens this help online (<a href="https://braileee.github.io/Spark.Schedule.Pages/help/">braileee.github.io/Spark.Schedule.Pages/help</a>) in the Schedules palette, the Schedules window and in every dialog, and while the command <code>SPKSCHEDULES</code> is active. Without a browser the copy installed with the app opens. The <em>Help</em> and <em>Privacy policy</em> links at the bottom of the Schedules window, the ribbon button <em>Help</em> and the command <code>SPKSCHEDULESHELP</code> do the same.</td></tr>
 </table>
 
 <h2 id="troubleshooting">18. Troubleshooting</h2>
@@ -531,7 +555,7 @@ pi() * Radius ^ 2</pre>
 <h2 id="logs">20. Log files and settings</h2>
 <ul>
 <li>Log files: <code>%LocalAppData%\Spark\Logs</code> (prefix <em>Schedules</em>). They contain technical messages and errors only (no drawing contents), kept on your computer.</li>
-<li>Settings: <code>%LocalAppData%\Spark\Schedules\settings.json</code> (window size, last export and template folders, table options).</li>
+<li>Settings: <code>%LocalAppData%\Spark\Schedules\settings.json</code> (palette or window, window size, last export and template folders, table options).</li>
 <li>Update settings and state: <code>%LocalAppData%\Spark\Schedules\update.json</code>; downloaded installer: <code>%LocalAppData%\Spark\Schedules\Updates</code> (see <a href="#updates">Automatic updates</a>).</li>
 <li>Delete these folders at any time; they are created again when needed.</li>
 </ul>
