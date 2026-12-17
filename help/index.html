@@ -99,18 +99,20 @@ footer a{margin:0 4px}
 <li><a href="#scope">11. Scope: all objects, selection, xrefs</a></li>
 <li><a href="#editing">12. Editing cells and writing back</a></li>
 <li><a href="#units">12a. Units</a></li>
-<li><a href="#tables">13. AutoCAD tables</a></li>
-<li><a href="#export">14. Excel and CSV export</a></li>
-<li><a href="#templates">15. Templates (import/export)</a></li>
-<li><a href="#psets">16. Civil 3D property sets</a></li>
-<li><a href="#shortcuts">17. Keyboard shortcuts and mouse</a></li>
-<li><a href="#troubleshooting">18. Troubleshooting</a></li>
-<li><a href="#faq">19. FAQ</a></li>
-<li><a href="#logs">20. Log files and settings</a></li>
-<li><a href="#updates">21. Automatic updates</a></li>
-<li><a href="#support">22. Support</a></li>
-<li><a href="#privacy">23. Privacy</a></li>
-<li><a href="#history">24. Version history</a></li>
+<li><a href="#key-schedules">13. Key schedules</a></li>
+<li><a href="#preview">14. Geometry preview and highlighting</a></li>
+<li><a href="#tables">15. AutoCAD tables and table styles</a></li>
+<li><a href="#export">16. Excel and CSV export</a></li>
+<li><a href="#templates">17. Templates and settings (import/export)</a></li>
+<li><a href="#psets">18. Civil 3D property sets</a></li>
+<li><a href="#shortcuts">19. Keyboard shortcuts and mouse</a></li>
+<li><a href="#troubleshooting">20. Troubleshooting</a></li>
+<li><a href="#faq">21. FAQ</a></li>
+<li><a href="#logs">22. Log files and settings</a></li>
+<li><a href="#updates">23. Automatic updates</a></li>
+<li><a href="#support">24. Support</a></li>
+<li><a href="#privacy">25. Privacy</a></li>
+<li><a href="#history">26. Version history</a></li>
 </ol>
 </nav>
 <main>
@@ -123,8 +125,10 @@ footer a{margin:0 4px}
 <li><strong>Filters, sorting and grouping</strong> with headers, footers, blank lines and grand totals; totals, minimum and maximum per column.</li>
 <li><strong>Formatting</strong> of decimals, rounding, unit multiplier, prefix/suffix, digit grouping, alignment, column width and conditional colours.</li>
 <li><strong>Edit in the schedule.</strong> Change a value in a cell and it is written back to the objects of the row.</li>
-<li><strong>Output:</strong> Excel (<code>.xlsx</code>, <code>.xls</code>), CSV and text export; AutoCAD tables that you can update and edit.</li>
-<li><strong>Templates.</strong> Export schedules to a file and import them into other drawings.</li>
+<li><strong>Key schedules</strong> like Revit's schedule keys: give objects a key and show or write its values in schedules.</li>
+<li><strong>Preview and highlighting.</strong> A plan preview of the scheduled objects; click a row to highlight its objects in the drawing, double-click to select them.</li>
+<li><strong>Output:</strong> Excel (<code>.xlsx</code>, <code>.xls</code>) and CSV export with an export window; AutoCAD tables that follow your table style and update in place, also before saving or plotting (optional).</li>
+<li><strong>Templates and settings.</strong> Export schedules to a file and import them into other drawings, or take only the settings of a template into a schedule; export and import your own settings.</li>
 <li><strong>Civil 3D property sets</strong> (and those of other AEC verticals) appear automatically as fields.</li>
 <li>Schedules are stored <strong>inside the drawing</strong>. No drawing data is ever sent anywhere; the only network use is the optional, silent <a href="#updates">automatic update</a> (once a day at most, switch it off with a checkbox).</li>
 </ul>
@@ -170,7 +174,7 @@ footer a{margin:0 4px}
 <li>On the <strong>Formatting</strong> tab select the field <code>Geometry: Length</code> and set <em>Totals</em> to <em>Calculate totals</em>.</li>
 <li>On the <strong>Sorting/Grouping</strong> tab click <strong>Add level</strong>, choose <code>Layer</code>, tick <em>Footer</em> and, at the top, <em>Grand totals</em>. Untick <em>Itemize every instance</em> if you want one row per layer instead of one row per line.</li>
 <li>Click <strong>OK</strong>. The schedule is stored in the drawing and built.</li>
-<li>Click <strong>Insert table...</strong>, then <strong>Insert</strong>, and pick a point in the drawing: the schedule becomes an AutoCAD table. Or click <strong>Export...</strong> to save it as an Excel file.</li>
+<li>Click <strong>Insert table...</strong>, then <strong>Insert</strong>, and pick a point in the drawing: the schedule becomes an AutoCAD table. Or click <strong>Export...</strong> to save it as an Excel or CSV file.</li>
 </ol>
 <div class="tip">Select objects in the drawing first, then open the window; in the <em>Scope</em> tab use <em>Use current selection</em> to schedule exactly those objects.</div>
 <p>Remember to save your drawing: schedules are saved with it.</p>
@@ -192,6 +196,7 @@ footer a{margin:0 4px}
 <tr><td><strong>Import</strong></td><td>Adds schedules from template files to this drawing (see <a href="#templates">Templates</a>).</td></tr>
 <tr><td><strong>Export</strong></td><td>Saves the selected schedules as a template file. Use <kbd>Ctrl</kbd> or <kbd>Shift</kbd> to select several.</td></tr>
 </table>
+<p>Right-click a schedule for <em>Export as template...</em>, <em>Export settings of this schedule only...</em> and <em>Import settings into this schedule...</em> (see <a href="#templates">Templates and settings</a>). Below the schedules, the section <strong>Key schedules</strong> lists the key schedules with its own buttons (see <a href="#key-schedules">Key schedules</a>).</p>
 <p>Double-click a schedule to open its properties. Schedules are stored in the drawing when they are created or changed; save the drawing to keep them.</p>
 
 <h3 id="window-toolbar">Toolbar</h3>
@@ -199,14 +204,14 @@ footer a{margin:0 4px}
 <tr><th>Button</th><th>What it does</th></tr>
 <tr><td><strong>Refresh</strong></td><td>Reads the objects of the drawing again. The schedule does not refresh itself while you draw.</td></tr>
 <tr><td><strong>Properties...</strong></td><td>Opens <a href="#props">Schedule Properties</a>: fields, filter, sorting/grouping, formatting, appearance.</td></tr>
-<tr><td><strong>Export...</strong></td><td>Exports this schedule to Excel (<code>.xlsx</code> / <code>.xls</code>), CSV or tab separated text.</td></tr>
-<tr><td><strong>Export all</strong></td><td>Writes every schedule of the drawing into one workbook, one sheet each.</td></tr>
+<tr><td><strong>Export...</strong></td><td>Opens the export window (Excel, CSV or tab separated text; this schedule, the selected ones or all), then asks for the file name. Also for a key schedule. See <a href="#export">Excel and CSV export</a>.</td></tr>
+<tr><td><strong>Export all</strong></td><td>Opens the export window for every schedule of the drawing (key schedules included), by default one workbook with one sheet each. Available when the drawing has schedules or only key schedules.</td></tr>
 <tr><td><strong>Insert table...</strong></td><td>Inserts this schedule as AutoCAD table(s); you pick the upper left corner in the drawing.</td></tr>
-<tr><td><strong>Update tables</strong></td><td>Rebuilds the AutoCAD tables of this schedule from the current objects of the drawing.</td></tr>
-<tr><td><strong>Update all tables</strong></td><td>Rebuilds the AutoCAD tables of every schedule (tables do not update by themselves).</td></tr>
+<tr><td><strong>Update tables</strong></td><td>Rebuilds the AutoCAD tables of this schedule from the current objects of the drawing (see <a href="#tables">AutoCAD tables</a>).</td></tr>
+<tr><td><strong>Update all tables</strong></td><td>Rebuilds the AutoCAD tables of every schedule (tables update only when you ask, or before saving and plotting if you switch that on).</td></tr>
 <tr><td><strong>Apply table edits</strong></td><td>Writes values you typed into this schedule's AutoCAD tables back to the objects.</td></tr>
 <tr><td><strong>Search</strong></td><td>Quick search: shows only rows that contain every word you type. The schedule itself is not changed.</td></tr>
-<tr><td><strong>Settings</strong></td><td>Palette or regular window, and the automatic update checkbox (see <a href="#palette">Palette or window</a>).</td></tr>
+<tr><td><strong>Settings</strong></td><td>Palette or regular window, preview and highlighting, table update before saving, export and import of your settings, and the automatic update checkbox (see <a href="#palette">Palette or window</a>).</td></tr>
 </table>
 
 <h3 id="window-grid">Schedule grid</h3>
@@ -214,7 +219,7 @@ footer a{margin:0 4px}
 <li>A title band above the grid shows the schedule title (if enabled in <em>Appearance</em>).</li>
 <li>Group headers and footers are tinted and bold, the grand total is bold on the header colour, and rows can be striped. Cells with conditional formatting get their colour.</li>
 <li><strong>Black values can be edited</strong> (<kbd>F2</kbd> or double-click); <strong>grey values are calculated or read only</strong>. Hover over a grey cell to see the reason.</li>
-<li>Hover a row to see its tooltip; select rows to use <em>Zoom to</em> or <em>Select in drawing</em>.</li>
+<li>Hover a row to see its tooltip. Click a row to highlight its objects in the drawing; double-click selects them (see <a href="#preview">Geometry preview and highlighting</a>). A bar above the grid tells you when the AutoCAD tables of the schedule are out of date.</li>
 <li>Columns can be resized by dragging the header border; the width is remembered in the schedule.</li>
 </ul>
 <h4>Context menu (right-click)</h4>
@@ -224,6 +229,7 @@ footer a{margin:0 4px}
 <tr><td>Copy whole schedule</td><td>Copies all rows with the headings.</td></tr>
 <tr><td>Sort ascending / Sort descending</td><td>Sorts by the column under the pointer (changes the sorting of the schedule and stores it).</td></tr>
 <tr><td>Hide column</td><td>Hides the column (<em>Hidden field</em>); Schedule Properties &rarr; Formatting shows it again.</td></tr>
+<tr><td>Highlight in drawing</td><td>Highlights the objects of the selected rows in the drawing.</td></tr>
 <tr><td>Select in drawing</td><td>Selects the objects of the selected rows in the drawing.</td></tr>
 <tr><td>Zoom to</td><td>Zooms to the objects of the selected rows.</td></tr>
 </table>
@@ -232,7 +238,7 @@ footer a{margin:0 4px}
 <p>The status line tells what happened (for example <em>Ready.</em>, the number of objects changed, errors) and a summary line shows how many objects were read, how many passed the filters and how many rows the schedule has. Warnings and notes of the last operation appear in an expandable list below the grid.</p>
 <ul>
 <li><strong>Select in drawing</strong>: selects the objects of the selected rows in the drawing.</li>
-<li><strong>Zoom to</strong>: zooms to the objects of the selected rows (also: double-click a row).</li>
+<li><strong>Zoom to</strong>: zooms to the objects of the selected rows.</li>
 <li><strong>Help</strong> and <strong>Privacy policy</strong> links, and the checkbox <strong>Update automatically</strong> with a hint about the state of the update (see <a href="#updates">Automatic updates</a>).</li>
 </ul>
 
@@ -456,7 +462,40 @@ pi() * Radius ^ 2</pre>
 <li>Surveyor's units are not supported. Existing schedules keep their look until you change their units.</li>
 </ul>
 
-<h2 id="tables">13. AutoCAD tables</h2>
+<h2 id="key-schedules">13. Key schedules</h2>
+<p>A key schedule works like a Revit schedule key: a table whose rows are <strong>keys</strong> (for example "Type A", "Type B") and whose columns hold <strong>values</strong> (finish, fire rating, height ...). You give objects a key; ordinary schedules then show the key and its values.</p>
+<ol>
+<li>In the schedule list, under <strong>Key schedules</strong>, click <strong>New</strong>. Choose the key name (for example "Room style"), the object types that may get a key, and the columns (text, number, integer, yes / no; numbers can carry a unit).</li>
+<li>Click <strong>Add key</strong> and type the values into the grid (<kbd>F2</kbd>). Typing in the first column renames the key; objects keep it.</li>
+<li>Select a key row and click <strong>Assign to objects</strong>: the objects selected in the drawing get the key, or you pick them. <strong>Remove from objects</strong> takes the key away. <strong>Select objects</strong> selects the objects of the selected keys.</li>
+<li>In any ordinary schedule add the fields <strong>Key: &lt;key name&gt;</strong> and <strong>&lt;key name&gt;: &lt;column&gt;</strong> (Schedule Properties &gt; Fields). The first can be edited in the grid and changes the key of the object; the column fields are read only.</li>
+<li>Optional: a column can drive an object property (<strong>Writes to</strong> in the key schedule editor). Changing the value of a key, or giving an object a key, then writes the value into that property in the same undo step. Empty values are never written; objects on locked layers are skipped and reported.</li>
+</ol>
+<p>A key schedule can be exported (Excel, CSV; <strong>Export all</strong> includes it), inserted as an AutoCAD table and updated like any schedule, and it is part of the templates. The key assignment is stored in the objects (extended data, with ids, not names, so renaming a key never loses it); the key schedules are stored in the drawing. The <a href="#preview">preview</a> does not highlight key rows; <em>Select in drawing</em> and <em>Zoom to</em> on a key row use the objects that have the key.</p>
+
+<h2 id="preview">14. Geometry preview and highlighting</h2>
+<p>The <strong>Preview</strong> tab (next to the <strong>Schedule</strong> tab) shows a simplified plan view (the X / Y of the drawing) of the objects that are in the
+schedule: lines, polylines, arcs, circles, ellipses and splines as their outline, hatches by their boundary, block references by the curves of their block,
+points as small crosses; text, dimensions, solids, tables and Civil 3D or other custom objects as a box around them. Objects in layouts and
+objects inside blocks are not shown. The preview is for orientation, not for measuring.</p>
+<ul>
+<li><strong>Click a row</strong> of the schedule: the objects of the row are highlighted in the drawing and in the preview (several rows: <kbd>Ctrl</kbd> / <kbd>Shift</kbd> click).
+Up to 5 000 objects are highlighted at once. Objects of xrefs are shown in the preview but are not highlighted or selected in the drawing.</li>
+<li><strong>Double-click a row</strong>: the objects of the row are selected in the drawing (they become the current selection, as with the button <em>Select in drawing</em>). In a cell you can edit, a double-click keeps editing the cell.</li>
+<li><strong>Right-click</strong> (a row or a shape in the preview): <em>Highlight in drawing</em>, <em>Select in drawing</em>, <em>Zoom to</em>.</li>
+<li><strong>Preview</strong>: the mouse wheel zooms at the pointer, dragging (left or middle button) pans, a double-click on empty space fits everything, a click on a
+shape selects its row in the schedule (<kbd>Ctrl</kbd> adds), a double-click on a shape selects its objects in the drawing. Hover for the values of the row.
+Click into the preview once before using the wheel when Schedules is docked as a palette.</li>
+<li><strong>Settings</strong> (and the <em>Preview</em> box above the grid): show the preview or turn it off (then no geometry is read at all), show it beside the
+schedule instead of in its own tab, and switch the highlighting of selected rows in the drawing on or off. <em>Highlight in drawing</em> in the menu works in any case.</li>
+</ul>
+<p>The highlight is taken off when you select other rows, rebuild the schedule, switch the drawing or close Schedules. A <code>REGEN</code> or a command that redraws
+the drawing can remove it as well; select the row again.</p>
+<p>Reading the geometry never changes the drawing and runs in small steps while you keep working; with 20 000 objects the preview appears after a few seconds.
+The tab shows how many objects have a shape.</p>
+
+<h2 id="tables">15. AutoCAD tables and table styles</h2>
+<p><strong>Insert table...</strong> writes the schedule as AutoCAD table(s). Every table keeps a link to its schedule and the settings it was made with.</p>
 <h3>Insert</h3>
 <p>Select a schedule and click <strong>Insert table...</strong>. The dialog <em>Insert as AutoCAD table</em> asks:</p>
 <table>
@@ -470,49 +509,83 @@ pi() * Radius ^ 2</pre>
 <tr><td>Lock cells that cannot be written back (calculated values, totals, titles, headers)</td><td>Cells of writable properties stay editable.</td></tr>
 </table>
 <p>Click <strong>Insert</strong>, then pick the upper left corner in the drawing (<kbd>Esc</kbd> cancels). The window hides while you pick.</p>
+<h3>Where the look comes from</h3>
+<ul>
+<li><strong>The AutoCAD table style (recommended).</strong> Schedules writes only the content, the cell style of every row (<code>_TITLE</code>, <code>_HEADER</code>, <code>_DATA</code>) and the column widths.
+Text height, colours, margins, alignment and borders come from the table style: change them in <code>TABLESTYLE</code> and the tables follow.
+Fields you aligned to the centre or right keep that alignment; colours from conditional formats stay.</li>
+<li><strong>The schedule formatting.</strong> Text height, striped rows and field alignments of the schedule are written to the cells.</li>
+</ul>
+<h3>Spark cell styles</h3>
+<p>If the table style has the cell styles <code>Spark Group Header</code>, <code>Spark Group Footer</code>, <code>Spark Grand Total</code> and <code>Spark Blank</code>, group headers, group footers,
+the grand total and blank rows use them (otherwise the data cell style). Create them in <code>TABLESTYLE</code> (New cell style, exactly these names), or click
+<strong>Add Spark cell styles to this style</strong> in the table options. <strong>Create table style 'Spark Schedule'</strong> makes a complete style (title, shaded header, fine grid) with these cell styles.
+AutoCAD's programming interface cannot set colours, bold text or borders of a cell style it creates: finish them in <code>TABLESTYLE</code>.</p>
+<h3>Column widths</h3>
+<p>Automatic (from the content) or <strong>Keep the widths I set in AutoCAD</strong>: on update, columns whose field is still in the table keep their current width; new fields get an automatic width.</p>
 <h3>Update</h3>
-<p>The table keeps a link to its schedule. <strong>Update tables</strong> rebuilds it from the current objects with the stored options; <strong>Update all tables</strong> does it for every schedule. The same table object keeps its position, layer and style; rows and columns are adjusted and parts are added or erased when the number of rows changes. Tables do not update by themselves.</p>
+<p>The table keeps a link to its schedule, and the options it was made with are stored in the table. The same table object keeps its position, layer and table style; rows and columns are adjusted and parts are added or erased when the number of rows changes.</p>
+<ul>
+<li><strong>Update tables</strong> / <strong>Update all tables</strong> in the window rebuild the tables in place with the settings stored in each table.</li>
+<li>A bar above the grid tells you when tables of the selected schedule are out of date.</li>
+<li><strong>Table settings...</strong> changes the settings of tables already in the drawing (pick the table, change, it is rebuilt).</li>
+<li>The command <code>SPKSCHEDULESUPDATE</code> (ribbon: <em>Update tables</em>) rebuilds every out-of-date schedule table of the drawing without the window; tables with cells you typed over are skipped.</li>
+<li><strong>Settings &gt; Update schedule tables automatically before saving and plotting</strong> (off by default) does the same before <code>QSAVE</code>, <code>SAVE</code>, <code>SAVEAS</code>, <code>PLOT</code>, <code>PUBLISH</code> and <code>EXPORTPDF</code>.
+It is active in sessions where Schedules was opened (the add-in loads on demand), only changes tables whose content changed, and never stops saving or plotting. On very large drawings it can make saving slower.</li>
+</ul>
 <h3>Edit in the table and write back</h3>
 <p>You can type new values directly into table cells. <strong>Apply table edits</strong> reads the cells you changed, shows what will be written (<em>Write N edited value(s) to M object(s)?</em>) and writes them to the objects. Edits that cannot be written (for example calculated cells or xref objects) are skipped and listed in the notes.</p>
 <p>If you click <em>Update tables</em> while edited cells exist, you are asked whether to write them to the objects first: <em>Yes</em> = write, then update; <em>No</em> = update and discard the edits; <em>Cancel</em> = do nothing.</p>
 
-<h2 id="export">14. Excel and CSV export</h2>
-<p><strong>Export...</strong> asks for a file name and format:</p>
-<ul>
-<li><strong>Excel workbook (*.xlsx)</strong> and <strong>Excel 97-2003 workbook (*.xls)</strong>: one sheet, a bold title row, a frozen header row, numbers as numbers with the field's number format, group headers, footers and the grand total in bold, conditional colours, column widths.</li>
-<li><strong>CSV, comma separated (*.csv)</strong> and <strong>Text, tab separated (*.txt)</strong>.</li>
-</ul>
-<p><strong>Export all</strong> writes every schedule of the drawing into one workbook, one sheet each. The export does not need Excel to be installed. The folder you used last is remembered.</p>
+<h2 id="export">16. Excel and CSV export</h2>
+<p><strong>Export...</strong> (and <strong>Export all</strong>) opens the export window, then asks for the file name. This is also the case for a key schedule. What you choose is remembered.</p>
+<table>
+<tr><th>Choice</th><th>Effect</th></tr>
+<tr><td>Format</td><td><strong>Excel (.xlsx)</strong>, <strong>Excel 97-2003 (.xls)</strong>, <strong>CSV (.csv)</strong> or <strong>tab separated text (.txt)</strong>. The export does not need Excel to be installed.</td></tr>
+<tr><td>What</td><td>This schedule, the schedules selected in the list (<kbd>Ctrl</kbd> / <kbd>Shift</kbd>) or all schedules of the drawing (key schedules included). Excel: one workbook, one sheet per schedule (sheet names are made valid and unique). CSV / text: one file per schedule; you choose the folder and every file is named after its schedule.</td></tr>
+<tr><td>Content</td><td>Title, column headers (checked = always, unchecked = never, filled square = as the schedule shows them), group headers, group footers and grand total, blank rows. Hidden fields are never exported.</td></tr>
+<tr><td>Numbers</td><td><strong>As numbers</strong> (default): Excel gets real numbers with the field's number format (decimals, digit grouping, prefix / suffix, unit); CSV gets plain digits with a dot and no grouping, whatever your regional settings. <strong>As displayed</strong>: the text exactly as the schedule shows it (decimal comma in German, unit included); Excel cannot calculate with it.</td></tr>
+<tr><td>Units</td><td>The unit in the column heading ("Length [m]") and/or after the values follows the schedule's own setting; the two boxes can only remove them. In Excel the unit after a value is part of the number format, so the cell stays a number.</td></tr>
+<tr><td>Excel options</td><td>Filter buttons on the header row; an <strong>Info</strong> sheet with the drawing name, date, units and the filters / sorting of every exported schedule.</td></tr>
+<tr><td>CSV options</td><td>Delimiter: <em>Automatic</em> uses the list separator of your computer (";" with German settings, "," with English ones), so Excel opens the file in columns; or comma, semicolon, tab. Encoding: UTF-8 with byte order mark (default, Excel shows umlauts correctly), UTF-8, or Windows-1252 (characters it does not have become "?"). Optionally every field in quotes; otherwise only fields with the delimiter, a quote or a line break are quoted. Lines end with CR LF.</td></tr>
+<tr><td>After the export</td><td>Open the file (default) and/or open its folder.</td></tr>
+</table>
+<p>The Excel sheet has a styled header row with filter buttons, frozen title and header rows, group headers with a light fill, group footers and the grand total in bold with a line above, conditional colours of the schedule, and column widths from the content (the width set in the schedule's formatting wins). Excel 97-2003 keeps the numbers and number formats but not the colours and lines.</p>
+<p>The command <code>SPKSCHEDULESEXPORT</code> (ribbon button <em>Export</em>) exports every schedule of the active drawing without opening the window, for scripts too. It asks for the file name (file dialog when <code>FILEDIA</code> is 1, command line when it is 0; <kbd>Enter</kbd> takes "&lt;drawing&gt; schedules.xlsx" next to the drawing). The extension decides the format (.xlsx, .xls, .csv, .txt); the other choices are those last made in the export window.</p>
 <p>You can also select rows and press <kbd>Ctrl</kbd>+<kbd>C</kbd> to paste them into Excel.</p>
 
-<h2 id="templates">15. Templates (import/export)</h2>
-<p>A template is a file with one or more schedule definitions (fields, filters, sorting, formatting; no drawing data), with the extension <code>.sparkschedules.json</code>.</p>
+<h2 id="templates">17. Templates and settings (import/export)</h2>
+<p>A template is a file with one or more schedule definitions (fields, filters, sorting, formatting, units; no drawing data), with the extension <code>.sparkschedules.json</code>. Key schedules are part of it.</p>
 <ul>
 <li><strong>Export</strong> (below the schedule list): select the schedules (<kbd>Ctrl</kbd> / <kbd>Shift</kbd> for several) and save them.</li>
-<li><strong>Import</strong>: choose one or more template files. Imported schedules are added to the drawing; a name that already exists gets a number added. Files that cannot be read are reported in the notes and skipped.</li>
+<li><strong>Import</strong>: choose one or more template files. Imported schedules are added to the drawing; a name that already exists gets a number added. Files that cannot be read are reported in the notes and skipped. Older template files still import.</li>
+<li><strong>Right click a schedule</strong> in the list: <em>Export as template...</em> (the selected schedules), <em>Export settings of this schedule only...</em>, and <em>Import settings into this schedule...</em>: the object types, fields, filters, sorting / grouping, totals, formatting and units of this schedule are replaced with those of a schedule of a template file (the one with the same name, else you choose); the schedule keeps its name. It is one change in the drawing (one undo step).</li>
 </ul>
 <p>Use templates to share standard schedules (door list, layer list, pipe list ...) between drawings and colleagues. A template can use property sets that exist only in some drawings; fields that do not exist there are reported.</p>
+<h3 id="settings-file">Settings file</h3>
+<p>The settings dialog (button with the sliders in the window) has <strong>Export settings...</strong> and <strong>Import settings...</strong>. The file (<code>.sparkschedulesettings</code>) holds your choices: palette or window, export options, table options, the automatic update switch and the other options of the dialog. It does not hold window sizes or folders of your computer. When you import, values that are not valid become the defaults, unknown entries (from a newer version) are ignored, and a summary tells what was imported. The settings are saved at once.</p>
 
-<h2 id="psets">16. Civil 3D property sets</h2>
+<h2 id="psets">18. Civil 3D property sets</h2>
 <p>In Civil 3D and in the AutoCAD verticals that have property sets (such as AutoCAD Architecture and MEP), the property set values attached to objects appear in <em>Available fields</em> in the group <strong>Property sets</strong>, named <code>PSet: Set.Property</code> (for example <code>PSet: Pipes.Material</code>). You can use them as fields, in filters, sorting, formulas, conditional formatting and templates, and edit them if the property set definition allows it.</p>
 <p>In plain AutoCAD there are no property sets, so the group does not appear and nothing else changes. No setting is needed; the support is detected automatically when you open the window.</p>
 
-<h2 id="shortcuts">17. Keyboard shortcuts and mouse</h2>
+<h2 id="shortcuts">19. Keyboard shortcuts and mouse</h2>
 <table>
 <tr><th>Key / action</th><th>Effect</th></tr>
 <tr><td><kbd>F2</kbd> or double-click an editable cell</td><td>Edit the cell</td></tr>
 <tr><td><kbd>Enter</kbd> / <kbd>Esc</kbd> in a cell</td><td>Commit / cancel the edit</td></tr>
-<tr><td>Double-click a row (not editable cell)</td><td>Zoom to the objects of the row</td></tr>
+<tr><td>Click a row</td><td>Highlight its objects in the drawing and in the preview</td></tr>
+<tr><td>Double-click a row (not editable cell)</td><td>Select the objects of the row in the drawing</td></tr>
 <tr><td>Double-click a schedule in the list</td><td>Open its Schedule Properties</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> in the grid</td><td>Copy the selected rows (tab separated)</td></tr>
 <tr><td><kbd>Ctrl</kbd> / <kbd>Shift</kbd> + click</td><td>Select several rows or schedules</td></tr>
-<tr><td>Right-click</td><td>Context menu (copy, sort, hide, select, zoom)</td></tr>
+<tr><td>Right-click</td><td>Context menu (copy, sort, hide, highlight, select, zoom)</td></tr>
 <tr><td><kbd>Esc</kbd> in a dialog</td><td>Close the dialog like Cancel</td></tr>
 <tr><td><kbd>Enter</kbd> in a dialog</td><td>Default button (OK / Insert)</td></tr>
 <tr><td><kbd>F1</kbd></td><td>Opens this help online (<a href="https://braileee.github.io/Spark.Schedule.Pages/help/">braileee.github.io/Spark.Schedule.Pages/help</a>) in the Schedules palette, the Schedules window and in every dialog, and while the command <code>SPKSCHEDULES</code> is active. Without a browser the copy installed with the app opens. The <em>Help</em> and <em>Privacy policy</em> links at the bottom of the Schedules window, the ribbon button <em>Help</em> and the command <code>SPKSCHEDULESHELP</code> do the same.</td></tr>
 </table>
 
-<h2 id="troubleshooting">18. Troubleshooting</h2>
+<h2 id="troubleshooting">20. Troubleshooting</h2>
 <table>
 <tr><th>Problem</th><th>What to do</th></tr>
 <tr><td>The panel <em>Spark Schedules</em> is not on the Add-ins tab</td><td>Check that the folder <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> exists. Restart AutoCAD. Type <code>SPKSCHEDULES</code> to test the command. If the ribbon is customized by a workspace, switch to the default workspace or use <code>CUI</code> / <code>WSCURRENT</code>.</td></tr>
@@ -521,18 +594,19 @@ pi() * Radius ^ 2</pre>
 <tr><td>The schedule is empty</td><td>Check <em>Scope</em> (types ticked, scope, selection) and the <em>Filter</em> tab. The summary under the grid shows how many objects were read and how many passed the filter. Click <em>Refresh</em>.</td></tr>
 <tr><td>A column is empty</td><td>The property does not exist for those objects, or it has no value. Block attributes appear only for block references that have them.</td></tr>
 <tr><td>A cell cannot be edited</td><td>Hover over it for the reason (calculated, read only, xref, total, locked layer).</td></tr>
-<tr><td>The AutoCAD table is out of date</td><td>Click <em>Update tables</em>; tables never update by themselves.</td></tr>
+<tr><td>The AutoCAD table is out of date</td><td>Click <em>Update tables</em> or run <code>SPKSCHEDULESUPDATE</code>; tables update by themselves only if you switch on the update before saving and plotting in the settings.</td></tr>
 <tr><td>Update tables does nothing / "no table"</td><td>The tables must still exist in the drawing and must have been created by Spark Schedules. A schedule that was deleted can no longer update its tables.</td></tr>
 <tr><td>The schedules are gone after reopening the drawing</td><td>They are stored in the drawing; save the drawing after creating them. A drawing saved by a program that drops unknown data may lose them.</td></tr>
 <tr><td>A formula is rejected</td><td>Read the message under the box. Use <code>[brackets]</code> around names with operators; use a dot for decimals and commas between arguments.</td></tr>
 <tr><td>Property set fields are missing</td><td>Property sets exist in Civil 3D and AEC verticals only; the objects must have property sets attached.</td></tr>
+<tr><td>The preview is empty or the highlight disappeared</td><td>The preview is switched off in the settings, the objects are in a layout or inside a block, or a <code>REGEN</code> removed the highlight: select the row again.</td></tr>
 <tr><td>Excel export fails</td><td>The file may be open in Excel or in a folder you cannot write to. Close it or choose another location.</td></tr>
 <tr><td>The app was not updated</td><td>Check that <em>Update automatically</em> is ticked in the footer of the Schedules window and that <code>SPARK_SCHEDULES_NO_UPDATE</code> is not set. The check runs at most once a day, and the new version is installed after you close <strong>all</strong> AutoCAD windows. Look at the hint beside the checkbox and at <code>%LocalAppData%\Spark\Schedules\Updates\install.log</code>. A firewall or proxy that blocks <code>braileee.github.io</code> stops the check; install the latest installer manually from the product page.</td></tr>
 <tr><td>I do not want automatic updates</td><td>Untick <em>Update automatically</em> in the footer of the Schedules window, or set the environment variable <code>SPARK_SCHEDULES_NO_UPDATE=1</code>.</td></tr>
 <tr><td>Something else</td><td>Look at the log file (see <a href="#logs">Log files</a>) and write to <a href="mailto:s.pavlovitsky@gmail.com">support</a> with it.</td></tr>
 </table>
 
-<h2 id="faq">19. FAQ</h2>
+<h2 id="faq">21. FAQ</h2>
 <h4>Does the app change my drawing?</h4>
 <p>Only when you ask it to: storing a schedule (a small data record in the drawing), inserting or updating a table, or writing an edited value back. Reading and exporting do not change the drawing.</p>
 <h4>Does it work in AutoCAD LT?</h4>
@@ -552,16 +626,16 @@ pi() * Radius ^ 2</pre>
 <h4>Does it conflict with Spark.BIM?</h4>
 <p>No. Command names, bundle folder and assembly names are different, so both can be installed together.</p>
 
-<h2 id="logs">20. Log files and settings</h2>
+<h2 id="logs">22. Log files and settings</h2>
 <ul>
 <li>Log files: <code>%LocalAppData%\Spark\Logs</code> (prefix <em>Schedules</em>). They contain technical messages and errors only (no drawing contents), kept on your computer.</li>
-<li>Settings: <code>%LocalAppData%\Spark\Schedules\settings.json</code> (palette or window, window size, last export and template folders, table options).</li>
+<li>Settings: <code>%LocalAppData%\Spark\Schedules\settings.json</code> (palette or window, window size, last export and template folders, export, table and preview options). You can export and import it from the settings dialog (<a href="#settings-file">Settings file</a>).</li>
 <li>Update settings and state: <code>%LocalAppData%\Spark\Schedules\update.json</code>; downloaded installer: <code>%LocalAppData%\Spark\Schedules\Updates</code> (see <a href="#updates">Automatic updates</a>).</li>
 <li>Delete these folders at any time; they are created again when needed.</li>
 </ul>
 <p>Paste <code>%LocalAppData%\Spark\Logs</code> into the Windows Explorer address bar to open the folder.</p>
 
-<h2 id="updates">21. Automatic updates</h2>
+<h2 id="updates">23. Automatic updates</h2>
 <p>Spark Schedules can keep itself up to date, silently and without any dialog:</p>
 <ol>
 <li>When you run <code>SPKSCHEDULES</code>, a background check asks the public update file <code>https://braileee.github.io/Spark.Schedule.Pages/updates/latest.json</code> (GitHub Pages) for the newest version number. This happens <strong>at most once a day</strong>, in the background; AutoCAD and the command are never held up. If you are offline, nothing happens and the check is repeated later.</li>
@@ -583,17 +657,17 @@ pi() * Radius ^ 2</pre>
 </ul>
 <p>A failed installation is tried at most three times per version; then the hint asks you to install manually. You can always download the installer yourself and run it: it installs over the existing version.</p>
 
-<h2 id="support">22. Support</h2>
+<h2 id="support">24. Support</h2>
 <p>Publisher: Stanislau Paulavitski<br>
 E-mail: <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a><br>
 Online: <a href="https://braileee.github.io/Spark.Schedule.Pages/">product page</a>, <a href="https://braileee.github.io/Spark.Schedule.Pages/help/">online help</a>, <a href="https://braileee.github.io/Spark.Schedule.Pages/privacy-policy.html">privacy policy</a><br>
 Source and issues: <a href="https://github.com/braileee/Spark.Schedule">https://github.com/braileee/Spark.Schedule</a></p>
 <p>When you write, please include the app version (1.0.0), the product and year (for example Civil 3D 2026), what you did and the latest log file.</p>
 
-<h2 id="privacy">23. Privacy</h2>
+<h2 id="privacy">25. Privacy</h2>
 <p>Spark Schedules does not collect or transmit personal data or drawing data. Its only network use is the optional automatic update (<a href="#updates">Automatic updates</a>): one request per day, at most, for a version number, which you can switch off. Read the <a href="PrivacyPolicy.html">Privacy Policy</a>.</p>
 
-<h2 id="history">24. Version history</h2>
+<h2 id="history">26. Version history</h2>
 <table>
 <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
 <tr><td>1.0.0</td><td>2026-12-17</td><td>Initial release: schedules for AutoCAD and Civil 3D 2022 - 2027 with property, calculated, percentage, combined and count fields; filters; sorting, grouping and totals; formatting and conditional colours; writing edited values back; AutoCAD tables (insert, update, apply edits); Excel/CSV export; templates; Civil 3D property sets; Autodesk autoloader bundle with ribbon panel on the Add-ins tab; per-user installer (no administrator rights).</td></tr>
