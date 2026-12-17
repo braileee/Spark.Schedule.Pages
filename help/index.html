@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark Schedules for AutoCAD and Civil 3D - Help</title>
+<style>
+:root { --accent:#1f6feb; --accent-soft:#e8f0fe; --text:#1f2933; --muted:#5f6c7b; --border:#d6dde6; --code:#f3f5f8; --bg:#ffffff; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font:15px/1.6 "Segoe UI", Arial, sans-serif; color:var(--text); background:var(--bg); }
+header.top { background:linear-gradient(135deg,#143a7b,#1f6feb); color:#fff; padding:28px 32px; }
+header.top h1 { margin:0 0 4px; font-size:28px; font-weight:600; }
+header.top p { margin:0; opacity:.9; }
+.layout { display:flex; align-items:flex-start; max-width:1200px; margin:0 auto; }
+nav.toc { position:sticky; top:0; width:290px; flex:0 0 290px; max-height:100vh; overflow:auto; padding:20px 16px 30px 24px; border-right:1px solid var(--border); font-size:14px; }
+nav.toc h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 8px; }
+nav.toc ol { list-style:none; margin:0; padding:0; }
+nav.toc li { margin:1px 0; }
+nav.toc a { display:block; padding:3px 8px; border-radius:4px; color:var(--text); text-decoration:none; }
+nav.toc a:hover { background:var(--accent-soft); color:var(--accent); }
+nav.toc ol ol { padding-left:14px; font-size:13px; }
+main { flex:1; min-width:0; padding:10px 36px 60px; }
+h2 { font-size:23px; margin:42px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--accent-soft); }
+h3 { font-size:18px; margin:28px 0 8px; }
+h4 { font-size:15px; margin:20px 0 4px; }
+p, li { max-width:860px; }
+code, kbd, pre { font-family:Consolas, "Cascadia Mono", monospace; font-size:13px; }
+code { background:var(--code); padding:1px 5px; border-radius:3px; }
+pre { background:var(--code); border:1px solid var(--border); border-radius:6px; padding:10px 14px; overflow:auto; }
+kbd { background:#fff; border:1px solid #b9c3cf; border-bottom-width:2px; border-radius:4px; padding:1px 6px; }
+table { border-collapse:collapse; margin:10px 0 16px; width:100%; max-width:960px; font-size:14px; }
+th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; vertical-align:top; }
+th { background:var(--accent-soft); }
+tr:nth-child(even) td { background:#fafbfc; }
+.note, .warn, .tip { border-left:4px solid var(--accent); background:var(--accent-soft); padding:8px 14px; margin:14px 0; border-radius:0 6px 6px 0; max-width:860px; }
+.warn { border-color:#d97706; background:#fff4e0; }
+.tip { border-color:#2f9e63; background:#e6f6ed; }
+footer { border-top:1px solid var(--border); padding:18px 36px; color:var(--muted); font-size:13px; text-align:center; }
+a { color:var(--accent); }
+@media (max-width:860px) { .layout { display:block; } nav.toc { position:static; width:auto; max-height:none; border-right:0; border-bottom:1px solid var(--border); } main { padding:10px 18px 40px; } }
+@media print { nav.toc { display:none; } header.top { background:#fff; color:#000; } }
+</style>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<style>
+.site-header{background:#143a7b;color:#fff;font:15px/1.4 "Segoe UI",system-ui,Arial,sans-serif}
+.site-header .wrap{max-width:1200px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px}
+.site-header a{color:#fff;text-decoration:none}
+.site-header .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}
+.site-header .brand img{border-radius:6px}
+.site-header nav a{padding:5px 11px;border-radius:6px;opacity:.92}
+.site-header nav a:hover,.site-header nav a[aria-current="page"]{background:rgba(255,255,255,.16);opacity:1}
+footer a{margin:0 4px}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Schedules</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../eula.html">License</a><a href="../#support">Support</a></nav></div></header>
+<header class="top">
+<h1>Spark Schedules</h1>
+<p>Revit-like schedules for AutoCAD and Civil 3D 2022 - 2027 &middot; Version 1.0.0 &middot; User guide</p>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Table of contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="#overview">1. Overview</a></li>
+<li><a href="#requirements">2. Requirements</a></li>
+<li><a href="#install">3. Installation</a></li>
+<li><a href="#uninstall">4. Uninstallation</a></li>
+<li><a href="#quickstart">5. Getting started (2 minutes)</a></li>
+<li><a href="#window">6. The Spark Schedules window</a>
+ <ol>
+ <li><a href="#window-browser">Schedule list (left)</a></li>
+ <li><a href="#window-toolbar">Toolbar</a></li>
+ <li><a href="#window-grid">Schedule grid</a></li>
+ <li><a href="#window-footer">Status bar and footer</a></li>
+ </ol></li>
+<li><a href="#props">7. Schedule Properties</a>
+ <ol>
+ <li><a href="#tab-scope">Scope tab</a></li>
+ <li><a href="#tab-fields">Fields tab</a></li>
+ <li><a href="#tab-filter">Filter tab</a></li>
+ <li><a href="#tab-sorting">Sorting/Grouping tab</a></li>
+ <li><a href="#tab-formatting">Formatting tab</a></li>
+ <li><a href="#tab-appearance">Appearance tab</a></li>
+ </ol></li>
+<li><a href="#fieldkinds">8. Field kinds</a>
+ <ol>
+ <li><a href="#field-property">Property fields</a></li>
+ <li><a href="#field-calculated">Calculated value</a></li>
+ <li><a href="#field-percentage">Percentage</a></li>
+ <li><a href="#field-combined">Combine parameters</a></li>
+ <li><a href="#field-count">Count</a></li>
+ </ol></li>
+<li><a href="#formulas">9. Formula syntax</a></li>
+<li><a href="#functions">10. Function reference</a></li>
+<li><a href="#scope">11. Scope: all objects, selection, xrefs</a></li>
+<li><a href="#editing">12. Editing cells and writing back</a></li>
+<li><a href="#tables">13. AutoCAD tables</a></li>
+<li><a href="#export">14. Excel and CSV export</a></li>
+<li><a href="#templates">15. Templates (import/export)</a></li>
+<li><a href="#psets">16. Civil 3D property sets</a></li>
+<li><a href="#shortcuts">17. Keyboard shortcuts and mouse</a></li>
+<li><a href="#troubleshooting">18. Troubleshooting</a></li>
+<li><a href="#faq">19. FAQ</a></li>
+<li><a href="#logs">20. Log files and settings</a></li>
+<li><a href="#support">21. Support</a></li>
+<li><a href="#privacy">22. Privacy</a></li>
+<li><a href="#history">23. Version history</a></li>
+</ol>
+</nav>
+<main>
+
+<h2 id="overview">1. Overview</h2>
+<p><strong>Spark Schedules</strong> brings the schedules of Autodesk Revit to AutoCAD and Civil 3D. A schedule is a live, tabular view of the objects of your drawing: you choose which object types to list, which properties become columns, filter and sort the rows, group them, show totals, and format the result. One window serves everything; no drawing data is changed until you explicitly write a value back.</p>
+<ul>
+<li><strong>Any object, any property.</strong> Lines, polylines, blocks (with block attributes and dynamic block properties), text, hatches, layers and more. Geometry values such as length and area, resolved colour or linetype, layer state and XData are available as columns.</li>
+<li><strong>Revit-style fields.</strong> Property fields, calculated values (formulas), percentages, combined columns and an object count.</li>
+<li><strong>Filters, sorting and grouping</strong> with headers, footers, blank lines and grand totals; totals, minimum and maximum per column.</li>
+<li><strong>Formatting</strong> of decimals, rounding, unit multiplier, prefix/suffix, digit grouping, alignment, column width and conditional colours.</li>
+<li><strong>Edit in the schedule.</strong> Change a value in a cell and it is written back to the objects of the row.</li>
+<li><strong>Output:</strong> Excel (<code>.xlsx</code>, <code>.xls</code>), CSV and text export; AutoCAD tables that you can update and edit.</li>
+<li><strong>Templates.</strong> Export schedules to a file and import them into other drawings.</li>
+<li><strong>Civil 3D property sets</strong> (and those of other AEC verticals) appear automatically as fields.</li>
+<li>Schedules are stored <strong>inside the drawing</strong>. Nothing is sent over the network.</li>
+</ul>
+
+<h2 id="requirements">2. Requirements</h2>
+<table>
+<tr><th>Item</th><th>Requirement</th></tr>
+<tr><td>Operating system</td><td>Windows 10 or Windows 11, 64-bit</td></tr>
+<tr><td>AutoCAD</td><td>AutoCAD 2022, 2023, 2024, 2025, 2026 and 2027 (vertical products listed below)</td></tr>
+<tr><td>Civil 3D</td><td>Civil 3D 2022 - 2027</td></tr>
+<tr><td>Other verticals</td><td>AutoCAD Architecture, Electrical, Mechanical and MEP 2022 - 2027 (they load the same bundle)</td></tr>
+<tr><td>Rights</td><td>No administrator rights are needed: the installer installs for the current user only.</td></tr>
+<tr><td>Network</td><td>Not needed. The app works offline.</td></tr>
+</table>
+<p>AutoCAD LT is not supported (it cannot load .NET plug-ins).</p>
+
+<h2 id="install">3. Installation</h2>
+<ol>
+<li>Close AutoCAD / Civil 3D.</li>
+<li>Run <code>Spark.Schedule-Setup-1.0.0.exe</code>.</li>
+<li>Accept the license agreement and click <em>Install</em>.</li>
+<li>Start AutoCAD or Civil 3D. The app loads automatically; no commands such as <code>NETLOAD</code> and no manual setting are needed.</li>
+<li>Open the <strong>Add-ins</strong> tab of the ribbon. The panel <strong>Spark Schedules</strong> has the buttons <em>Schedules</em> and <em>Help</em>. You can also type <code>SPKSCHEDULES</code> or <code>SPKSCHEDULESHELP</code> on the command line.</li>
+</ol>
+<p>The installer copies the application bundle to <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> (your user profile; no administrator rights needed). AutoCAD scans this folder on startup. The plug-in is loaded when you first use one of its commands (demand loading), so AutoCAD starts as fast as before.</p>
+<p>Silent installation (for IT departments): <code>Spark.Schedule-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES</code>.</p>
+<div class="note">If you use the Spark.BIM suite as well: its Schedules commands have other names (<code>SparkSchedules</code>, <code>Civil3DSchedules</code>), so both can be installed side by side.</div>
+
+<h2 id="uninstall">4. Uninstallation</h2>
+<ol>
+<li>Close AutoCAD / Civil 3D.</li>
+<li>Open <em>Settings &rarr; Apps &rarr; Installed apps</em> (Windows 10: <em>Apps &amp; features</em>), select <strong>Spark Schedules</strong> and click <em>Uninstall</em>.</li>
+</ol>
+<p>The uninstaller removes the whole <code>Spark.Schedule.bundle</code> folder, so no program file remains. Two kinds of data stay on purpose: the schedules in your drawings (they are part of the <code>.dwg</code> file and are harmless without the app) and, in your user profile, the optional files described in <a href="#logs">Log files and settings</a> (delete the folders <code>%LocalAppData%\Spark\Schedules</code> and <code>%LocalAppData%\Spark\Logs</code> if you want them gone). AutoCAD tables created from schedules remain ordinary AutoCAD tables.</p>
+
+<h2 id="quickstart">5. Getting started (first schedule in 2 minutes)</h2>
+<p>Example: a list of all lines with their layer and length, and the total length.</p>
+<ol>
+<li>Open a drawing that contains objects and click <em>Add-ins &rarr; Spark Schedules &rarr; Schedules</em> (command <code>SPKSCHEDULES</code>). The window <strong>Spark Schedules</strong> opens and stays open while you work in the drawing.</li>
+<li>Click <strong>New</strong> (the <em>+</em> button above the schedule list). The dialog <strong>New Schedule</strong> opens.</li>
+<li>On the <strong>Scope</strong> tab type a name, for example <code>Lines</code>, and tick <code>Line</code> in <em>Object types</em>.</li>
+<li>On the <strong>Fields</strong> tab select <code>Layer</code> and <code>Geometry: Length</code> in <em>Available fields</em> (use the search box to find them) and click <strong>Add &rarr;</strong>.</li>
+<li>On the <strong>Formatting</strong> tab select the field <code>Geometry: Length</code> and set <em>Totals</em> to <em>Calculate totals</em>.</li>
+<li>On the <strong>Sorting/Grouping</strong> tab click <strong>Add level</strong>, choose <code>Layer</code>, tick <em>Footer</em> and, at the top, <em>Grand totals</em>. Untick <em>Itemize every instance</em> if you want one row per layer instead of one row per line.</li>
+<li>Click <strong>OK</strong>. The schedule is stored in the drawing and built.</li>
+<li>Click <strong>Insert table...</strong>, then <strong>Insert</strong>, and pick a point in the drawing: the schedule becomes an AutoCAD table. Or click <strong>Export...</strong> to save it as an Excel file.</li>
+</ol>
+<div class="tip">Select objects in the drawing first, then open the window; in the <em>Scope</em> tab use <em>Use current selection</em> to schedule exactly those objects.</div>
+<p>Remember to save your drawing: schedules are saved with it.</p>
+
+<h2 id="window">6. The Spark Schedules window</h2>
+<p>The window is modeless: it can stay open while you draw. It follows the colour theme of AutoCAD (light or dark). Its size and the width of the schedule list are remembered. When you switch to another drawing the window shows the schedules of that drawing.</p>
+
+<h3 id="window-browser">Schedule list (left)</h3>
+<p>Lists the schedules stored in the active drawing, each with the object types, the number of fields and the note <em>with xrefs</em> if reference files are included. Hover to see the details.</p>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td><strong>New</strong> (+)</td><td>Creates a schedule and opens its Schedule Properties.</td></tr>
+<tr><td><strong>Duplicate</strong></td><td>Copies the selected schedule.</td></tr>
+<tr><td><strong>Rename</strong></td><td>Changes the name of the selected schedule. A name must not be empty or used twice.</td></tr>
+<tr><td><strong>Delete</strong></td><td>Removes the selected schedule from the drawing after confirmation. AutoCAD tables made from it stay in the drawing but can no longer be updated.</td></tr>
+<tr><td><strong>Import</strong></td><td>Adds schedules from template files to this drawing (see <a href="#templates">Templates</a>).</td></tr>
+<tr><td><strong>Export</strong></td><td>Saves the selected schedules as a template file. Use <kbd>Ctrl</kbd> or <kbd>Shift</kbd> to select several.</td></tr>
+</table>
+<p>Double-click a schedule to open its properties. Schedules are stored in the drawing when they are created or changed; save the drawing to keep them.</p>
+
+<h3 id="window-toolbar">Toolbar</h3>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td><strong>Refresh</strong></td><td>Reads the objects of the drawing again. The schedule does not refresh itself while you draw.</td></tr>
+<tr><td><strong>Properties...</strong></td><td>Opens <a href="#props">Schedule Properties</a>: fields, filter, sorting/grouping, formatting, appearance.</td></tr>
+<tr><td><strong>Export...</strong></td><td>Exports this schedule to Excel (<code>.xlsx</code> / <code>.xls</code>), CSV or tab separated text.</td></tr>
+<tr><td><strong>Export all</strong></td><td>Writes every schedule of the drawing into one workbook, one sheet each.</td></tr>
+<tr><td><strong>Insert table...</strong></td><td>Inserts this schedule as AutoCAD table(s); you pick the upper left corner in the drawing.</td></tr>
+<tr><td><strong>Update tables</strong></td><td>Rebuilds the AutoCAD tables of this schedule from the current objects of the drawing.</td></tr>
+<tr><td><strong>Update all tables</strong></td><td>Rebuilds the AutoCAD tables of every schedule (tables do not update by themselves).</td></tr>
+<tr><td><strong>Apply table edits</strong></td><td>Writes values you typed into this schedule's AutoCAD tables back to the objects.</td></tr>
+<tr><td><strong>Search</strong></td><td>Quick search: shows only rows that contain every word you type. The schedule itself is not changed.</td></tr>
+</table>
+
+<h3 id="window-grid">Schedule grid</h3>
+<ul>
+<li>A title band above the grid shows the schedule title (if enabled in <em>Appearance</em>).</li>
+<li>Group headers and footers are tinted and bold, the grand total is bold on the header colour, and rows can be striped. Cells with conditional formatting get their colour.</li>
+<li><strong>Black values can be edited</strong> (<kbd>F2</kbd> or double-click); <strong>grey values are calculated or read only</strong>. Hover over a grey cell to see the reason.</li>
+<li>Hover a row to see its tooltip; select rows to use <em>Zoom to</em> or <em>Select in drawing</em>.</li>
+<li>Columns can be resized by dragging the header border; the width is remembered in the schedule.</li>
+</ul>
+<h4>Context menu (right-click)</h4>
+<table>
+<tr><th>Item</th><th>Meaning</th></tr>
+<tr><td>Copy rows (<kbd>Ctrl</kbd>+<kbd>C</kbd>)</td><td>Copies the selected rows as tab separated text; paste into Excel.</td></tr>
+<tr><td>Copy whole schedule</td><td>Copies all rows with the headings.</td></tr>
+<tr><td>Sort ascending / Sort descending</td><td>Sorts by the column under the pointer (changes the sorting of the schedule and stores it).</td></tr>
+<tr><td>Hide column</td><td>Hides the column (<em>Hidden field</em>); Schedule Properties &rarr; Formatting shows it again.</td></tr>
+<tr><td>Select in drawing</td><td>Selects the objects of the selected rows in the drawing.</td></tr>
+<tr><td>Zoom to</td><td>Zooms to the objects of the selected rows.</td></tr>
+</table>
+
+<h3 id="window-footer">Status bar and footer</h3>
+<p>The status line tells what happened (for example <em>Ready.</em>, the number of objects changed, errors) and a summary line shows how many objects were read, how many passed the filters and how many rows the schedule has. Warnings and notes of the last operation appear in an expandable list below the grid.</p>
+<ul>
+<li><strong>Select in drawing</strong>: selects the objects of the selected rows in the drawing.</li>
+<li><strong>Zoom to</strong>: zooms to the objects of the selected rows (also: double-click a row).</li>
+</ul>
+
+<h2 id="props">7. Schedule Properties</h2>
+<p>The dialog is titled <em>New Schedule</em> for a new schedule and <em>Schedule Properties - &lt;name&gt;</em> otherwise. It has six tabs. <strong>OK</strong> applies the changes, stores the schedule in the drawing and builds it; <strong>Cancel</strong> discards the changes. The dialog can be resized; its size is remembered.</p>
+
+<h3 id="tab-scope">Scope tab</h3>
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td>Name</td><td>The name of the schedule (unique in the drawing).</td></tr>
+<tr><td>Objects (drop-down)</td><td>Which part of the drawing is read: <em>Whole drawing (model space and every layout)</em>, <em>Model space</em>, <em>Current space (when the schedule is built)</em> or <em>Selected objects</em>.</td></tr>
+<tr><td>Pick objects</td><td>Closes the dialog while you select objects in the drawing; it opens again afterwards.</td></tr>
+<tr><td>Use current selection</td><td>Takes the objects selected in the drawing now. The selection is kept while the window is open; it is not stored in the drawing.</td></tr>
+<tr><td>Include objects of xrefs (read only)</td><td>Also lists objects of reference files. Tick xrefs to limit the schedule to them; none ticked means every loaded xref. The column <code>Location: Reference</code> names the xref of an object.</td></tr>
+<tr><td>Object types</td><td>The types to list, with their counts in the drawing (the class names such as <code>Line</code>, <code>BlockReference</code>, <code>Alignment</code> ...). The <em>search box</em> filters the list; <em>Untick all</em> clears it. With none ticked, every graphical object type is listed (a schedule of several types). Non-graphical types are also available: <code>Layer</code>, <code>Linetype</code>, <code>TextStyle</code>, <code>DimStyle</code>, <code>BlockDefinition</code> and <code>Layout</code> (these always read the whole drawing).</td></tr>
+</table>
+
+<h3 id="tab-fields">Fields tab</h3>
+<p>Left: <strong>Available fields</strong>, the properties of the chosen types, grouped (see the table below), with a search box (every word must be in the name or the group). Right: <strong>Scheduled fields (in order)</strong>, the columns of the schedule.</p>
+<table>
+<tr><th>Control</th><th>Meaning</th></tr>
+<tr><td>Add &rarr;</td><td>Adds the selected properties as fields (several can be selected).</td></tr>
+<tr><td>&larr; Remove</td><td>Removes the field; filters, sort levels and conditions that use it are removed too.</td></tr>
+<tr><td>Move up / Move down</td><td>Moves the selected field one column to the left / right.</td></tr>
+<tr><td>Edit</td><td>Changes the selected calculated, percentage or combined field (also: double-click it).</td></tr>
+<tr><td>Calculated value</td><td>Adds a new field from a formula (for example <code>Length * 2</code>) or a percentage of another field.</td></tr>
+<tr><td>Combine parameters</td><td>Adds a column that combines several fields, with prefix, suffix and separator.</td></tr>
+<tr><td>Add count</td><td>Adds a field with the number of objects in a row (1 when every instance is itemized).</td></tr>
+</table>
+<h4>Groups of available fields</h4>
+<table>
+<tr><th>Group</th><th>Content</th></tr>
+<tr><td>Object properties</td><td>The properties of the AutoCAD objects themselves (layer, colour, linetype, handle, text contents, radius, coordinates ...), whatever the type offers.</td></tr>
+<tr><td>Layer</td><td><code>Layer: Color</code>, <code>Layer: Linetype</code>, <code>Layer: Lineweight</code>, <code>Layer: Transparency</code>, <code>Layer: Description</code>, <code>Layer: Is Frozen</code>, <code>Layer: Is Off</code>, <code>Layer: Is Locked</code>, <code>Layer: Is Plottable</code> (read only).</td></tr>
+<tr><td>Effective (ByLayer / ByBlock resolved)</td><td><code>Effective: Color</code>, <code>Effective: Linetype</code>, <code>Effective: Lineweight</code>, <code>Effective: Transparency</code>, <code>Effective: Plot Style</code>: the real value after ByLayer / ByBlock is resolved.</td></tr>
+<tr><td>Geometry</td><td><code>Geometry: Length</code>, <code>Area</code>, <code>Volume</code>, <code>Min X/Y/Z</code>, <code>Max X/Y/Z</code>, <code>Center X/Y/Z</code>, <code>Size X/Y/Z</code> (measured from the object, read only; which values exist depends on the object type).</td></tr>
+<tr><td>Location</td><td><code>Location: Space</code>, <code>Location: Owner Block</code>, <code>Location: Reference</code> (the xref of the object).</td></tr>
+<tr><td>Block attributes</td><td><code>Attribute: TAG</code> for the attributes of block references.</td></tr>
+<tr><td>Dynamic block properties</td><td>The custom properties of dynamic blocks.</td></tr>
+<tr><td>Property sets</td><td><code>PSet: Set.Property</code> (Civil 3D and AEC verticals only, see <a href="#psets">Civil 3D property sets</a>).</td></tr>
+<tr><td>XData</td><td><code>XData: APP</code>, the extended data of an application.</td></tr>
+</table>
+<p>Hover a field in either list to see its type and description.</p>
+
+<h3 id="tab-filter">Filter tab</h3>
+<p>Only objects that meet <strong>every</strong> condition are listed. Any field or property can filter, also one that is not in the schedule. Numbers compare as numbers (decimal point or comma); text ignores case.</p>
+<p>Click <strong>Add filter</strong>; each filter has a field (type to search), an operator, a value (type a value or open the list of the values the objects have) and <strong>Remove</strong>.</p>
+<p>Operators: equals, does not equal, is greater than, is greater than or equal to, is less than, is less than or equal to, contains, does not contain, begins with, does not begin with, ends with, does not end with, has a value, has no value. The last two need no value.</p>
+<p>Example: field <code>Layer</code>, operator <em>begins with</em>, value <code>Road</code> lists only objects on layers whose names begin with "Road".</p>
+
+<h3 id="tab-sorting">Sorting/Grouping tab</h3>
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td>Grand totals + display + Title</td><td>Adds a grand total row at the end. The drop-down chooses what it shows: <em>Title, count, and totals</em>, <em>Title and totals</em>, <em>Count and totals</em> or <em>Totals only</em>. <em>Title</em> is the text of the row.</td></tr>
+<tr><td>Itemize every instance</td><td>On: one row per object. Off: objects with equal values in every sort level share one row (counts and totals per row). With no sort level and the option off, the whole schedule is a single row.</td></tr>
+<tr><td>Add level</td><td>Adds a sort level (the first one is the outermost). Each level has a field, an order (<em>Ascending</em> / <em>Descending</em>), <strong>Up</strong> / <strong>Down</strong> / <strong>Remove</strong> buttons and:</td></tr>
+<tr><td>&nbsp;&nbsp;Header</td><td>Inserts a group header row with the group value.</td></tr>
+<tr><td>&nbsp;&nbsp;Footer</td><td>Inserts a group footer with the same choices as grand totals (title, count, totals).</td></tr>
+<tr><td>&nbsp;&nbsp;Blank line</td><td>Inserts an empty row after each group.</td></tr>
+</table>
+<p>Text sorts in natural order (<code>P2</code> before <code>P10</code>), numbers by value. Totals are calculated for fields set to <em>Calculate totals / minimum / maximum</em> on the Formatting tab.</p>
+
+<h3 id="tab-formatting">Formatting tab</h3>
+<p>Select a field in the list; its settings are on the right.</p>
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td>Heading</td><td>Column title. Empty = the field's name.</td></tr>
+<tr><td>Alignment</td><td>Left, Center or Right.</td></tr>
+<tr><td>Column width</td><td>In characters (Excel's unit); empty = automatic.</td></tr>
+<tr><td>Totals</td><td>No calculation, Calculate totals, Calculate minimum, Calculate maximum, Calculate minimum and maximum.</td></tr>
+<tr><td>Hidden field</td><td>Not shown as a column, but still used by filters, sorting, formulas and combined fields.</td></tr>
+</table>
+<h4>Field format</h4>
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td>Use default settings</td><td>Integers without decimals, other numbers with up to 6 decimals, percentages with 2. Untick to edit the following options.</td></tr>
+<tr><td>Decimals</td><td>Number of decimals shown.</td></tr>
+<tr><td>Rounding</td><td>Rounding increment (for example <code>0.5</code> or <code>5</code>; empty = to the decimals) and the direction: <em>To nearest</em>, <em>Up</em>, <em>Down</em>.</td></tr>
+<tr><td>Multiplier</td><td>Unit conversion: the value is multiplied before it is rounded and shown (<code>0.001</code>: mm to m).</td></tr>
+<tr><td>Prefix / suffix</td><td>Text before / after the value, for example the suffix <code> m</code> or <code> m&sup2;</code>.</td></tr>
+<tr><td>Digit grouping</td><td>Thousands separators.</td></tr>
+<tr><td>Show zero as blank</td><td>Zero values are shown as empty cells.</td></tr>
+</table>
+<h4>Conditional formatting</h4>
+<p>Data cells of the field get a background colour when a condition holds; the first matching condition wins. Click <strong>Add condition</strong>, choose a field, an operator, a value, and a colour from the swatches or type <code>#RRGGBB</code>. <strong>Remove</strong> deletes a condition. The colours also appear in the AutoCAD table and in the Excel export.</p>
+
+<h3 id="tab-appearance">Appearance tab</h3>
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td>Show title</td><td>Shows the title row. <em>Title text</em>: empty = the schedule's name.</td></tr>
+<tr><td>Show headers</td><td>Shows the column headings.</td></tr>
+<tr><td>Blank row before data</td><td>An empty row between the headings and the data.</td></tr>
+<tr><td>Striped rows</td><td>Alternate row shading.</td></tr>
+<tr><td>Text for different values in one row</td><td>What a cell shows when the objects that share a row have different values. Empty = blank cell (as in Revit); for example <code>&lt;varies&gt;</code>.</td></tr>
+</table>
+<p>Fonts, borders and colours of AutoCAD tables come from the table style chosen when the table is inserted.</p>
+
+<h2 id="fieldkinds">8. Field kinds</h2>
+
+<h3 id="field-property">Property fields</h3>
+<p>A field linked to a property of the object, a geometry value, a block attribute, a property set value and so on. Its default heading is the property's name; change it on the Formatting tab.</p>
+
+<h3 id="field-calculated">Calculated value</h3>
+<p>Fields tab &rarr; <strong>Calculated value</strong> (or <strong>Edit</strong> for an existing one) opens the dialog <em>Calculated Value</em>:</p>
+<table>
+<tr><th>Control</th><th>Meaning</th></tr>
+<tr><td>Name</td><td>The name that formulas, filters and sorting use for this field.</td></tr>
+<tr><td>Type</td><td>The result is converted to <em>Number</em>, <em>Integer</em>, <em>Text</em> or <em>Yes/No</em>.</td></tr>
+<tr><td>Formula / Percentage</td><td>Choose what kind of calculated field you create.</td></tr>
+<tr><td>Formula box</td><td>The formula; a message below it tells whether it is valid. <strong>OK</strong> is enabled only for a valid formula.</td></tr>
+<tr><td>Fields and properties</td><td>List of names you can use (double-click inserts the name; the search box filters).</td></tr>
+<tr><td>Functions</td><td>List of functions (double-click inserts it). Select one to see what it does, with examples.</td></tr>
+</table>
+<p>The syntax and every function are described in <a href="#formulas">Formula syntax</a> and <a href="#functions">Function reference</a>.</p>
+
+<h3 id="field-percentage">Percentage</h3>
+<p>In the same dialog choose <strong>Percentage</strong>. <em>Of</em> is the numeric field whose share each row shows; <em>By</em> chooses the whole: the grand total or the group of a sort level. Example: the length of each pipe as a percentage of the grand total of lengths.</p>
+
+<h3 id="field-combined">Combine parameters</h3>
+<p>Fields tab &rarr; <strong>Combine parameters</strong> opens the dialog <em>Combine Parameters</em>. Give the column a <em>Name</em>, move fields from <em>Available fields</em> with <strong>Add &rarr;</strong> / <strong>&larr; Remove</strong>, order them with <strong>Move up</strong> / <strong>Move down</strong> and set for each part a <em>Prefix</em>, the <em>Field</em>, a <em>Suffix</em> and a <em>Separator</em> that follows it. The <em>Sample</em> shows the result. Parts without a value are skipped together with their prefix, suffix and separator.</p>
+<p>Example: fields <code>Attribute: TYPE</code> and <code>Attribute: SIZE</code> with the separator <code>-</code> make <code>BEAM-200</code>.</p>
+
+<h3 id="field-count">Count</h3>
+<p><strong>Add count</strong> adds a field with the number of objects in a row. It shows 1 for every row when <em>Itemize every instance</em> is on, and the number of objects in the group when it is off. Set <em>Totals</em> to <em>Calculate totals</em> to sum it.</p>
+
+<h2 id="formulas">9. Formula syntax</h2>
+<p>Formulas follow the syntax of Revit:</p>
+<ul>
+<li>Operators: <code>+ - * / ^</code> (power), unary minus, parentheses. <code>-2^2</code> is -4; <code>^</code> binds to the right (<code>2^3^2</code> = 2^9).</li>
+<li>Comparisons: <code>&lt; &gt; = &lt;= &gt;= &lt;&gt;</code></li>
+<li>Text is written in <code>"double quotes"</code> (<code>""</code> inside a text gives a quote).</li>
+<li>Numbers use a dot as the decimal sign (<code>1.5</code>); a comma separates function arguments.</li>
+<li>Function names are not case sensitive.</li>
+<li><strong>Names</strong> are written as they are listed in the dialog (<code>Geometry: Length</code>, <code>Attribute: TAG</code>). The longest listed name that matches is taken. Put a name in <code>[brackets]</code> when it contains operators or parentheses. A name is a schedule field (its name or heading) or, if no field has it, a property of the object.</li>
+<li><strong>No units.</strong> A drawing has no unit system for numbers: length 2500 is just 2500 in drawing units. Convert yourself (<code>Length / 1000</code>) or use the field format's multiplier and suffix. Angles are in degrees.</li>
+</ul>
+<h4>Examples</h4>
+<pre>Geometry: Length * 2
+if(Geometry: Length &gt; 10, "long", "short")
+if(and(Layer = "Roads", Geometry: Length &gt; 5), Geometry: Length, 0)
+round(Geometry: Area / 1000000, 2)
+concat(Attribute: TAG, "-", text(round(Geometry: Length, 1)))
+pi() * Radius ^ 2</pre>
+<p>If a formula is invalid, the message under the box names the position and the problem (syntax error, unknown name). The same applies when a function receives the wrong number of arguments.</p>
+
+<h2 id="functions">10. Function reference</h2>
+<p>Functions marked <em>Revit</em> exist in Revit; the others are extensions of Spark Schedules.</p>
+<table>
+<tr><th>Function</th><th>Origin</th><th>Description and examples</th></tr>
+<tr><td><code>if(condition, value if true, value if false)</code></td><td>Revit</td><td>Gives the second value when the condition is true, otherwise the third (empty when it is left out).<br><code>if(Length &gt; 10, "long", "short")</code><br><code>if(Layer = "Roads", Length, 0)</code></td></tr>
+<tr><td><code>and(a, b, ...)</code></td><td>Revit</td><td>True when every argument is true.<br><code>if(and(Length &gt; 5, Width &lt; 2), "yes", "no")</code></td></tr>
+<tr><td><code>or(a, b, ...)</code></td><td>Revit</td><td>True when at least one argument is true.<br><code>if(or(Layer = "A", Layer = "B"), 1, 0)</code></td></tr>
+<tr><td><code>not(a)</code></td><td>Revit</td><td>Turns true into false and false into true.<br><code>if(not(Closed), "open", "closed")</code></td></tr>
+<tr><td><code>abs(x)</code></td><td>Revit</td><td>The value without its sign.<br><code>abs(-2.5)</code> gives 2.5</td></tr>
+<tr><td><code>sqrt(x)</code></td><td>Revit</td><td>Square root (not for negative numbers).<br><code>sqrt(Area)</code> is the side of a square of the same area</td></tr>
+<tr><td><code>exp(x)</code></td><td>Revit</td><td>e raised to the power x.<br><code>exp(1)</code> gives 2.71828</td></tr>
+<tr><td><code>log(x)</code></td><td>Revit</td><td>Logarithm to base 10 (x must be positive).<br><code>log(1000)</code> gives 3</td></tr>
+<tr><td><code>ln(x)</code></td><td>Revit</td><td>Natural logarithm (x must be positive).<br><code>ln(2.71828)</code> gives 1</td></tr>
+<tr><td><code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code></td><td>Revit</td><td>Sine, cosine and tangent of an angle in degrees (tan not for 90).<br><code>sin(30)</code> gives 0.5; <code>cos(60)</code> gives 0.5; <code>tan(45)</code> gives 1</td></tr>
+<tr><td><code>asin(x)</code>, <code>acos(x)</code>, <code>atan(x)</code></td><td>Revit</td><td>Angle in degrees whose sine, cosine or tangent is x (asin and acos: x from -1 to 1).<br><code>asin(0.5)</code> gives 30; <code>acos(0.5)</code> gives 60; <code>atan(1)</code> gives 45</td></tr>
+<tr><td><code>pi()</code></td><td>Revit</td><td>The number pi (3.14159...). Write the empty brackets.<br><code>pi() * Radius ^ 2</code> is the area of a circle</td></tr>
+<tr><td><code>round(x)</code> / <code>round(x, decimals)</code></td><td>Revit; decimals is an extension</td><td>Rounds to the nearest whole number, or to the given number of decimals.<br><code>round(2.6)</code> gives 3<br><code>round(Length, 2)</code> gives 12.35 for 12.3456</td></tr>
+<tr><td><code>roundup(x)</code> / <code>roundup(x, decimals)</code></td><td>Revit; decimals is an extension</td><td>Rounds up to the next number, optionally to a number of decimals.<br><code>roundup(2.1)</code> gives 3<br><code>roundup(Length, 1)</code> gives 12.4 for 12.3456</td></tr>
+<tr><td><code>rounddown(x)</code> / <code>rounddown(x, decimals)</code></td><td>Revit; decimals is an extension</td><td>Rounds down, optionally to a number of decimals.<br><code>rounddown(2.9)</code> gives 2<br><code>rounddown(Length, 1)</code> gives 12.3 for 12.3456</td></tr>
+<tr><td><code>min(a, b, ...)</code></td><td>extension</td><td>The smallest of the values.<br><code>min(Width, Height)</code></td></tr>
+<tr><td><code>max(a, b, ...)</code></td><td>extension</td><td>The largest of the values.<br><code>max(Width, Height)</code></td></tr>
+<tr><td><code>mod(a, b)</code></td><td>extension</td><td>The remainder of a division.<br><code>mod(10, 3)</code> gives 1</td></tr>
+<tr><td><code>concat(a, b, ...)</code></td><td>extension</td><td>Joins values to one text.<br><code>concat(Name, "-", Number)</code> gives "P-12"</td></tr>
+<tr><td><code>text(x)</code></td><td>extension</td><td>Turns a number into text.<br><code>concat("L=", text(round(Length, 1)))</code></td></tr>
+<tr><td><code>number(text)</code></td><td>extension</td><td>Turns text into a number (a dot or a comma is accepted as the decimal sign).<br><code>number("12.5") * 2</code> gives 25</td></tr>
+<tr><td><code>len(text)</code></td><td>extension</td><td>The number of characters of a text.<br><code>len("Pipe")</code> gives 4</td></tr>
+<tr><td><code>left(text, n)</code></td><td>extension</td><td>The first n characters of a text.<br><code>left(Name, 3)</code> gives "Pip" for "Pipe 1"</td></tr>
+<tr><td><code>right(text, n)</code></td><td>extension</td><td>The last n characters of a text.<br><code>right(Name, 2)</code> gives " 1" for "Pipe 1"</td></tr>
+<tr><td><code>mid(text, start, n)</code></td><td>extension</td><td>n characters from a start position (1 = the first character).<br><code>mid("Pipe 1", 3, 2)</code> gives "pe"</td></tr>
+<tr><td><code>upper(text)</code></td><td>extension</td><td>Text in capital letters.<br><code>upper("pipe")</code> gives "PIPE"</td></tr>
+<tr><td><code>lower(text)</code></td><td>extension</td><td>Text in small letters.<br><code>lower("PIPE")</code> gives "pipe"</td></tr>
+<tr><td><code>contains(text, part)</code></td><td>extension</td><td>True when a text contains a part (capital or small letters do not matter).<br><code>if(contains(Layer, "water"), "Water", "Other")</code></td></tr>
+</table>
+
+<h2 id="scope">11. Scope: all objects, selection, xrefs</h2>
+<ul>
+<li><strong>Whole drawing</strong> reads model space and every layout; <strong>Model space</strong> only model space; <strong>Current space</strong> the space that is active when the schedule is built; <strong>Selected objects</strong> exactly the objects you picked.</li>
+<li>The selection is not stored in the drawing. If you open the drawing later, a schedule with the scope <em>Selected objects</em> needs a new selection (<em>Pick objects</em> / <em>Use current selection</em>).</li>
+<li>The fields <code>Location: Space</code> and <code>Location: Owner Block</code> tell where an object is (which space or block it belongs to).</li>
+<li><strong>Xrefs:</strong> tick <em>Include objects of xrefs</em> to list objects of reference files. They are read only: values cannot be written back. The xref must be loaded.</li>
+<li>Filters, sorting and totals apply to the objects of the scope only.</li>
+</ul>
+
+<h2 id="editing">12. Editing cells and writing back</h2>
+<ol>
+<li>Black values in the grid are editable. Press <kbd>F2</kbd> or double-click the cell, type the new value and press <kbd>Enter</kbd>. <kbd>Esc</kbd> cancels.</li>
+<li>The new value is written to every object of the row. If the row stands for more than one object (a total row, itemize off), you are asked to confirm: <em>This changes ... of N objects to '...'. Continue?</em></li>
+<li>The write is all or nothing: all objects change in one operation or none does (use AutoCAD's <code>UNDO</code> if you need to take it back). The status line reports how many objects changed and how many already had the value.</li>
+<li>Numbers accept a decimal point or comma; Yes/No, colours, layer and style names are accepted as text; angles are typed in degrees; lineweights accept <code>0.25 mm</code>. Type the value without the unit suffix.</li>
+</ol>
+<h4>Cells that cannot be edited</h4>
+<table>
+<tr><th>Reason shown</th><th>Meaning</th></tr>
+<tr><td>Calculated value: change the formula in Schedule Properties.</td><td>Calculated, percentage and combined fields.</td></tr>
+<tr><td>This property cannot be changed (read only or calculated by AutoCAD).</td><td>For example geometry values, effective values, layer state.</td></tr>
+<tr><td>Objects of an xref are read only.</td><td>Objects from reference files.</td></tr>
+<tr><td>Total of the row's objects: itemize every instance to edit single values.</td><td>Total cells.</td></tr>
+</table>
+<p>Cells of a row whose objects have different values are editable too (typing a value sets it for all). Objects on <strong>locked layers</strong> are refused and reported.</p>
+<div class="warn">Writing back changes your drawing. Check the confirmation message and save the drawing afterwards.</div>
+
+<h2 id="tables">13. AutoCAD tables</h2>
+<h3>Insert</h3>
+<p>Select a schedule and click <strong>Insert table...</strong>. The dialog <em>Insert as AutoCAD table</em> asks:</p>
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td>Table style</td><td>The AutoCAD table style (fonts, borders, colours).</td></tr>
+<tr><td>Text height</td><td>In drawing units; empty = the text height of the table style.</td></tr>
+<tr><td>Layer</td><td>A layer of the drawing; an unknown name uses the current layer.</td></tr>
+<tr><td>Rows per table</td><td>Longer schedules are split into several tables side by side; empty = one table.</td></tr>
+<tr><td>Repeat the title in every part / Repeat the column headers in every part</td><td>For split tables.</td></tr>
+<tr><td>Group headers / Group footers and grand total / Blank rows</td><td>Which kinds of rows go into the table.</td></tr>
+<tr><td>Lock cells that cannot be written back (calculated values, totals, titles, headers)</td><td>Cells of writable properties stay editable.</td></tr>
+</table>
+<p>Click <strong>Insert</strong>, then pick the upper left corner in the drawing (<kbd>Esc</kbd> cancels). The window hides while you pick.</p>
+<h3>Update</h3>
+<p>The table keeps a link to its schedule. <strong>Update tables</strong> rebuilds it from the current objects with the stored options; <strong>Update all tables</strong> does it for every schedule. The same table object keeps its position, layer and style; rows and columns are adjusted and parts are added or erased when the number of rows changes. Tables do not update by themselves.</p>
+<h3>Edit in the table and write back</h3>
+<p>You can type new values directly into table cells. <strong>Apply table edits</strong> reads the cells you changed, shows what will be written (<em>Write N edited value(s) to M object(s)?</em>) and writes them to the objects. Edits that cannot be written (for example calculated cells or xref objects) are skipped and listed in the notes.</p>
+<p>If you click <em>Update tables</em> while edited cells exist, you are asked whether to write them to the objects first: <em>Yes</em> = write, then update; <em>No</em> = update and discard the edits; <em>Cancel</em> = do nothing.</p>
+
+<h2 id="export">14. Excel and CSV export</h2>
+<p><strong>Export...</strong> asks for a file name and format:</p>
+<ul>
+<li><strong>Excel workbook (*.xlsx)</strong> and <strong>Excel 97-2003 workbook (*.xls)</strong>: one sheet, a bold title row, a frozen header row, numbers as numbers with the field's number format, group headers, footers and the grand total in bold, conditional colours, column widths.</li>
+<li><strong>CSV, comma separated (*.csv)</strong> and <strong>Text, tab separated (*.txt)</strong>.</li>
+</ul>
+<p><strong>Export all</strong> writes every schedule of the drawing into one workbook, one sheet each. The export does not need Excel to be installed. The folder you used last is remembered.</p>
+<p>You can also select rows and press <kbd>Ctrl</kbd>+<kbd>C</kbd> to paste them into Excel.</p>
+
+<h2 id="templates">15. Templates (import/export)</h2>
+<p>A template is a file with one or more schedule definitions (fields, filters, sorting, formatting; no drawing data), with the extension <code>.sparkschedules.json</code>.</p>
+<ul>
+<li><strong>Export</strong> (below the schedule list): select the schedules (<kbd>Ctrl</kbd> / <kbd>Shift</kbd> for several) and save them.</li>
+<li><strong>Import</strong>: choose one or more template files. Imported schedules are added to the drawing; a name that already exists gets a number added. Files that cannot be read are reported in the notes and skipped.</li>
+</ul>
+<p>Use templates to share standard schedules (door list, layer list, pipe list ...) between drawings and colleagues. A template can use property sets that exist only in some drawings; fields that do not exist there are reported.</p>
+
+<h2 id="psets">16. Civil 3D property sets</h2>
+<p>In Civil 3D and in the AutoCAD verticals that have property sets (such as AutoCAD Architecture and MEP), the property set values attached to objects appear in <em>Available fields</em> in the group <strong>Property sets</strong>, named <code>PSet: Set.Property</code> (for example <code>PSet: Pipes.Material</code>). You can use them as fields, in filters, sorting, formulas, conditional formatting and templates, and edit them if the property set definition allows it.</p>
+<p>In plain AutoCAD there are no property sets, so the group does not appear and nothing else changes. No setting is needed; the support is detected automatically when you open the window.</p>
+
+<h2 id="shortcuts">17. Keyboard shortcuts and mouse</h2>
+<table>
+<tr><th>Key / action</th><th>Effect</th></tr>
+<tr><td><kbd>F2</kbd> or double-click an editable cell</td><td>Edit the cell</td></tr>
+<tr><td><kbd>Enter</kbd> / <kbd>Esc</kbd> in a cell</td><td>Commit / cancel the edit</td></tr>
+<tr><td>Double-click a row (not editable cell)</td><td>Zoom to the objects of the row</td></tr>
+<tr><td>Double-click a schedule in the list</td><td>Open its Schedule Properties</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> in the grid</td><td>Copy the selected rows (tab separated)</td></tr>
+<tr><td><kbd>Ctrl</kbd> / <kbd>Shift</kbd> + click</td><td>Select several rows or schedules</td></tr>
+<tr><td>Right-click</td><td>Context menu (copy, sort, hide, select, zoom)</td></tr>
+<tr><td><kbd>Esc</kbd> in a dialog</td><td>Close the dialog like Cancel</td></tr>
+<tr><td><kbd>Enter</kbd> in a dialog</td><td>Default button (OK / Insert)</td></tr>
+<tr><td><kbd>F1</kbd></td><td>AutoCAD's F1 opens AutoCAD help; use the ribbon button <em>Help</em> or the command <code>SPKSCHEDULESHELP</code> to open this guide.</td></tr>
+</table>
+
+<h2 id="troubleshooting">18. Troubleshooting</h2>
+<table>
+<tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>The panel <em>Spark Schedules</em> is not on the Add-ins tab</td><td>Check that the folder <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> exists. Restart AutoCAD. Type <code>SPKSCHEDULES</code> to test the command. If the ribbon is customized by a workspace, switch to the default workspace or use <code>CUI</code> / <code>WSCURRENT</code>.</td></tr>
+<tr><td>AutoCAD says the command is unknown</td><td>The bundle is not found or AutoCAD blocked it. Check <code>SECURELOAD</code> / <code>TRUSTEDPATHS</code>: the Autodesk ApplicationPlugins folders are trusted by default. Reinstall the app.</td></tr>
+<tr><td>"Open a drawing to see its schedules."</td><td>The window needs an active drawing.</td></tr>
+<tr><td>The schedule is empty</td><td>Check <em>Scope</em> (types ticked, scope, selection) and the <em>Filter</em> tab. The summary under the grid shows how many objects were read and how many passed the filter. Click <em>Refresh</em>.</td></tr>
+<tr><td>A column is empty</td><td>The property does not exist for those objects, or it has no value. Block attributes appear only for block references that have them.</td></tr>
+<tr><td>A cell cannot be edited</td><td>Hover over it for the reason (calculated, read only, xref, total, locked layer).</td></tr>
+<tr><td>The AutoCAD table is out of date</td><td>Click <em>Update tables</em>; tables never update by themselves.</td></tr>
+<tr><td>Update tables does nothing / "no table"</td><td>The tables must still exist in the drawing and must have been created by Spark Schedules. A schedule that was deleted can no longer update its tables.</td></tr>
+<tr><td>The schedules are gone after reopening the drawing</td><td>They are stored in the drawing; save the drawing after creating them. A drawing saved by a program that drops unknown data may lose them.</td></tr>
+<tr><td>A formula is rejected</td><td>Read the message under the box. Use <code>[brackets]</code> around names with operators; use a dot for decimals and commas between arguments.</td></tr>
+<tr><td>Property set fields are missing</td><td>Property sets exist in Civil 3D and AEC verticals only; the objects must have property sets attached.</td></tr>
+<tr><td>Excel export fails</td><td>The file may be open in Excel or in a folder you cannot write to. Close it or choose another location.</td></tr>
+<tr><td>Something else</td><td>Look at the log file (see <a href="#logs">Log files</a>) and write to <a href="mailto:s.pavlovitsky@gmail.com">support</a> with it.</td></tr>
+</table>
+
+<h2 id="faq">19. FAQ</h2>
+<h4>Does the app change my drawing?</h4>
+<p>Only when you ask it to: storing a schedule (a small data record in the drawing), inserting or updating a table, or writing an edited value back. Reading and exporting do not change the drawing.</p>
+<h4>Does it work in AutoCAD LT?</h4>
+<p>No. AutoCAD LT does not load .NET plug-ins.</p>
+<h4>Is it the same app for AutoCAD and Civil 3D?</h4>
+<p>Yes, one installer and one bundle serve AutoCAD and Civil 3D 2022 - 2027. In Civil 3D the property sets are added.</p>
+<h4>Do my colleagues need the app to open my drawing?</h4>
+<p>No. The drawing opens normally; the stored schedules are simply not shown without the app. Tables are ordinary AutoCAD tables.</p>
+<h4>Where are my schedules stored?</h4>
+<p>In the drawing, in a named record <code>SPARK_SCHEDULES</code>. Save the drawing to keep them.</p>
+<h4>Does it send data anywhere?</h4>
+<p>No. The app has no network access and collects no personal data (see <a href="PrivacyPolicy.html">Privacy Policy</a>).</p>
+<h4>Can it list objects inside blocks or xrefs?</h4>
+<p>Objects of xrefs can be included (read only). Use the type <code>BlockReference</code> to list blocks and their attributes.</p>
+<h4>Is Spark Schedules free?</h4>
+<p>Yes, version 1.0.0 is free; see the license agreement installed with the app.</p>
+<h4>Does it conflict with Spark.BIM?</h4>
+<p>No. Command names, bundle folder and assembly names are different, so both can be installed together.</p>
+
+<h2 id="logs">20. Log files and settings</h2>
+<ul>
+<li>Log files: <code>%LocalAppData%\Spark\Logs</code> (prefix <em>Schedules</em>). They contain technical messages and errors only (no drawing contents), kept on your computer.</li>
+<li>Settings: <code>%LocalAppData%\Spark\Schedules\settings.json</code> (window size, last export and template folders, table options).</li>
+<li>Delete these folders at any time; they are created again when needed.</li>
+</ul>
+<p>Paste <code>%LocalAppData%\Spark\Logs</code> into the Windows Explorer address bar to open the folder.</p>
+
+<h2 id="support">21. Support</h2>
+<p>Publisher: Stanislau Paulavitski<br>
+E-mail: <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a><br>
+Online: <a href="https://braileee.github.io/Spark.Schedule.Pages/">product page</a>, <a href="https://braileee.github.io/Spark.Schedule.Pages/help/">online help</a>, <a href="https://braileee.github.io/Spark.Schedule.Pages/privacy-policy.html">privacy policy</a><br>
+Source and issues: <a href="https://github.com/braileee/Spark.Schedule">https://github.com/braileee/Spark.Schedule</a></p>
+<p>When you write, please include the app version (1.0.0), the product and year (for example Civil 3D 2026), what you did and the latest log file.</p>
+
+<h2 id="privacy">22. Privacy</h2>
+<p>Spark Schedules does not collect or transmit personal data and does not use the network. Read the <a href="PrivacyPolicy.html">Privacy Policy</a>.</p>
+
+<h2 id="history">23. Version history</h2>
+<table>
+<tr><th>Version</th><th>Date</th><th>Changes</th></tr>
+<tr><td>1.0.0</td><td>2026-12-17</td><td>Initial release: schedules for AutoCAD and Civil 3D 2022 - 2027 with property, calculated, percentage, combined and count fields; filters; sorting, grouping and totals; formatting and conditional colours; writing edited values back; AutoCAD tables (insert, update, apply edits); Excel/CSV export; templates; Civil 3D property sets; Autodesk autoloader bundle with ribbon panel on the Add-ins tab; per-user installer (no administrator rights).</td></tr>
+</table>
+
+</main>
+</div>
+<footer>Spark Schedules 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski &middot; <a href="PrivacyPolicy.html">Privacy Policy</a> &middot; <a href="../">Home</a> &middot; <a href="../eula.html">License</a> &middot; <a href="../#support">Support</a></footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Spark Schedules: Revit-style schedules for AutoCAD and Civil 3D 2022-2027. List, filter, group, total and calculate object properties; export to Excel or AutoCAD tables.">
+<title>Spark Schedules - schedules for AutoCAD and Civil 3D</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="./"><img src="assets/icon-120.png" alt="" width="32" height="32"><span>Spark Schedules</span></a><nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="help/">Help</a><a href="privacy-policy.html">Privacy</a><a href="eula.html">License</a><a href="./#support">Support</a></nav></div></header>
+<main>
+<section class="hero">
+<div class="wrap">
+<img src="assets/icon-512.png" alt="Spark Schedules icon" width="160" height="160">
+<div>
+<h1>Spark Schedules</h1>
+<p>Revit-style schedules for AutoCAD and Civil 3D: list, filter, group, total and calculate the properties of drawing objects and export them to Excel or AutoCAD tables.</p>
+<!-- OWNER: replace the href="#app-store" below with the URL of the Autodesk App Store listing once the app is published. -->
+<a class="button" href="#app-store" id="app-store">Get it on the Autodesk App Store</a>
+<a class="button secondary" href="help/">Read the help</a>
+</div>
+</div>
+</section>
+
+<section id="features"><div class="wrap">
+<h2>Key features</h2>
+<div class="grid">
+<div class="card"><h3>List any objects</h3><p>Lines, polylines, blocks with attributes and dynamic block properties, text, hatches, layers, linetypes, text styles, dimension styles, block definitions, layouts and, in Civil 3D, alignments and other Civil objects.</p></div>
+<div class="card"><h3>Any property as a column</h3><p>Object properties, measured geometry (length, area, volume, extents), real colour, linetype and lineweight after ByLayer and ByBlock, layer state, location, XData and property set values in Civil 3D and AEC products.</p></div>
+<div class="card"><h3>Formulas, percentages, counts</h3><p>A formula language that follows Revit (if, and, or, round, concat, text functions and more), percentages of a total or group, combined columns and an object count.</p></div>
+<div class="card"><h3>Filter, sort, group, total</h3><p>14 filter operators, multi-level sorting and grouping with headers, footers, blank lines and grand totals; totals, minimum and maximum per column.</p></div>
+<div class="card"><h3>Formatting</h3><p>Decimals, rounding, unit multiplier, prefix and suffix, digit grouping, alignment, width and conditional colours.</p></div>
+<div class="card"><h3>Edit values back</h3><p>Edit a value in the schedule and write it back to all objects of the row in one safe step.</p></div>
+<div class="card"><h3>AutoCAD tables</h3><p>Insert a schedule as an AutoCAD table, split long tables, update the tables when the drawing changes and write values typed into table cells back to the objects.</p></div>
+<div class="card"><h3>Export</h3><p>Excel (.xlsx, .xls), CSV or text, one schedule or all schedules in one workbook.</p></div>
+<div class="card"><h3>Templates</h3><p>Save schedules as templates and import them into other drawings. Schedules are stored inside the drawing, so they travel with the file.</p></div>
+<div class="card"><h3>Offline and private</h3><p>Works offline, collects no data and loads only when you use it. Free.</p></div>
+</div>
+</div></section>
+
+<section class="alt" id="screenshots"><div class="wrap">
+<h2>Screenshots</h2>
+<!-- OWNER: replace each placeholder by an <img> from assets/screenshots/ (see assets/screenshots/README.md). -->
+<p class="muted">Placeholders: screenshots will be added here.</p>
+<div class="shots">
+<figure class="shot"><strong>Screenshot 1</strong><figcaption>Ribbon and window</figcaption></figure>
+<figure class="shot"><strong>Screenshot 2</strong><figcaption>Fields tab</figcaption></figure>
+<figure class="shot"><strong>Screenshot 3</strong><figcaption>Formatting and conditional colours</figcaption></figure>
+<figure class="shot"><strong>Screenshot 4</strong><figcaption>AutoCAD table</figcaption></figure>
+<figure class="shot"><strong>Screenshot 5</strong><figcaption>Calculated value dialog</figcaption></figure>
+<figure class="shot"><strong>Screenshot 6</strong><figcaption>Excel export</figcaption></figure>
+<figure class="shot"><strong>Screenshot 7</strong><figcaption>Civil 3D property sets</figcaption></figure>
+<figure class="shot"><strong>Screenshot 8</strong><figcaption>Filter and sorting tabs</figcaption></figure>
+</div>
+</div></section>
+
+<section id="compatibility"><div class="wrap">
+<h2>Compatibility</h2>
+<table>
+<tr><th>Products</th><td>AutoCAD 2022, 2023, 2024, 2025, 2026 and 2027; the AutoCAD verticals Architecture, Electrical, Mechanical and MEP; Civil 3D of the same years</td></tr>
+<tr><th>Operating system</th><td>Windows 10 and 11, 64-bit</td></tr>
+<tr><th>Not supported</th><td>AutoCAD LT (it cannot load .NET plug-ins)</td></tr>
+<tr><th>Property sets</th><td>Civil 3D and AEC products only, not plain AutoCAD</td></tr>
+</table>
+<p class="muted">One bundle serves all of them: the Autodesk autoloader picks the right component for the installed release.</p>
+</div></section>
+
+<section class="alt" id="install"><div class="wrap">
+<h2>Installation</h2>
+<p>Close AutoCAD or Civil 3D and run <code>Spark.Schedule-Setup-1.0.0.exe</code>. The installer works per user: it needs no administrator rights and installs to
+<code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code>. Start AutoCAD or Civil 3D: the app loads automatically (no <code>NETLOAD</code>), as the panel
+<strong>Spark Schedules</strong> on the Add-ins tab, or type <code>SPKSCHEDULES</code>. To uninstall use Windows Settings &rarr; Apps. See the <a href="help/#install">help</a> for details.</p>
+</div></section>
+
+<section id="support"><div class="wrap">
+<h2>Support</h2>
+<!-- OWNER: add the support e-mail address (CompanyDetails Email in bundle/PackageContents.xml of Spark.Schedule) here as a mailto: link. -->
+<p>Support is provided by e-mail by the publisher, Stanislau Paulavitski. The contact e-mail address is given in the <a href="privacy-policy.html">privacy policy</a> and in the <a href="help/#support">help</a>.
+Please include the app version (1.0.0), your product and year (for example Civil 3D 2026), a short description of what you did and the latest log file from <code>%LocalAppData%\Spark\Logs</code>.
+We aim to answer within a few working days.</p>
+<p>Documents: <a href="help/">Help</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="eula.html">License agreement</a></p>
+</div></section>
+
+<section class="alt" id="release-notes"><div class="wrap">
+<h2>Version 1.0.0 &middot; release notes</h2>
+<p class="muted">2026-12-17 &middot; Initial release. One bundle for AutoCAD and Civil 3D 2022 - 2027 (and the AutoCAD verticals).</p>
+<ul>
+<li>Commands <code>SPKSCHEDULES</code> (opens the Spark Schedules window) and <code>SPKSCHEDULESHELP</code> (opens the local help); ribbon panel &ldquo;Spark Schedules&rdquo; on the Add-ins tab.</li>
+<li>Schedules of drawing objects, stored in the drawing; scope: whole drawing, model space, current space or selected objects; optional xrefs (read only).</li>
+<li>Fields, calculated values with 32 functions, percentages, combined columns and object count; filters with 14 operators; multi-level sorting and grouping with totals.</li>
+<li>Formatting with conditional colours; editing values in the schedule and writing them back to the objects.</li>
+<li>AutoCAD tables (insert, update, apply edits); export to Excel, CSV and text; schedule templates; Civil 3D property sets.</li>
+<li>Autodesk autoloader bundle with demand loading, per-user installer, local help and privacy policy.</li>
+</ul>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Spark Schedules 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="./">Home</a> &middot; <a href="help/">Help</a> &middot; <a href="privacy-policy.html">Privacy</a> &middot; <a href="eula.html">License</a> &middot; <a href="./#support">Support</a></p></div></footer>
+</body>
+</html>
