@@ -104,9 +104,10 @@ footer a{margin:0 4px}
 <li><a href="#troubleshooting">18. Troubleshooting</a></li>
 <li><a href="#faq">19. FAQ</a></li>
 <li><a href="#logs">20. Log files and settings</a></li>
-<li><a href="#support">21. Support</a></li>
-<li><a href="#privacy">22. Privacy</a></li>
-<li><a href="#history">23. Version history</a></li>
+<li><a href="#updates">21. Automatic updates</a></li>
+<li><a href="#support">22. Support</a></li>
+<li><a href="#privacy">23. Privacy</a></li>
+<li><a href="#history">24. Version history</a></li>
 </ol>
 </nav>
 <main>
@@ -122,7 +123,7 @@ footer a{margin:0 4px}
 <li><strong>Output:</strong> Excel (<code>.xlsx</code>, <code>.xls</code>), CSV and text export; AutoCAD tables that you can update and edit.</li>
 <li><strong>Templates.</strong> Export schedules to a file and import them into other drawings.</li>
 <li><strong>Civil 3D property sets</strong> (and those of other AEC verticals) appear automatically as fields.</li>
-<li>Schedules are stored <strong>inside the drawing</strong>. Nothing is sent over the network.</li>
+<li>Schedules are stored <strong>inside the drawing</strong>. No drawing data is ever sent anywhere; the only network use is the optional, silent <a href="#updates">automatic update</a> (once a day at most, switch it off with a checkbox).</li>
 </ul>
 
 <h2 id="requirements">2. Requirements</h2>
@@ -133,7 +134,7 @@ footer a{margin:0 4px}
 <tr><td>Civil 3D</td><td>Civil 3D 2022 - 2027</td></tr>
 <tr><td>Other verticals</td><td>AutoCAD Architecture, Electrical, Mechanical and MEP 2022 - 2027 (they load the same bundle)</td></tr>
 <tr><td>Rights</td><td>No administrator rights are needed: the installer installs for the current user only.</td></tr>
-<tr><td>Network</td><td>Not needed. The app works offline.</td></tr>
+<tr><td>Network</td><td>Not needed. The app works offline. An internet connection is used only for the optional <a href="#updates">automatic update</a>.</td></tr>
 </table>
 <p>AutoCAD LT is not supported (it cannot load .NET plug-ins).</p>
 
@@ -146,7 +147,7 @@ footer a{margin:0 4px}
 <li>Open the <strong>Add-ins</strong> tab of the ribbon. The panel <strong>Spark Schedules</strong> has the buttons <em>Schedules</em> and <em>Help</em>. You can also type <code>SPKSCHEDULES</code> or <code>SPKSCHEDULESHELP</code> on the command line.</li>
 </ol>
 <p>The installer copies the application bundle to <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> (your user profile; no administrator rights needed). AutoCAD scans this folder on startup. The plug-in is loaded when you first use one of its commands (demand loading), so AutoCAD starts as fast as before.</p>
-<p>Silent installation (for IT departments): <code>Spark.Schedule-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES</code>.</p>
+<p>Silent installation (for IT departments): <code>Spark.Schedule-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES</code>. Newer versions install over the old one; the app can also update itself (see <a href="#updates">Automatic updates</a>).</p>
 <div class="note">If you use the Spark.BIM suite as well: its Schedules commands have other names (<code>SparkSchedules</code>, <code>Civil3DSchedules</code>), so both can be installed side by side.</div>
 
 <h2 id="uninstall">4. Uninstallation</h2>
@@ -225,6 +226,7 @@ footer a{margin:0 4px}
 <ul>
 <li><strong>Select in drawing</strong>: selects the objects of the selected rows in the drawing.</li>
 <li><strong>Zoom to</strong>: zooms to the objects of the selected rows (also: double-click a row).</li>
+<li><strong>Help</strong> and <strong>Privacy policy</strong> links, and the checkbox <strong>Update automatically</strong> with a hint about the state of the update (see <a href="#updates">Automatic updates</a>).</li>
 </ul>
 
 <h2 id="props">7. Schedule Properties</h2>
@@ -501,6 +503,8 @@ pi() * Radius ^ 2</pre>
 <tr><td>A formula is rejected</td><td>Read the message under the box. Use <code>[brackets]</code> around names with operators; use a dot for decimals and commas between arguments.</td></tr>
 <tr><td>Property set fields are missing</td><td>Property sets exist in Civil 3D and AEC verticals only; the objects must have property sets attached.</td></tr>
 <tr><td>Excel export fails</td><td>The file may be open in Excel or in a folder you cannot write to. Close it or choose another location.</td></tr>
+<tr><td>The app was not updated</td><td>Check that <em>Update automatically</em> is ticked in the footer of the Schedules window and that <code>SPARK_SCHEDULES_NO_UPDATE</code> is not set. The check runs at most once a day, and the new version is installed after you close <strong>all</strong> AutoCAD windows. Look at the hint beside the checkbox and at <code>%LocalAppData%\Spark\Schedules\Updates\install.log</code>. A firewall or proxy that blocks <code>braileee.github.io</code> stops the check; install the latest installer manually from the product page.</td></tr>
+<tr><td>I do not want automatic updates</td><td>Untick <em>Update automatically</em> in the footer of the Schedules window, or set the environment variable <code>SPARK_SCHEDULES_NO_UPDATE=1</code>.</td></tr>
 <tr><td>Something else</td><td>Look at the log file (see <a href="#logs">Log files</a>) and write to <a href="mailto:s.pavlovitsky@gmail.com">support</a> with it.</td></tr>
 </table>
 
@@ -516,7 +520,7 @@ pi() * Radius ^ 2</pre>
 <h4>Where are my schedules stored?</h4>
 <p>In the drawing, in a named record <code>SPARK_SCHEDULES</code>. Save the drawing to keep them.</p>
 <h4>Does it send data anywhere?</h4>
-<p>No. The app has no network access and collects no personal data (see <a href="PrivacyPolicy.html">Privacy Policy</a>).</p>
+<p>No drawing data, no personal data and no identifiers are sent. The only network use is the optional automatic update: at most one request per day for the number of the newest version (GitHub Pages may log the IP address like any web server), and the download of the installer when there is a new version. It can be switched off (see <a href="#updates">Automatic updates</a> and the <a href="PrivacyPolicy.html">Privacy Policy</a>).</p>
 <h4>Can it list objects inside blocks or xrefs?</h4>
 <p>Objects of xrefs can be included (read only). Use the type <code>BlockReference</code> to list blocks and their attributes.</p>
 <h4>Is Spark Schedules free?</h4>
@@ -528,21 +532,44 @@ pi() * Radius ^ 2</pre>
 <ul>
 <li>Log files: <code>%LocalAppData%\Spark\Logs</code> (prefix <em>Schedules</em>). They contain technical messages and errors only (no drawing contents), kept on your computer.</li>
 <li>Settings: <code>%LocalAppData%\Spark\Schedules\settings.json</code> (window size, last export and template folders, table options).</li>
+<li>Update settings and state: <code>%LocalAppData%\Spark\Schedules\update.json</code>; downloaded installer: <code>%LocalAppData%\Spark\Schedules\Updates</code> (see <a href="#updates">Automatic updates</a>).</li>
 <li>Delete these folders at any time; they are created again when needed.</li>
 </ul>
 <p>Paste <code>%LocalAppData%\Spark\Logs</code> into the Windows Explorer address bar to open the folder.</p>
 
-<h2 id="support">21. Support</h2>
+<h2 id="updates">21. Automatic updates</h2>
+<p>Spark Schedules can keep itself up to date, silently and without any dialog:</p>
+<ol>
+<li>When you run <code>SPKSCHEDULES</code>, a background check asks the public update file <code>https://braileee.github.io/Spark.Schedule.Pages/updates/latest.json</code> (GitHub Pages) for the newest version number. This happens <strong>at most once a day</strong>, in the background; AutoCAD and the command are never held up. If you are offline, nothing happens and the check is repeated later.</li>
+<li>If a newer version exists, its installer is downloaded to <code>%LocalAppData%\Spark\Schedules\Updates</code> and verified (size and SHA-256 checksum from the update file). An installer that does not match is deleted.</li>
+<li>When you <strong>close AutoCAD</strong>, the verified installer starts silently in the background, waits until AutoCAD (and any other AutoCAD of yours) has exited, and then installs the new version over the old one. The next time you start AutoCAD you have the new version. Your settings and your schedules are not touched.</li>
+</ol>
+<h3>Switching it off</h3>
+<ul>
+<li><strong>Per user:</strong> untick <em>Update automatically</em> in the footer of the Schedules window (default: ticked). Unticking also cancels a downloaded update that has not been installed yet. The hint beside the checkbox shows the state, for example <em>Up to date (1.0.0)</em>, <em>Version 1.0.1 will be installed when AutoCAD closes</em> or <em>Last check failed, will retry later</em>.</li>
+<li><strong>For IT departments:</strong> set the environment variable <code>SPARK_SCHEDULES_NO_UPDATE=1</code> (no check, no download, no install; the checkbox is disabled).</li>
+</ul>
+<h3>What is sent</h3>
+<p>One HTTPS request for a small text file per day, at most, to <code>braileee.github.io</code>, and the download of the installer when a new version exists. Like any web server, GitHub Pages may log the IP address of the request. The app sends no personal data, no drawing data, no identifiers and no cookies; its name and version are part of the standard <code>User-Agent</code> header. See the <a href="PrivacyPolicy.html">Privacy Policy</a>.</p>
+<h3>Files</h3>
+<ul>
+<li><code>%LocalAppData%\Spark\Schedules\update.json</code>: your choice and the state of the update (last check, waiting installer).</li>
+<li><code>%LocalAppData%\Spark\Schedules\Updates</code>: the downloaded installer and <code>install.log</code> of the silent installation.</li>
+<li><code>%LocalAppData%\Spark\Logs\Schedules_update_*.log</code>: written only when something happened (a failed check, a download, an installation started).</li>
+</ul>
+<p>A failed installation is tried at most three times per version; then the hint asks you to install manually. You can always download the installer yourself and run it: it installs over the existing version.</p>
+
+<h2 id="support">22. Support</h2>
 <p>Publisher: Stanislau Paulavitski<br>
 E-mail: <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a><br>
 Online: <a href="https://braileee.github.io/Spark.Schedule.Pages/">product page</a>, <a href="https://braileee.github.io/Spark.Schedule.Pages/help/">online help</a>, <a href="https://braileee.github.io/Spark.Schedule.Pages/privacy-policy.html">privacy policy</a><br>
 Source and issues: <a href="https://github.com/braileee/Spark.Schedule">https://github.com/braileee/Spark.Schedule</a></p>
 <p>When you write, please include the app version (1.0.0), the product and year (for example Civil 3D 2026), what you did and the latest log file.</p>
 
-<h2 id="privacy">22. Privacy</h2>
-<p>Spark Schedules does not collect or transmit personal data and does not use the network. Read the <a href="PrivacyPolicy.html">Privacy Policy</a>.</p>
+<h2 id="privacy">23. Privacy</h2>
+<p>Spark Schedules does not collect or transmit personal data or drawing data. Its only network use is the optional automatic update (<a href="#updates">Automatic updates</a>): one request per day, at most, for a version number, which you can switch off. Read the <a href="PrivacyPolicy.html">Privacy Policy</a>.</p>
 
-<h2 id="history">23. Version history</h2>
+<h2 id="history">24. Version history</h2>
 <table>
 <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
 <tr><td>1.0.0</td><td>2026-12-17</td><td>Initial release: schedules for AutoCAD and Civil 3D 2022 - 2027 with property, calculated, percentage, combined and count fields; filters; sorting, grouping and totals; formatting and conditional colours; writing edited values back; AutoCAD tables (insert, update, apply edits); Excel/CSV export; templates; Civil 3D property sets; Autodesk autoloader bundle with ribbon panel on the Add-ins tab; per-user installer (no administrator rights).</td></tr>

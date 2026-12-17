@@ -12,6 +12,7 @@ Published at <https://braileee.github.io/Spark.Schedule.Pages/>
 | `/privacy-policy.html` | `privacy-policy.html` | generated: `docs/Help/PrivacyPolicy.html` |
 | `/eula.html` | `eula.html` | generated: `docs/EULA.txt` |
 | `/#support` | `index.html`, section `support` | hand-written |
+| `/updates/latest.json` | `updates/latest.json`, `updates/Spark.Schedule-Setup-<version>.exe` | the app's update feed, written by `tools/publish-update.py` of Spark.Schedule (see `updates/README.md`) |
 
 `assets/site.css` is the one stylesheet (light / dark via `prefers-color-scheme`). `404.html`, `robots.txt` and `.nojekyll` are standard Pages files.
 The Autodesk App Store form and the bundle manifest (`PackageContents.xml`) use these URLs.
