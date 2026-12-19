@@ -249,7 +249,7 @@ footer a{margin:0 4px}
 <ul>
 <li>A title band above the grid shows the schedule title (if enabled in <em>Appearance</em>).</li>
 <li>Group headers and footers are tinted and bold, the grand total is bold on the header colour, and rows can be striped. Cells with conditional formatting get their colour.</li>
-<li><strong>Black values can be edited</strong> (<kbd>F2</kbd> or double-click); <strong>grey values are calculated or read only</strong>. Hover over a grey cell to see the reason.</li>
+<li><strong>Values in normal text colour can be edited</strong> (<kbd>F2</kbd> or double-click); <strong>grey values are calculated or read only</strong>. Hover over a grey cell to see the reason.</li>
 <li>Hover a row to see its tooltip. Click a row to highlight its objects in the drawing; double-click selects them (see <a href="#preview">Geometry preview and highlighting</a>). A bar above the grid tells you when the AutoCAD tables of the schedule are out of date.</li>
 <li>Columns can be resized by dragging the header border; the width is remembered in the schedule.</li>
 </ul>
@@ -329,6 +329,7 @@ footer a{margin:0 4px}
 <table>
 <tr><th>Option</th><th>Meaning</th></tr>
 <tr><td>Grand totals + display + Title</td><td>Adds a grand total row at the end. The drop-down chooses what it shows: <em>Title, count, and totals</em>, <em>Title and totals</em>, <em>Count and totals</em> or <em>Totals only</em>. <em>Title</em> is the text of the row.</td></tr>
+<tr><td>Total every number field automatically</td><td>On: every field whose values are all numbers gets a total in footers and the grand total, even without <em>Calculate totals</em> (the behaviour of schedules made with 1.0.0, which keep it on). Off (new schedules): only the fields set on the Formatting tab are totalled.</td></tr>
 <tr><td>Itemize every instance</td><td>On: one row per object. Off: objects with equal values in every sort level share one row (counts and totals per row). With no sort level and the option off, the whole schedule is a single row.</td></tr>
 <tr><td>Add level</td><td>Adds a sort level (the first one is the outermost). Each level has a field, an order (<em>Ascending</em> / <em>Descending</em>), <strong>Up</strong> / <strong>Down</strong> / <strong>Remove</strong> buttons and:</td></tr>
 <tr><td>&nbsp;&nbsp;Header</td><td>Inserts a group header row with the group value.</td></tr>
@@ -336,7 +337,7 @@ footer a{margin:0 4px}
 <tr><td>&nbsp;&nbsp;Blank line</td><td>Inserts an empty row after each group.</td></tr>
 </table>
 <p>The field lists of the sort levels are the fields of the schedule, as in the Filter tab. Removing a field that a filter or sort level uses asks first and removes those too. A schedule from an earlier version whose filters or sort levels name a property that is not a field gets a hidden field for it when Schedule Properties opens (the table does not change); the dialog says so.</p>
-<p>Text sorts in natural order (<code>P2</code> before <code>P10</code>), numbers by value. Totals are calculated for fields set to <em>Calculate totals / minimum / maximum</em> on the Formatting tab.</p>
+<p>Text sorts in natural order (<code>P2</code> before <code>P10</code>), numbers by value. Totals are calculated for fields set to <em>Calculate totals / minimum / maximum</em> on the Formatting tab (and, with <em>Total every number field automatically</em> on, for every field whose values are all numbers).</p>
 
 <h3 id="tab-references">References tab (Civil 3D)</h3>
 <p>The References tab (between <em>Sorting/Grouping</em> and <em>Formatting</em>) links the schedule to alignments and TIN / grid surfaces of the drawing, so every row gets a station and offset along an alignment or an elevation on a surface. It works in Civil 3D; in plain AutoCAD the tab only says that Civil 3D is needed.</p>
@@ -487,7 +488,7 @@ pi() * Radius ^ 2</pre>
 
 <h2 id="editing">12. Editing cells and writing back</h2>
 <ol>
-<li>Black values in the grid are editable. Press <kbd>F2</kbd> or double-click the cell, type the new value and press <kbd>Enter</kbd>. <kbd>Esc</kbd> cancels.</li>
+<li>Values in normal text colour (not grey) are editable. Press <kbd>F2</kbd> or double-click the cell, type the new value and press <kbd>Enter</kbd>. <kbd>Esc</kbd> cancels.</li>
 <li>The new value is written to every object of the row. If the row stands for more than one object (a total row, itemize off), you are asked to confirm: <em>This changes ... of N objects to '...'. Continue?</em></li>
 <li>The write is all or nothing: all objects change in one operation or none does (use AutoCAD's <code>UNDO</code> if you need to take it back). The status line reports how many objects changed and how many already had the value.</li>
 <li>Numbers accept a decimal point or comma; Yes/No, colours, layer and style names are accepted as text; angles are typed in degrees; lineweights accept <code>0.25 mm</code>. Type the value without the unit suffix.</li>
