@@ -84,6 +84,7 @@ footer a{margin:0 4px}
  <li><a href="#tab-fields">Fields tab</a></li>
  <li><a href="#tab-filter">Filter tab</a></li>
  <li><a href="#tab-sorting">Sorting/Grouping tab</a></li>
+ <li><a href="#tab-references">References tab (Civil 3D)</a></li>
  <li><a href="#tab-formatting">Formatting tab</a></li>
  <li><a href="#tab-units">Units tab</a></li>
  <li><a href="#tab-appearance">Appearance tab</a></li>
@@ -101,6 +102,13 @@ footer a{margin:0 4px}
 <li><a href="#scope">11. Scope: all objects, selection, xrefs</a></li>
 <li><a href="#editing">12. Editing cells and writing back</a></li>
 <li><a href="#units">12a. Units</a></li>
+<li><a href="#segments">12b. Segments and points</a>
+ <ol>
+ <li><a href="#segments-polylines">Polylines and 3D polylines</a></li>
+ <li><a href="#segments-civil">Feature lines, alignments, profiles (Civil 3D)</a></li>
+ <li><a href="#slopes">Slopes</a></li>
+ </ol></li>
+<li><a href="#corridors">12c. Corridor regions and applied assemblies (Civil 3D)</a></li>
 <li><a href="#key-schedules">13. Key schedules</a></li>
 <li><a href="#preview">14. Geometry preview and highlighting</a></li>
 <li><a href="#tables">15. AutoCAD tables and table styles</a></li>
@@ -132,6 +140,8 @@ footer a{margin:0 4px}
 <li><strong>Output:</strong> Excel (<code>.xlsx</code>, <code>.xls</code>) and CSV export with an export window; AutoCAD tables that follow your table style and update in place, also before saving or plotting (optional).</li>
 <li><strong>Templates and settings.</strong> Export schedules to a file and import them into other drawings, or take only the settings of a template into a schedule; export and import your own settings.</li>
 <li><strong>Civil 3D property sets</strong> (and those of other AEC verticals) appear automatically as fields.</li>
+<li><strong>Segments and points.</strong> One row per segment or vertex of polylines, 3D polylines and (Civil 3D) feature lines, alignments and profiles: coordinates, 2D / 3D lengths, slopes in %, 1:n, degrees ...; see <a href="#segments">Segments and points</a>.</li>
+<li><strong>Corridors and references (Civil 3D).</strong> Corridor regions, applied assemblies and subassembly parameters as schedules (<a href="#corridors">Corridors</a>); station / offset to an alignment and elevation on a surface for any object (<a href="#tab-references">References tab</a>).</li>
 <li><strong>Many schedules per drawing.</strong> Find them with search, filters, folders, favorites and tags.</li>
 <li>Schedules are stored <strong>inside the drawing</strong>. No drawing data is ever sent anywhere; the only network use is the optional, silent <a href="#updates">automatic update</a> (once a day at most, switch it off with a checkbox).</li>
 </ul>
@@ -264,7 +274,7 @@ footer a{margin:0 4px}
 </ul>
 
 <h2 id="props">7. Schedule Properties</h2>
-<p>The dialog is titled <em>New Schedule</em> for a new schedule and <em>Schedule Properties - &lt;name&gt;</em> otherwise. It has seven tabs. <strong>OK</strong> applies the changes, stores the schedule in the drawing and builds it; <strong>Cancel</strong> discards the changes. The dialog can be resized; its size is remembered.</p>
+<p>The dialog is titled <em>New Schedule</em> for a new schedule and <em>Schedule Properties - &lt;name&gt;</em> otherwise. It has eight tabs: Scope, Fields, Filter, Sorting/Grouping, References, Formatting, Units and Appearance. <strong>OK</strong> applies the changes, stores the schedule in the drawing and builds it; <strong>Cancel</strong> discards the changes. The dialog can be resized; its size is remembered.</p>
 
 <h3 id="tab-scope">Scope tab</h3>
 <table>
@@ -275,7 +285,7 @@ footer a{margin:0 4px}
 <tr><td>Use current selection</td><td>Takes the objects selected in the drawing now. The selection is kept while the window is open; it is not stored in the drawing.</td></tr>
 <tr><td>Include objects of xrefs (read only)</td><td>Also lists objects of reference files. Tick xrefs to limit the schedule to them; none ticked means every loaded xref. The column <code>Location: Reference</code> names the xref of an object.</td></tr>
 <tr><td>Pick in drawing (object types)</td><td>Next to the list of object types: the dialog closes (the window is hidden, the palette stays), the command line asks <em>Select objects to take their type (category)</em> and afterwards the types of the picked objects are ticked. Types that are already ticked stay ticked; a line under the list says what was ticked. <kbd>Esc</kbd> changes nothing. Objects inside an xref cannot be picked by their own type (picking the xref gives <code>BlockReference</code>): to list xref objects, tick the type and <em>Include objects of xrefs</em>. The same button exists in the key schedule editor (<em>Objects that can have this key</em>).</td></tr>
-<tr><td>Object types</td><td>The types to list, with their counts in the drawing (the class names such as <code>Line</code>, <code>BlockReference</code>, <code>Alignment</code> ...). The <em>search box</em> filters the list; <em>Untick all</em> clears it. With none ticked, every graphical object type is listed (a schedule of several types). Non-graphical types are also available: <code>Layer</code>, <code>Linetype</code>, <code>TextStyle</code>, <code>DimStyle</code>, <code>BlockDefinition</code> and <code>Layout</code> (these always read the whole drawing).</td></tr>
+<tr><td>Object types</td><td>The types to list, with their counts in the drawing (the class names such as <code>Line</code>, <code>BlockReference</code>, <code>Alignment</code> ...). The <em>search box</em> filters the list; <em>Untick all</em> clears it. With none ticked, every graphical object type is listed (a schedule of several types). Besides object types the list offers <em>part categories</em> (one row per segment or vertex of an object, see <a href="#segments">Segments and points</a>; in Civil 3D also corridor categories, see <a href="#corridors">Corridors</a>). Non-graphical types are also available: <code>Layer</code>, <code>Linetype</code>, <code>TextStyle</code>, <code>DimStyle</code>, <code>BlockDefinition</code> and <code>Layout</code> (these always read the whole drawing).</td></tr>
 </table>
 
 <h3 id="tab-fields">Fields tab</h3>
@@ -302,6 +312,8 @@ footer a{margin:0 4px}
 <tr><td>Dynamic block properties</td><td>The custom properties of dynamic blocks.</td></tr>
 <tr><td>Property sets</td><td><code>PSet: Set.Property</code> (Civil 3D and AEC verticals only, see <a href="#psets">Civil 3D property sets</a>).</td></tr>
 <tr><td>XData</td><td><code>XData: APP</code>, the extended data of an application.</td></tr>
+<tr><td>Segments / Points / Corridor</td><td>Only with a part category ticked: <code>Segment: ...</code>, <code>Point: ...</code>, <code>Region: ...</code>, <code>Assembly: ...</code>, <code>Subassembly: ...</code> (read only, see <a href="#segments">Segments and points</a> and <a href="#corridors">Corridors</a>).</td></tr>
+<tr><td>References</td><td><code>Ref: Name.Property</code>, only after a reference was added on the <a href="#tab-references">References tab</a> (Civil 3D).</td></tr>
 </table>
 <p>Hover a field in either list to see its type and description.</p>
 <h4>Several object types</h4>
@@ -326,6 +338,22 @@ footer a{margin:0 4px}
 <p>The field lists of the sort levels are the fields of the schedule, as in the Filter tab. Removing a field that a filter or sort level uses asks first and removes those too. A schedule from an earlier version whose filters or sort levels name a property that is not a field gets a hidden field for it when Schedule Properties opens (the table does not change); the dialog says so.</p>
 <p>Text sorts in natural order (<code>P2</code> before <code>P10</code>), numbers by value. Totals are calculated for fields set to <em>Calculate totals / minimum / maximum</em> on the Formatting tab.</p>
 
+<h3 id="tab-references">References tab (Civil 3D)</h3>
+<p>The References tab (between <em>Sorting/Grouping</em> and <em>Formatting</em>) links the schedule to alignments and TIN / grid surfaces of the drawing, so every row gets a station and offset along an alignment or an elevation on a surface. It works in Civil 3D; in plain AutoCAD the tab only says that Civil 3D is needed.</p>
+<ul>
+<li><strong>Add alignment / Add surface</strong> creates a reference. Choose the target in the drop-down (type to search) or with <strong>Pick in drawing</strong> (the dialog closes, you pick the object, it opens again with your edits kept). If the drawing has only one alignment / surface it is chosen for you. Data shortcut references are listed; targets inside xrefs are not.</li>
+<li><strong>Name</strong>: the reference name used in the property names (default: the name of the target). Renaming updates the fields, filters, sorting and formulas that use it.</li>
+<li><strong>Point of the row</strong>: which point of each object is measured: <em>Location</em> (insertion point, position or centre; the middle of a curve), <em>Start</em>, <em>End</em> or <em>Middle</em>. Segment and vertex rows (see <a href="#segments">Segments and points</a>) use their own point.</li>
+<li><strong>Remove</strong> asks first and also removes the fields, filters and sort levels that use the reference.</li>
+</ul>
+<p>The new properties appear in the Fields tab, group <strong>References</strong> (read only):</p>
+<table>
+<tr><th>Reference to</th><th>Properties</th></tr>
+<tr><td>Alignment</td><td><code>Ref: Name.Name</code>, <code>.Station</code>, <code>.Offset</code>, <code>.Side</code> (Left / Right / On), <code>.Station text</code> (the station with equations, for example 0+123.45), <code>.Distance</code></td></tr>
+<tr><td>Surface</td><td><code>Ref: Name.Name</code>, <code>.X</code>, <code>.Y</code>, <code>.Z</code> (the point projected vertically onto the surface), <code>.Elevation difference</code> (Z of the object minus Z of the surface)</td></tr>
+</table>
+<p>The numbers are lengths (drawing units, converted by the Units tab). A point outside the station range of the alignment, or outside the surface (or in a hole of it), gets empty cells. Several references can be used in one schedule; only the ones whose properties are used are calculated.</p>
+
 <h3 id="tab-formatting">Formatting tab</h3>
 <p>Select a field in the list; its settings are on the right.</p>
 <table>
@@ -348,12 +376,12 @@ footer a{margin:0 4px}
 <tr><td>Show zero as blank</td><td>Zero values are shown as empty cells.</td></tr>
 </table>
 <h4>Units of a field</h4>
-<p>Fields that are a length, area, volume or angle have three more options (see <a href="#units">Units</a>): <em>Dimension</em> (Automatic, None, Length, Area, Volume, Angle; use it to declare that a property-set or calculated value is a length), <em>Unit</em> (<em>Use schedule setting</em> or a unit of that dimension), <em>Show unit</em>: <em>Use schedule setting</em>, <em>None</em>, <em>In header</em> (<code>Length [m]</code>), <em>In values</em> (<code>12.50 m</code>) or <em>Header and values</em>, <em>Unit position</em> (<em>Use schedule setting</em>, <em>After the number</em> <code>12.50 mm</code> or <em>Before the number</em> <code>mm 12.50</code>) and <em>Unit label</em> (your own text for the unit, for example <code>MM</code> or <code>metres</code>; empty = the unit's own label; used in the heading <code>[label]</code> and in the values). Fields without a dimension never show a unit.</p>
+<p>Fields that are a length, area, volume, angle or slope have three more options (see <a href="#units">Units</a>): <em>Dimension</em> (Automatic, None, Length, Area, Volume, Angle, Slope (rise / run); use it to declare that a property-set or calculated value is a length or a slope), <em>Unit</em> (<em>Use schedule setting</em> or a unit of that dimension), <em>Show unit</em>: <em>Use schedule setting</em>, <em>None</em>, <em>In header</em> (<code>Length [m]</code>), <em>In values</em> (<code>12.50 m</code>) or <em>Header and values</em>, <em>Unit position</em> (<em>Use schedule setting</em>, <em>After the number</em> <code>12.50 mm</code> or <em>Before the number</em> <code>mm 12.50</code>) and <em>Unit label</em> (your own text for the unit, for example <code>MM</code> or <code>metres</code>; empty = the unit's own label; used in the heading <code>[label]</code> and in the values). Fields without a dimension never show a unit.</p>
 <h4>Conditional formatting</h4>
 <p>Data cells of the field get a background colour when a condition holds; the first matching condition wins. Click <strong>Add condition</strong>, choose a field, an operator, a value, and a colour from the swatches or type <code>#RRGGBB</code>. <strong>Remove</strong> deletes a condition. The colours also appear in the AutoCAD table and in the Excel export.</p>
 
 <h3 id="tab-units">Units tab</h3>
-<p>Shows the units of the active drawing (insertion units, linear and angular display units) and sets the units the schedule shows: <em>Length</em>, <em>Area</em>, <em>Volume</em> and <em>Angle</em> (each <em>Drawing units</em> by default = no conversion), the <em>length style</em> (Decimal, Drawing units' own style, Engineering, Architectural, Fractional), the decimals, <em>Unit position</em> (after / before the number) and <em>Unit symbols</em> (<em>Symbols</em>: m&sup2;, m&sup3;, &deg;; or <em>Letters</em>: m2, m3, deg) for all fields, <em>Show unit</em> for all fields (new schedules: <em>In header</em>; schedules from earlier versions: <em>None</em>) and <em>If the drawing has no units</em> (treat it as a chosen unit). See <a href="#units">Units</a>.</p>
+<p>Shows the units of the active drawing (insertion units, linear and angular display units) and sets the units the schedule shows: <em>Length</em>, <em>Area</em>, <em>Volume</em> and <em>Angle</em> (each <em>Drawing units</em> by default = no conversion), the <em>length style</em> (Decimal, Drawing units' own style, Engineering, Architectural, Fractional), the decimals, <em>Unit position</em> (after / before the number) and <em>Unit symbols</em> (<em>Symbols</em>: m&sup2;, m&sup3;, &deg;; or <em>Letters</em>: m2, m3, deg) for all fields, <em>Show unit</em> for all fields (new schedules: <em>In header</em>; schedules from earlier versions: <em>None</em>) <em>If the drawing has no units</em> (treat it as a chosen unit) and <em>Slopes</em> (the notation and the decimals of slope fields, see <a href="#slopes">Slopes</a>). See <a href="#units">Units</a>.</p>
 
 <h3 id="tab-appearance">Appearance tab</h3>
 <table>
@@ -486,6 +514,85 @@ pi() * Radius ^ 2</pre>
 <li><strong>Writing back:</strong> a value you type is converted back to the drawing unit. You may type it with or without the unit, before or after the number, with or without a space (<code>12,5 m&sup2;</code>, <code>m2 12,5</code>, <code>250 mm</code>, <code>3'-6 1/2"</code>); the default symbol, the letters spelling and your own label are accepted. Without a unit it is taken in the unit shown; your own label means "in the shown unit". Typing a unit in a drawing without units is refused.</li>
 <li><strong>Drawings without units</strong> (<code>INSUNITS</code> = Unitless) cannot be converted: the schedule shows a warning and the values as they are. Choose <em>If the drawing has no units</em> in the Units tab to treat them as, for example, millimetres.</li>
 <li>Surveyor's units are not supported. Existing schedules keep their look until you change their units.</li>
+</ul>
+
+<h2 id="segments">12b. Segments and points</h2>
+<p>Besides whole objects, a schedule can list the <em>parts</em> of objects: one row per segment or per vertex. Tick one of these categories in <em>Schedule Properties &gt; Scope &gt; Object types</em> (group <em>Segments</em> or <em>Points</em>); the fields <code>Segment: ...</code> and <code>Point: ...</code> then appear in the Fields tab. Every other property of the object (Layer, Colour, property sets, key values, <a href="#tab-references">references</a> ...) belongs to the owner and is shown on each of its rows.</p>
+<ul>
+<li>Rows of parts are <strong>read only</strong> (the tooltip of a cell says why). <em>Select</em>, <em>Highlight</em> and the preview act on the whole object; <em>Zoom to</em> zooms to the segment or point itself.</li>
+<li>A slope is rise / run over the plan length. Vertical and zero-length segments have no slope and no direction (empty cell).</li>
+<li>Mixing whole objects and parts in one schedule works, but the rows are of different kinds; one schedule per kind is usually clearer.</li>
+<li>Objects of xrefs: their rows are listed, but Zoom to does nothing. Key schedules ignore part categories.</li>
+</ul>
+
+<h3 id="segments-polylines">Polylines and 3D polylines</h3>
+<table>
+<tr><th>Category</th><th>Objects</th><th>One row per</th></tr>
+<tr><td>Polyline segments</td><td>polylines (lightweight) and 2D polylines, arcs included</td><td>segment (a closed polyline has a closing segment)</td></tr>
+<tr><td>Polyline points</td><td>the same</td><td>vertex</td></tr>
+<tr><td>3D polyline segments</td><td>3D polylines</td><td>segment</td></tr>
+<tr><td>3D polyline points</td><td>3D polylines</td><td>vertex</td></tr>
+</table>
+<table>
+<tr><th>Rows</th><th>Properties</th></tr>
+<tr><td>Segment: ...</td><td>Index, Count, Type (Line / Arc), Start X / Y / Z, End X / Y / Z, Middle X / Y / Z (the middle of an arc is on the arc), Length 2D (plan length), Length 3D (along the object), Delta Z, Slope, Direction and End direction (plan, degrees counter-clockwise from the X axis; arcs: the tangent at the start / end), Radius, Bulge, Start width, End width (polylines), Start / End distance 2D / 3D (from the first vertex), Is closing</td></tr>
+<tr><td>Point: ...</td><td>Index, Count, X, Y, Z, Slope before / after, Length before / after 2D and 3D, Distance from start 2D / 3D, Deflection (turn at the vertex, left positive, -180 to 180), Bulge before / after, Is first, Is last, Direction before / after (the first point of a closed polyline has the closing segment before it)</td></tr>
+</table>
+<p>Lightweight polylines have one elevation, so their slopes are 0 and Length 3D equals Length 2D. Spline-fit 2D and 3D polylines list the vertices on the curve (the control vertices are skipped), not the spline itself.</p>
+
+<h3 id="segments-civil">Feature lines, alignments, profiles (Civil 3D)</h3>
+<p>In Civil 3D the category list adds the following. Property names are the same as for polylines wherever the meaning is the same (<code>Segment: Start X</code>, <code>Segment: Length 3D</code>, <code>Segment: Slope</code>, <code>Point: Slope before</code> ...), so one schedule can mix these categories and share its columns.</p>
+<table>
+<tr><th>Category</th><th>One row per</th><th>Owner (Select / Highlight)</th></tr>
+<tr><td>Feature line segments</td><td>segment between two consecutive points (PI and elevation points)</td><td>the feature line</td></tr>
+<tr><td>Feature line points</td><td>PI point or elevation point</td><td>the feature line</td></tr>
+<tr><td>Alignment segments</td><td>sub-entity of the alignment in station order (a spiral-curve-spiral group gives three rows)</td><td>the alignment</td></tr>
+<tr><td>Alignment points</td><td>geometry point: start, PI, PC, PT, TS, SC, CS, ST, PCC, PRC, SS, end</td><td>the alignment</td></tr>
+<tr><td>Profile segments</td><td>profile entity: tangent, parabola, asymmetric parabola, circular curve</td><td>the profile</td></tr>
+<tr><td>Profile points</td><td>PVI (start and end included)</td><td>the profile</td></tr>
+</table>
+<table>
+<tr><th>Object</th><th>Properties besides the polyline ones</th></tr>
+<tr><td>Feature line</td><td>Everything polylines have except widths. Arcs are recognised (Radius, Bulge, arc middle and length); along an arc the elevation changes linearly (3D length = helix length, slope = rise / plan length). <em>Point: Type</em> (PI point / Elevation point).</td></tr>
+<tr><td>Alignment (plan only: no Z, no slope, no 3D length)</td><td>Segment: Type (Line / Arc / Spiral), Start / End / Middle station, Start / End station text (with station equations, as Civil 3D shows it), Entity index, Entity type, Sub-entity index, Constraint, Turn (Left / Right), Delta (central angle), Chord length, Radius in / out and Spiral A / Spiral type (spirals), PI station / X / Y and Center X / Y (arcs). Point: Station, Station text, Type (Start, PI, PC, PT, TS, SC, CS, ST, PCC, PRC, SS, End), Radius before / after. Only connected entities (those that have stations) are listed.</td></tr>
+<tr><td>Profile (station = 2D distance, elevation = Z)</td><td>Segment: Grade in / out, Grade change, K value, Curve type (Crest / Sag), Radius, PVI station / elevation, High/low point station / elevation, Start / End / Middle station and elevation, Alignment (name), Profile type (EG, FG ...); X / Y of each station come from the alignment and are empty outside its station range; Slope = rise / run (for a vertical curve the average grade). Point (PVI): Station, Elevation, X, Y, Z, Slope before / after (the tangent grades), Grade change, Length before / after (PVI to PVI), Type (Start / PVI / PVI with curve / End), Curve type, Curve length, K value, Radius.</td></tr>
+</table>
+<p><strong>Which profiles are listed:</strong> profiles are not drawing objects of their own. A schedule collects the <strong>alignments</strong> of its scope (model space, the whole drawing, or the selection: select the alignment, not a profile view) and lists every profile of each of them (existing ground, layouts ...). Filter on <em>Segment: Profile type</em> or <em>Point: Profile type</em>, or on the profile's name, to keep only some. Stations are raw numbers everywhere; <em>Station text</em> shows them with equations. Surface profiles with thousands of PVIs work (one row per PVI). Zoom to on a profile row goes to its position along the alignment.</p>
+
+<h3 id="slopes">Slopes</h3>
+<p>Every slope field (segment and point slopes, grades, or any field whose <em>Dimension</em> is <em>Slope (rise / run)</em>) is shown in the slope notation chosen in the <em>Slopes</em> row of the Units tab (also per field on the Formatting tab). New schedules show percent with 2 decimals; existing schedules keep the plain ratio.</p>
+<table>
+<tr><th>Choice</th><th>A 2.5 % slope shows as</th><th>Number in Excel</th></tr>
+<tr><td>Decimal ratio</td><td>0.025</td><td>number</td></tr>
+<tr><td>Percent</td><td>2.50 (header <code>[%]</code> or value <code>2.50 %</code>)</td><td>number</td></tr>
+<tr><td>Per mille</td><td>25 (&permil;)</td><td>number</td></tr>
+<tr><td>1:n</td><td>1:40 (level = 1:&infin;, falling = -1:40)</td><td>text</td></tr>
+<tr><td>n:1</td><td>0.025:1</td><td>text</td></tr>
+<tr><td>run:rise</td><td>40:1</td><td>text</td></tr>
+<tr><td>Degrees</td><td>1.43 (&deg;)</td><td>text</td></tr>
+</table>
+<p>Decimals: the <em>Slopes</em> decimals of the Units tab (automatic = up to 3, trailing zeros removed) or the field's own format. Slopes are never added up in totals (Maximum / Minimum can be chosen). Filters on slope fields accept any notation (<code>2.5%</code>, <code>25&permil;</code>, <code>1:40</code>, <code>1.4&deg;</code> or a plain number in the shown unit), and so does typing into an editable slope cell (for example a property-set field declared as Slope); the drawing receives the ratio.</p>
+
+<h2 id="corridors">12c. Corridor regions and applied assemblies (Civil 3D)</h2>
+<p>Civil 3D adds three categories (group <em>Corridor</em>) to the object types of the Scope tab. Their rows belong to the corridor: Select, Highlight and the preview act on the corridor; <em>Zoom to</em> goes to the point of the row. Every other property of the corridor (Layer, Name, Description, property sets, key values ...) is shown on each of its rows. The rows are read only.</p>
+<table>
+<tr><th>Category</th><th>One row per</th></tr>
+<tr><td>Corridor regions</td><td>region of every baseline</td></tr>
+<tr><td>Applied assemblies</td><td>applied assembly (station) of every region</td></tr>
+<tr><td>Applied subassemblies</td><td>subassembly of every applied assembly (lanes, shoulders, daylight ... at each station)</td></tr>
+</table>
+<table>
+<tr><th>Category</th><th>Properties</th></tr>
+<tr><td>Corridor regions (<code>Region: ...</code>)</td><td>Corridor, Baseline, Baseline type (alignment and profile / feature line), Name, Index, Count, Alignment, Profile, Feature line, Start / End station, Length, Start / End elevation (profile), Start / End X / Y / Z (on the baseline), Average grade, Assembly, Applied assembly count, First / Last applied station, the application frequencies (along tangents, curves, spirals, profile curves, target curves, at geometry points, high / low points, superelevation critical points ...), Additional and Overridden stations (counts), Offset baselines (count), Targets (all target parameters) and the names of the target surfaces / alignments / profiles / offsets / elevations, Targets not set, Needs processing, GUID (2024+), Baseline GUID (2025+)</td></tr>
+<tr><td>Applied assemblies (<code>Assembly: ...</code>)</td><td>Corridor, Baseline, Region, Name (the assembly), Index / Count in the region, Station, X / Y / Z (assembly origin on the baseline; Z from the profile), Adjusted elevation, Direction (of the baseline, degrees), Alignment, Profile, Subassembly count and names, Point / Link / Shape count and codes, Shape area, Is overridden, Geometry overridden, Parameters overridden, Overridden parameter count, and every subassembly parameter as <code>SA &lt;subassembly&gt;: &lt;parameter&gt;</code></td></tr>
+<tr><td>Applied subassemblies (<code>Subassembly: ...</code>)</td><td>Corridor, Baseline, Region, Assembly, Station, Name, Index / Count in the assembly, Side, Macro, Library, From Subassembly Composer (2025+), Version (2024+), Origin station / offset / elevation (to the baseline), X / Y / Z, Point / Link / Shape count and codes, Shape area, Baseline hooked to, Overridden parameter count, Targets, and every parameter as <code>Param: &lt;parameter&gt;</code></td></tr>
+</table>
+<p><strong>Subassembly parameters</strong> (the inputs and outputs of Subassembly Composer subassemblies and the parameters of stock subassemblies) are listed with the value at that station: doubles, integers, yes / no, text and targets (the names of the target surface, alignment, profile or feature line). On applied assemblies each subassembly has its own fields, for example <code>SA BasicLane - (Right): Width</code> or <code>SA Daylight - (1): Cut slope</code>. On applied subassemblies one field serves every subassembly that has the parameter (all lanes' <code>Param: Width</code> in one column).</p>
+<ul>
+<li>Parameter names are the display names Civil 3D shows (a name used twice in one subassembly gets its key in brackets). Parameters typed <em>grade</em> are slopes (shown in the <a href="#slopes">slope notation</a>); stations, distances, dimensions, coordinates and elevations are lengths; all other numbers (for example side slopes given as run:rise, angles, percentages) are plain numbers: declare the field's dimension yourself if you want units.</li>
+<li>Values that take more work to read (codes, counts, targets, overrides, parameters) are only read when a field shows them.</li>
+<li>An unprocessed or out-of-date corridor lists whatever can be read; regions or rows that Civil 3D refuses are left out and the build shows one message per category ("... could not be read completely"). Rebuild the corridor and refresh.</li>
+<li>Elevations and Z come from the profile of the baseline; feature-line baselines and rows outside the profile have no Z (X / Y are still given).</li>
 </ul>
 
 <h2 id="key-schedules">13. Key schedules</h2>
