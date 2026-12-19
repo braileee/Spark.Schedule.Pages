@@ -72,6 +72,8 @@ footer a{margin:0 4px}
  <ol>
  <li><a href="#palette">Palette or window</a></li>
  <li><a href="#window-browser">Schedule list (left)</a></li>
+ <li><a href="#browser">Finding your schedules</a></li>
+ <li><a href="#storage">Where the schedules are saved</a></li>
  <li><a href="#window-toolbar">Toolbar</a></li>
  <li><a href="#window-grid">Schedule grid</a></li>
  <li><a href="#window-footer">Status bar and footer</a></li>
@@ -130,6 +132,7 @@ footer a{margin:0 4px}
 <li><strong>Output:</strong> Excel (<code>.xlsx</code>, <code>.xls</code>) and CSV export with an export window; AutoCAD tables that follow your table style and update in place, also before saving or plotting (optional).</li>
 <li><strong>Templates and settings.</strong> Export schedules to a file and import them into other drawings, or take only the settings of a template into a schedule; export and import your own settings.</li>
 <li><strong>Civil 3D property sets</strong> (and those of other AEC verticals) appear automatically as fields.</li>
+<li><strong>Many schedules per drawing.</strong> Find them with search, filters, folders, favorites and tags.</li>
 <li>Schedules are stored <strong>inside the drawing</strong>. No drawing data is ever sent anywhere; the only network use is the optional, silent <a href="#updates">automatic update</a> (once a day at most, switch it off with a checkbox).</li>
 </ul>
 
@@ -151,7 +154,7 @@ footer a{margin:0 4px}
 <li>Run <code>Spark.Schedule-Setup-1.0.0.exe</code>.</li>
 <li>Accept the license agreement and click <em>Install</em>.</li>
 <li>Start AutoCAD or Civil 3D. The app loads automatically; no commands such as <code>NETLOAD</code> and no manual setting are needed.</li>
-<li>Open the <strong>Add-ins</strong> tab of the ribbon. The panel <strong>Spark Schedules</strong> has the buttons <em>Schedules</em> and <em>Help</em>. You can also type <code>SPKSCHEDULES</code> or <code>SPKSCHEDULESHELP</code> on the command line.</li>
+<li>Open the <strong>Add-ins</strong> tab of the ribbon. The panel <strong>Spark Schedules</strong> has one button, <em>Schedules</em>. You can also type <code>SPKSCHEDULES</code> on the command line. Everything else (update tables, export, help) is in the Schedules window.</li>
 </ol>
 <p>The installer copies the application bundle to <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> (your user profile; no administrator rights needed). AutoCAD scans this folder on startup. The plug-in is loaded when you first use one of its commands (demand loading), so AutoCAD starts as fast as before.</p>
 <p>Silent installation (for IT departments): <code>Spark.Schedule-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES</code>. Newer versions install over the old one; the app can also update itself (see <a href="#updates">Automatic updates</a>).</p>
@@ -182,11 +185,12 @@ footer a{margin:0 4px}
 <h2 id="window">6. The Spark Schedules palette and window</h2>
 <h3 id="palette">Palette or window</h3>
 <p>By default Spark Schedules opens as a <strong>dockable palette</strong> like Properties or Tool Palettes: dock it to the left, right, top or bottom of AutoCAD, float it or auto-hide it. AutoCAD remembers where you put it. If you prefer a normal window, click the <strong>Settings</strong> button (the sliders icon next to Search), choose <em>Regular window</em> and click <em>Switch now</em> (or just OK: the choice applies the next time you open Spark Schedules). The command <code>SPKSCHEDULES</code> shows the palette (or window) that is already open instead of opening a second one. Closing the palette only hides it; while it is hidden it does not follow the drawing and refreshes when you show it again.</p>
+<p>The interface has a Material Design look (rounded buttons, outlined fields, switches for on / off settings, thin scroll bars) in light and dark, following the AutoCAD colour theme.</p>
 <p>Everything described below is the same in both. <kbd>F1</kbd> opens this help from the palette, the window and every dialog. Dialogs opened from the palette are AutoCAD modal dialogs; while one is open the drawing window waits.</p>
 <p>The palette or window is modeless: it can stay open while you draw. It follows the colour theme of AutoCAD (light or dark). Its size and the width of the schedule list are remembered. When you switch to another drawing the window shows the schedules of that drawing.</p>
 
 <h3 id="window-browser">Schedule list (left)</h3>
-<p>Lists the schedules stored in the active drawing, each with the object types, the number of fields and the note <em>with xrefs</em> if reference files are included. Hover to see the details.</p>
+<p>Lists the schedules stored in the active drawing, each with the object types, the number of fields and the note <em>with xrefs</em> if reference files are included, and badges for the AutoCAD tables made from it. Hover to see the details. With many schedules, see <a href="#browser">Finding your schedules</a>.</p>
 <table>
 <tr><th>Button</th><th>What it does</th></tr>
 <tr><td><strong>New</strong> (+)</td><td>Creates a schedule and opens its Schedule Properties.</td></tr>
@@ -199,6 +203,22 @@ footer a{margin:0 4px}
 <p>Right-click a schedule for <em>Export as template...</em>, <em>Export settings of this schedule only...</em> and <em>Import settings into this schedule...</em> (see <a href="#templates">Templates and settings</a>). Below the schedules, the section <strong>Key schedules</strong> lists the key schedules with its own buttons (see <a href="#key-schedules">Key schedules</a>).</p>
 <p>Double-click a schedule to open its properties. Schedules are stored in the drawing when they are created or changed; save the drawing to keep them.</p>
 
+<h3 id="browser">Finding your schedules</h3>
+<p>The list on the left holds every schedule and key schedule of the drawing. With dozens of them:</p>
+<ul>
+<li><strong>Search</strong> (<kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Esc</kbd> clears): type one or more words. Every word must be found in the name, description, folder, tags, object types or field names of the schedule; matches in the name come first (exact name, name start, start of a word, inside the name), then tags, object types, folder, field names and description.</li>
+<li><strong>Show</strong>: all, favorites, schedules only, key schedules only, with tables in the drawing, with out-of-date tables (this one builds every schedule that has tables once to compare them; it can take a moment on big drawings).</li>
+<li><strong>Object type</strong> and <strong>Folder</strong> drop-downs narrow the list further. A schedule that lists all object types matches every type.</li>
+<li><strong>Sort</strong> by name, modified (newest first), object type or created (newest first). <strong>Folders</strong> lists the schedules under their folder (click a folder to collapse it).</li>
+<li>The count under the filters reads "12 of 48 schedules". The star on an item marks a favorite (a click saves it).</li>
+<li>Right-click: <em>Favorite</em> on / off, <em>Move to folder...</em>, <em>Edit description...</em>, <em>Edit tags...</em> (several schedules at once with <kbd>Ctrl</kbd> / <kbd>Shift</kbd>), plus the commands named above. <kbd>Enter</kbd> or double-click opens the properties; the arrow keys move.</li>
+<li>Show, Sort and Folders are remembered; search text, type and folder are not.</li>
+</ul>
+
+<h3 id="storage">Where the schedules are saved</h3>
+<p>Schedules are saved inside the drawing (DWG), in the named objects dictionary, as plain data (Xrecords): one record per schedule. They travel with the file, survive Save As to older DWG versions and DXF, are not removed by <code>PURGE</code> and need no add-in to open the drawing. Changing one schedule rewrites only that schedule's record. A damaged record loses only that schedule; the others load and a note says which one was skipped. Save the drawing to keep changes, as for any other change.</p>
+<p>Drawings made with an earlier version store all schedules in one older record. They are read as before; the first time you change a schedule, Spark Schedules writes the new storage and tells you so. The older record is left untouched (the Schedules of Spark.BIM still read it); from then on the two copies no longer follow each other. Templates carry description, folder and tags; imported schedules start without favorite and dates.</p>
+
 <h3 id="window-toolbar">Toolbar</h3>
 <table>
 <tr><th>Button</th><th>What it does</th></tr>
@@ -208,10 +228,11 @@ footer a{margin:0 4px}
 <tr><td><strong>Export all</strong></td><td>Opens the export window for every schedule of the drawing (key schedules included), by default one workbook with one sheet each. Available when the drawing has schedules or only key schedules.</td></tr>
 <tr><td><strong>Insert table...</strong></td><td>Inserts this schedule as AutoCAD table(s); you pick the upper left corner in the drawing.</td></tr>
 <tr><td><strong>Update tables</strong></td><td>Rebuilds the AutoCAD tables of this schedule from the current objects of the drawing (see <a href="#tables">AutoCAD tables</a>).</td></tr>
-<tr><td><strong>Update all tables</strong></td><td>Rebuilds the AutoCAD tables of every schedule (tables update only when you ask, or before saving and plotting if you switch that on).</td></tr>
+<tr><td><strong>Update all tables</strong></td><td>Rebuilds the AutoCAD tables of every schedule, key schedules included (tables update only when you ask, or before saving and plotting if you switch that on). If tables have cells you typed over, you are asked what to do with those edits.</td></tr>
 <tr><td><strong>Apply table edits</strong></td><td>Writes values you typed into this schedule's AutoCAD tables back to the objects.</td></tr>
 <tr><td><strong>Search</strong></td><td>Quick search: shows only rows that contain every word you type. The schedule itself is not changed.</td></tr>
 <tr><td><strong>Settings</strong></td><td>Palette or regular window, preview and highlighting, table update before saving, export and import of your settings, and the automatic update checkbox (see <a href="#palette">Palette or window</a>).</td></tr>
+<tr><td><strong>Help</strong> (?)</td><td>Opens this help online (the same as <kbd>F1</kbd>).</td></tr>
 </table>
 
 <h3 id="window-grid">Schedule grid</h3>
@@ -243,16 +264,17 @@ footer a{margin:0 4px}
 </ul>
 
 <h2 id="props">7. Schedule Properties</h2>
-<p>The dialog is titled <em>New Schedule</em> for a new schedule and <em>Schedule Properties - &lt;name&gt;</em> otherwise. It has six tabs. <strong>OK</strong> applies the changes, stores the schedule in the drawing and builds it; <strong>Cancel</strong> discards the changes. The dialog can be resized; its size is remembered.</p>
+<p>The dialog is titled <em>New Schedule</em> for a new schedule and <em>Schedule Properties - &lt;name&gt;</em> otherwise. It has seven tabs. <strong>OK</strong> applies the changes, stores the schedule in the drawing and builds it; <strong>Cancel</strong> discards the changes. The dialog can be resized; its size is remembered.</p>
 
 <h3 id="tab-scope">Scope tab</h3>
 <table>
 <tr><th>Option</th><th>Meaning</th></tr>
 <tr><td>Name</td><td>The name of the schedule (unique in the drawing).</td></tr>
 <tr><td>Objects (drop-down)</td><td>Which part of the drawing is read: <em>Whole drawing (model space and every layout)</em>, <em>Model space</em>, <em>Current space (when the schedule is built)</em> or <em>Selected objects</em>.</td></tr>
-<tr><td>Pick objects</td><td>Closes the dialog while you select objects in the drawing; it opens again afterwards.</td></tr>
+<tr><td>Pick objects</td><td>Closes the dialog while you select objects in the drawing; it opens again afterwards. Use it with the scope <em>Selected objects</em>.</td></tr>
 <tr><td>Use current selection</td><td>Takes the objects selected in the drawing now. The selection is kept while the window is open; it is not stored in the drawing.</td></tr>
 <tr><td>Include objects of xrefs (read only)</td><td>Also lists objects of reference files. Tick xrefs to limit the schedule to them; none ticked means every loaded xref. The column <code>Location: Reference</code> names the xref of an object.</td></tr>
+<tr><td>Pick in drawing (object types)</td><td>Next to the list of object types: the dialog closes (the window is hidden, the palette stays), the command line asks <em>Select objects to take their type (category)</em> and afterwards the types of the picked objects are ticked. Types that are already ticked stay ticked; a line under the list says what was ticked. <kbd>Esc</kbd> changes nothing. Objects inside an xref cannot be picked by their own type (picking the xref gives <code>BlockReference</code>): to list xref objects, tick the type and <em>Include objects of xrefs</em>. The same button exists in the key schedule editor (<em>Objects that can have this key</em>).</td></tr>
 <tr><td>Object types</td><td>The types to list, with their counts in the drawing (the class names such as <code>Line</code>, <code>BlockReference</code>, <code>Alignment</code> ...). The <em>search box</em> filters the list; <em>Untick all</em> clears it. With none ticked, every graphical object type is listed (a schedule of several types). Non-graphical types are also available: <code>Layer</code>, <code>Linetype</code>, <code>TextStyle</code>, <code>DimStyle</code>, <code>BlockDefinition</code> and <code>Layout</code> (these always read the whole drawing).</td></tr>
 </table>
 
@@ -282,10 +304,12 @@ footer a{margin:0 4px}
 <tr><td>XData</td><td><code>XData: APP</code>, the extended data of an application.</td></tr>
 </table>
 <p>Hover a field in either list to see its type and description.</p>
+<h4>Several object types</h4>
+<p>When two or more types are ticked (types without objects in the drawing are ignored and named in a hint), the Fields tab offers <strong>Common properties only</strong>, on by default: only properties that objects of every compared type have are listed. Switch it off to see all properties; a property that is missing on some types shows "3/4 types" and, in the tooltip, "not on: Circle, Line". Objects of the types that lack a property show an empty cell. Property sets (<code>PSet: Set.Property</code>) follow the same rule: a set counts for a type when it is attached to, or applies to (object based definitions), the sampled objects of that type. The field <code>Type</code> (property <code>ObjectType</code>) exists for every object: group or sort by it in a mixed schedule. With no type ticked (every type of the drawing) the switch is off by default. Properties are read from up to 20 objects per type.</p>
 
 <h3 id="tab-filter">Filter tab</h3>
-<p>Only objects that meet <strong>every</strong> condition are listed. Any field or property can filter, also one that is not in the schedule. Numbers compare as numbers (decimal point or comma); text ignores case.</p>
-<p>Click <strong>Add filter</strong>; each filter has a field (type to search), an operator, a value (type a value or open the list of the values the objects have) and <strong>Remove</strong>.</p>
+<p>Only objects that meet <strong>every</strong> condition are listed. <em>Filter by</em> lists the fields of the schedule, hidden ones included (also calculated, percentage, count and combined fields). To filter by something that is not a column, add a field for it and tick <em>Hidden field</em> on the Formatting tab. Numbers compare as numbers (decimal point or comma); text ignores case.</p>
+<p>Click <strong>Add filter</strong>; each filter has a field (type to search), an operator, a value (type a value or open the list of the values the objects have, shown as the schedule shows them: converted to the unit of the field) and <strong>Remove</strong>.</p>
 <p>Operators: equals, does not equal, is greater than, is greater than or equal to, is less than, is less than or equal to, contains, does not contain, begins with, does not begin with, ends with, does not end with, has a value, has no value. The last two need no value.</p>
 <p>Example: field <code>Layer</code>, operator <em>begins with</em>, value <code>Road</code> lists only objects on layers whose names begin with "Road".</p>
 
@@ -299,6 +323,7 @@ footer a{margin:0 4px}
 <tr><td>&nbsp;&nbsp;Footer</td><td>Inserts a group footer with the same choices as grand totals (title, count, totals).</td></tr>
 <tr><td>&nbsp;&nbsp;Blank line</td><td>Inserts an empty row after each group.</td></tr>
 </table>
+<p>The field lists of the sort levels are the fields of the schedule, as in the Filter tab. Removing a field that a filter or sort level uses asks first and removes those too. A schedule from an earlier version whose filters or sort levels name a property that is not a field gets a hidden field for it when Schedule Properties opens (the table does not change); the dialog says so.</p>
 <p>Text sorts in natural order (<code>P2</code> before <code>P10</code>), numbers by value. Totals are calculated for fields set to <em>Calculate totals / minimum / maximum</em> on the Formatting tab.</p>
 
 <h3 id="tab-formatting">Formatting tab</h3>
@@ -323,12 +348,12 @@ footer a{margin:0 4px}
 <tr><td>Show zero as blank</td><td>Zero values are shown as empty cells.</td></tr>
 </table>
 <h4>Units of a field</h4>
-<p>Fields that are a length, area, volume or angle have three more options (see <a href="#units">Units</a>): <em>Dimension</em> (Automatic, None, Length, Area, Volume, Angle; use it to declare that a property-set or calculated value is a length), <em>Unit</em> (<em>Use schedule setting</em> or a unit of that dimension) and <em>Show unit</em>: <em>Use schedule setting</em>, <em>None</em>, <em>In header</em> (<code>Length [m]</code>), <em>In values</em> (<code>12.50 m</code>) or <em>Header and values</em>. Fields without a dimension never show a unit.</p>
+<p>Fields that are a length, area, volume or angle have three more options (see <a href="#units">Units</a>): <em>Dimension</em> (Automatic, None, Length, Area, Volume, Angle; use it to declare that a property-set or calculated value is a length), <em>Unit</em> (<em>Use schedule setting</em> or a unit of that dimension), <em>Show unit</em>: <em>Use schedule setting</em>, <em>None</em>, <em>In header</em> (<code>Length [m]</code>), <em>In values</em> (<code>12.50 m</code>) or <em>Header and values</em>, <em>Unit position</em> (<em>Use schedule setting</em>, <em>After the number</em> <code>12.50 mm</code> or <em>Before the number</em> <code>mm 12.50</code>) and <em>Unit label</em> (your own text for the unit, for example <code>MM</code> or <code>metres</code>; empty = the unit's own label; used in the heading <code>[label]</code> and in the values). Fields without a dimension never show a unit.</p>
 <h4>Conditional formatting</h4>
 <p>Data cells of the field get a background colour when a condition holds; the first matching condition wins. Click <strong>Add condition</strong>, choose a field, an operator, a value, and a colour from the swatches or type <code>#RRGGBB</code>. <strong>Remove</strong> deletes a condition. The colours also appear in the AutoCAD table and in the Excel export.</p>
 
 <h3 id="tab-units">Units tab</h3>
-<p>Shows the units of the active drawing (insertion units, linear and angular display units) and sets the units the schedule shows: <em>Length</em>, <em>Area</em>, <em>Volume</em> and <em>Angle</em> (each <em>Drawing units</em> by default = no conversion), the <em>length style</em> (Decimal, Drawing units' own style, Engineering, Architectural, Fractional), the decimals, <em>Show unit</em> for all fields (new schedules: <em>In header</em>; schedules from earlier versions: <em>None</em>) and <em>If the drawing has no units</em> (treat it as a chosen unit). See <a href="#units">Units</a>.</p>
+<p>Shows the units of the active drawing (insertion units, linear and angular display units) and sets the units the schedule shows: <em>Length</em>, <em>Area</em>, <em>Volume</em> and <em>Angle</em> (each <em>Drawing units</em> by default = no conversion), the <em>length style</em> (Decimal, Drawing units' own style, Engineering, Architectural, Fractional), the decimals, <em>Unit position</em> (after / before the number) and <em>Unit symbols</em> (<em>Symbols</em>: m&sup2;, m&sup3;, &deg;; or <em>Letters</em>: m2, m3, deg) for all fields, <em>Show unit</em> for all fields (new schedules: <em>In header</em>; schedules from earlier versions: <em>None</em>) and <em>If the drawing has no units</em> (treat it as a chosen unit). See <a href="#units">Units</a>.</p>
 
 <h3 id="tab-appearance">Appearance tab</h3>
 <table>
@@ -456,8 +481,9 @@ pi() * Radius ^ 2</pre>
 <li><strong>What is converted:</strong> lengths (Length, Radius, Width, Elevation, point coordinates, geometry length and extents, ...), areas, volumes, angles and dynamic block distance / area properties. Names the app does not know, attributes, property sets and XData are not converted unless you declare a dimension for the field. Calculated values are not converted; the dimension you give them only labels them.</li>
 <li><strong>When:</strong> conversion happens before formatting, so totals, minimum / maximum, grouping, sorting, formulas and percentages all work with the converted values, and filter values are typed in the shown unit. In a formula, a property reference such as <code>[Length]</code> is the converted value.</li>
 <li><strong>Showing the unit:</strong> per field and as a schedule default: in the header (<code>Length [m]</code>), in the values (<code>12.50 m</code>), both, or not at all. This applies to the grid, AutoCAD tables (insert and update) and exports. In Excel the numbers stay numbers: the unit goes into the header, and <em>In values</em> becomes a number format (<code>0.00 "m"</code>). Architectural, engineering and fractional values already contain their marks and get no extra symbol.</li>
+<li><strong>Position and label:</strong> the unit goes after the number (<code>12.50 mm</code>) or before it (<code>mm 12.50</code>), per field or for the schedule. A field can show its own label instead of the unit's (<em>Unit label</em>, for example <code>MM</code> or <code>metres</code>); the heading and the values use it. The schedule's <em>Unit symbols</em> choice <em>Letters</em> writes every unit in plain letters (m2, m3, deg, u for the micro sign). In Excel the number format follows (<code>"mm "0.00</code> or <code>0.00" mm"</code>).</li>
 <li><strong>Symbols:</strong> mm, cm, dm, m, km, in, ft, yd, mi, ft (US survey); mm&sup2;, cm&sup2;, m&sup2;, ha, km&sup2;, in&sup2;, ft&sup2;, yd&sup2;, ac, mi&sup2;; mm&sup3;, cm&sup3;, l, m&sup3;, in&sup3;, ft&sup3;, yd&sup3;; &deg;, rad, gon.</li>
-<li><strong>Writing back:</strong> a value you type is converted back to the drawing unit. You may type it with or without the unit (<code>12,5 m&sup2;</code>, <code>250 mm</code>, <code>3'-6 1/2"</code>); without a unit it is taken in the unit shown. Typing a unit in a drawing without units is refused.</li>
+<li><strong>Writing back:</strong> a value you type is converted back to the drawing unit. You may type it with or without the unit, before or after the number, with or without a space (<code>12,5 m&sup2;</code>, <code>m2 12,5</code>, <code>250 mm</code>, <code>3'-6 1/2"</code>); the default symbol, the letters spelling and your own label are accepted. Without a unit it is taken in the unit shown; your own label means "in the shown unit". Typing a unit in a drawing without units is refused.</li>
 <li><strong>Drawings without units</strong> (<code>INSUNITS</code> = Unitless) cannot be converted: the schedule shows a warning and the values as they are. Choose <em>If the drawing has no units</em> in the Units tab to treat them as, for example, millimetres.</li>
 <li>Surveyor's units are not supported. Existing schedules keep their look until you change their units.</li>
 </ul>
@@ -465,7 +491,7 @@ pi() * Radius ^ 2</pre>
 <h2 id="key-schedules">13. Key schedules</h2>
 <p>A key schedule works like a Revit schedule key: a table whose rows are <strong>keys</strong> (for example "Type A", "Type B") and whose columns hold <strong>values</strong> (finish, fire rating, height ...). You give objects a key; ordinary schedules then show the key and its values.</p>
 <ol>
-<li>In the schedule list, under <strong>Key schedules</strong>, click <strong>New</strong>. Choose the key name (for example "Room style"), the object types that may get a key, and the columns (text, number, integer, yes / no; numbers can carry a unit).</li>
+<li>In the schedule list, under <strong>Key schedules</strong>, click <strong>New</strong>. Choose the key name (for example "Room style"), the object types that may get a key (you can pick objects in the drawing to take their types), and the columns (text, number, integer, yes / no; numbers can carry a unit).</li>
 <li>Click <strong>Add key</strong> and type the values into the grid (<kbd>F2</kbd>). Typing in the first column renames the key; objects keep it.</li>
 <li>Select a key row and click <strong>Assign to objects</strong>: the objects selected in the drawing get the key, or you pick them. <strong>Remove from objects</strong> takes the key away. <strong>Select objects</strong> selects the objects of the selected keys.</li>
 <li>In any ordinary schedule add the fields <strong>Key: &lt;key name&gt;</strong> and <strong>&lt;key name&gt;: &lt;column&gt;</strong> (Schedule Properties &gt; Fields). The first can be edited in the grid and changes the key of the object; the column fields are read only.</li>
@@ -526,11 +552,10 @@ AutoCAD's programming interface cannot set colours, bold text or borders of a ce
 <h3>Update</h3>
 <p>The table keeps a link to its schedule, and the options it was made with are stored in the table. The same table object keeps its position, layer and table style; rows and columns are adjusted and parts are added or erased when the number of rows changes.</p>
 <ul>
-<li><strong>Update tables</strong> / <strong>Update all tables</strong> in the window rebuild the tables in place with the settings stored in each table.</li>
+<li><strong>Update tables</strong> (selected schedule) / <strong>Update all tables</strong> (every schedule, key schedules included) in the window rebuild the tables in place with the settings stored in each table. If tables have cells you typed over, you are asked whether to write those edits to the objects first.</li>
 <li>A bar above the grid tells you when tables of the selected schedule are out of date.</li>
 <li><strong>Table settings...</strong> changes the settings of tables already in the drawing (pick the table, change, it is rebuilt).</li>
-<li>The command <code>SPKSCHEDULESUPDATE</code> (ribbon: <em>Update tables</em>) rebuilds every out-of-date schedule table of the drawing without the window; tables with cells you typed over are skipped.</li>
-<li><strong>Settings &gt; Update schedule tables automatically before saving and plotting</strong> (off by default) does the same before <code>QSAVE</code>, <code>SAVE</code>, <code>SAVEAS</code>, <code>PLOT</code>, <code>PUBLISH</code> and <code>EXPORTPDF</code>.
+<li><strong>Settings &gt; Update schedule tables automatically before saving and plotting</strong> (off by default) rebuilds the out-of-date tables (tables with typed-over cells are skipped) before <code>QSAVE</code>, <code>SAVE</code>, <code>SAVEAS</code>, <code>PLOT</code>, <code>PUBLISH</code> and <code>EXPORTPDF</code>.
 It is active in sessions where Schedules was opened (the add-in loads on demand), only changes tables whose content changed, and never stops saving or plotting. On very large drawings it can make saving slower.</li>
 </ul>
 <h3>Edit in the table and write back</h3>
@@ -551,7 +576,7 @@ It is active in sessions where Schedules was opened (the add-in loads on demand)
 <tr><td>After the export</td><td>Open the file (default) and/or open its folder.</td></tr>
 </table>
 <p>The Excel sheet has a styled header row with filter buttons, frozen title and header rows, group headers with a light fill, group footers and the grand total in bold with a line above, conditional colours of the schedule, and column widths from the content (the width set in the schedule's formatting wins). Excel 97-2003 keeps the numbers and number formats but not the colours and lines.</p>
-<p>The command <code>SPKSCHEDULESEXPORT</code> (ribbon button <em>Export</em>) exports every schedule of the active drawing without opening the window, for scripts too. It asks for the file name (file dialog when <code>FILEDIA</code> is 1, command line when it is 0; <kbd>Enter</kbd> takes "&lt;drawing&gt; schedules.xlsx" next to the drawing). The extension decides the format (.xlsx, .xls, .csv, .txt); the other choices are those last made in the export window.</p>
+<p>The file dialog proposes the name "&lt;drawing&gt; schedules.xlsx" in the folder of the last export.</p>
 <p>You can also select rows and press <kbd>Ctrl</kbd>+<kbd>C</kbd> to paste them into Excel.</p>
 
 <h2 id="templates">17. Templates and settings (import/export)</h2>
@@ -580,9 +605,10 @@ It is active in sessions where Schedules was opened (the add-in loads on demand)
 <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> in the grid</td><td>Copy the selected rows (tab separated)</td></tr>
 <tr><td><kbd>Ctrl</kbd> / <kbd>Shift</kbd> + click</td><td>Select several rows or schedules</td></tr>
 <tr><td>Right-click</td><td>Context menu (copy, sort, hide, highlight, select, zoom)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Esc</kbd> in the schedule list</td><td>Search the list / clear the search</td></tr>
 <tr><td><kbd>Esc</kbd> in a dialog</td><td>Close the dialog like Cancel</td></tr>
 <tr><td><kbd>Enter</kbd> in a dialog</td><td>Default button (OK / Insert)</td></tr>
-<tr><td><kbd>F1</kbd></td><td>Opens this help online (<a href="https://braileee.github.io/Spark.Schedule.Pages/help/">braileee.github.io/Spark.Schedule.Pages/help</a>) in the Schedules palette, the Schedules window and in every dialog, and while the command <code>SPKSCHEDULES</code> is active. Without a browser the copy installed with the app opens. The <em>Help</em> and <em>Privacy policy</em> links at the bottom of the Schedules window, the ribbon button <em>Help</em> and the command <code>SPKSCHEDULESHELP</code> do the same.</td></tr>
+<tr><td><kbd>F1</kbd></td><td>Opens this help online (<a href="https://braileee.github.io/Spark.Schedule.Pages/help/">braileee.github.io/Spark.Schedule.Pages/help</a>) in the Schedules palette, the Schedules window and in every dialog, and while the command <code>SPKSCHEDULES</code> is active. Without a browser the copy installed with the app opens. The <em>Help</em> button (?) of the toolbar and the <em>Help</em> and <em>Privacy policy</em> links at the bottom of the Schedules window do the same.</td></tr>
 </table>
 
 <h2 id="troubleshooting">20. Troubleshooting</h2>
@@ -594,7 +620,7 @@ It is active in sessions where Schedules was opened (the add-in loads on demand)
 <tr><td>The schedule is empty</td><td>Check <em>Scope</em> (types ticked, scope, selection) and the <em>Filter</em> tab. The summary under the grid shows how many objects were read and how many passed the filter. Click <em>Refresh</em>.</td></tr>
 <tr><td>A column is empty</td><td>The property does not exist for those objects, or it has no value. Block attributes appear only for block references that have them.</td></tr>
 <tr><td>A cell cannot be edited</td><td>Hover over it for the reason (calculated, read only, xref, total, locked layer).</td></tr>
-<tr><td>The AutoCAD table is out of date</td><td>Click <em>Update tables</em> or run <code>SPKSCHEDULESUPDATE</code>; tables update by themselves only if you switch on the update before saving and plotting in the settings.</td></tr>
+<tr><td>The AutoCAD table is out of date</td><td>Click <em>Update tables</em> or <em>Update all tables</em>; tables update by themselves only if you switch on the update before saving and plotting in the settings.</td></tr>
 <tr><td>Update tables does nothing / "no table"</td><td>The tables must still exist in the drawing and must have been created by Spark Schedules. A schedule that was deleted can no longer update its tables.</td></tr>
 <tr><td>The schedules are gone after reopening the drawing</td><td>They are stored in the drawing; save the drawing after creating them. A drawing saved by a program that drops unknown data may lose them.</td></tr>
 <tr><td>A formula is rejected</td><td>Read the message under the box. Use <code>[brackets]</code> around names with operators; use a dot for decimals and commas between arguments.</td></tr>
@@ -616,7 +642,7 @@ It is active in sessions where Schedules was opened (the add-in loads on demand)
 <h4>Do my colleagues need the app to open my drawing?</h4>
 <p>No. The drawing opens normally; the stored schedules are simply not shown without the app. Tables are ordinary AutoCAD tables.</p>
 <h4>Where are my schedules stored?</h4>
-<p>In the drawing, in a named record <code>SPARK_SCHEDULES</code>. Save the drawing to keep them.</p>
+<p>In the drawing, in the named objects dictionary <code>SPARK_SCHEDULE</code>, one record per schedule (see <a href="#storage">Where the schedules are saved</a>). Save the drawing to keep them.</p>
 <h4>Does it send data anywhere?</h4>
 <p>No drawing data, no personal data and no identifiers are sent. The only network use is the optional automatic update: at most one request per day for the number of the newest version (GitHub Pages may log the IP address like any web server), and the download of the installer when there is a new version. It can be switched off (see <a href="#updates">Automatic updates</a> and the <a href="PrivacyPolicy.html">Privacy Policy</a>).</p>
 <h4>Can it list objects inside blocks or xrefs?</h4>
@@ -629,7 +655,7 @@ It is active in sessions where Schedules was opened (the add-in loads on demand)
 <h2 id="logs">22. Log files and settings</h2>
 <ul>
 <li>Log files: <code>%LocalAppData%\Spark\Logs</code> (prefix <em>Schedules</em>). They contain technical messages and errors only (no drawing contents), kept on your computer.</li>
-<li>Settings: <code>%LocalAppData%\Spark\Schedules\settings.json</code> (palette or window, window size, last export and template folders, export, table and preview options). You can export and import it from the settings dialog (<a href="#settings-file">Settings file</a>).</li>
+<li>Settings: <code>%LocalAppData%\Spark\Schedules\settings.json</code> (palette or window, window size, last export and template folders, schedule list view, export, table and preview options). You can export and import it from the settings dialog (<a href="#settings-file">Settings file</a>).</li>
 <li>Update settings and state: <code>%LocalAppData%\Spark\Schedules\update.json</code>; downloaded installer: <code>%LocalAppData%\Spark\Schedules\Updates</code> (see <a href="#updates">Automatic updates</a>).</li>
 <li>Delete these folders at any time; they are created again when needed.</li>
 </ul>
