@@ -422,6 +422,15 @@ footer a{margin:0 4px}
 
 <h3 id="field-count">Count</h3>
 <p><strong>Add count</strong> adds a field with the number of objects in a row. It shows 1 for every row when <em>Itemize every instance</em> is on, and the number of objects in the group when it is off. Set <em>Totals</em> to <em>Calculate totals</em> to sum it.</p>
+<h3 id="manual-columns">Manual columns</h3>
+<p><strong>Add manual column</strong> (the pen with a line on the Fields tab) adds a column whose values you type yourself: notes, site status, checked yes / no, a cost per object. Choose a name and a type (Text, Number, Integer, Yes/No). In the schedule the column is <strong>tinted</strong> and its heading shows the <strong>pen</strong>; the line above the grid explains it.</p>
+<ul>
+<li>Type a value with <kbd>F2</kbd> or a double-click; an empty value removes it. A row of several objects (itemize off) sets all of them after a confirmation. Values typed into an AutoCAD table of the schedule are taken over with <em>Apply table edits</em>.</li>
+<li>The values are saved <strong>with the schedule in the drawing</strong>, per object (its handle; xref objects and segment / point rows can have one too). They are <strong>not written to the objects</strong>, so other schedules and AutoCAD do not see them.</li>
+<li>Manual columns work like other fields: filters, sorting / grouping, formulas (<code>[Cost] * 1.19</code>), totals (Number / Integer, Formatting tab), conditional formats, export and AutoCAD tables.</li>
+<li>A copy of an object starts empty (new handle); values of erased objects are simply no longer shown. Templates and settings files never carry the values (handles belong to one drawing). Double-click the field to rename it, change its type or clear all values.</li>
+</ul>
+
 
 <h2 id="formulas">9. Formula syntax</h2>
 <p>Formulas follow the syntax of Revit:</p>
