@@ -249,7 +249,7 @@ footer a{margin:0 4px}
 <ul>
 <li>A title band above the grid shows the schedule title (if enabled in <em>Appearance</em>).</li>
 <li>Group headers and footers are tinted and bold, the grand total is bold on the header colour, and rows can be striped. Cells with conditional formatting get their colour.</li>
-<li><strong>Values in normal text colour can be edited</strong> (<kbd>F2</kbd> or double-click); <strong>grey values are calculated or read only</strong>. Hover over a grey cell to see the reason.</li>
+<li><strong>Read-only values are easy to spot:</strong> their cells are <strong>grey and hatched</strong> (calculated values, totals of several objects, read-only properties, xref objects, segments / points), and a column whose values cannot be edited at all has a <strong>lock</strong> in its heading. Hover over a cell or a heading to see the reason. Values on a plain background can be edited (<kbd>F2</kbd> or double-click; the mouse shows a text cursor over them). A line above the grid repeats this.</li>
 <li>Hover a row to see its tooltip. Click a row to highlight its objects in the drawing; double-click selects them (see <a href="#preview">Geometry preview and highlighting</a>). A bar above the grid tells you when the AutoCAD tables of the schedule are out of date.</li>
 <li>Columns can be resized by dragging the header border; the width is remembered in the schedule.</li>
 </ul>
@@ -497,7 +497,7 @@ pi() * Radius ^ 2</pre>
 
 <h2 id="editing">12. Editing cells and writing back</h2>
 <ol>
-<li>Values in normal text colour (not grey) are editable. Press <kbd>F2</kbd> or double-click the cell, type the new value and press <kbd>Enter</kbd>. <kbd>Esc</kbd> cancels.</li>
+<li>Values on a plain background (not grey and hatched, no lock in the heading) are editable. Press <kbd>F2</kbd> or double-click the cell, type the new value and press <kbd>Enter</kbd>. <kbd>Esc</kbd> cancels.</li>
 <li>The new value is written to every object of the row. If the row stands for more than one object (a total row, itemize off), you are asked to confirm: <em>This changes ... of N objects to '...'. Continue?</em></li>
 <li>The write is all or nothing: all objects change in one operation or none does (use AutoCAD's <code>UNDO</code> if you need to take it back). The status line reports how many objects changed and how many already had the value.</li>
 <li>Numbers accept a decimal point or comma; Yes/No, colours, layer and style names are accepted as text; angles are typed in degrees; lineweights accept <code>0.25 mm</code>. Type the value without the unit suffix.</li>
