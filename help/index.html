@@ -136,7 +136,7 @@ footer a{margin:0 4px}
 <li><strong>Formatting</strong> of decimals, rounding, unit multiplier, prefix/suffix, digit grouping, alignment, column width and conditional colours.</li>
 <li><strong>Edit in the schedule.</strong> Change a value in a cell and it is written back to the objects of the row.</li>
 <li><strong>Key schedules</strong> like Revit's schedule keys: give objects a key and show or write its values in schedules.</li>
-<li><strong>Preview and highlighting.</strong> A plan preview of the scheduled objects; click a row to highlight its objects in the drawing, double-click to select them.</li>
+<li><strong>Preview and highlighting.</strong> A plan preview of the scheduled objects; click a row to highlight its objects in the drawing, double-click to select them (<em>Preview Elements</em> tab).</li>
 <li><strong>Output:</strong> Excel (<code>.xlsx</code>, <code>.xls</code>) and CSV export with an export window; AutoCAD tables that follow your table style and update in place, also before saving or plotting (optional).</li>
 <li><strong>Templates and settings.</strong> Export schedules to a file and import them into other drawings, or take only the settings of a template into a schedule; export and import your own settings.</li>
 <li><strong>Civil 3D property sets</strong> (and those of other AEC verticals) appear automatically as fields.</li>
@@ -249,7 +249,7 @@ footer a{margin:0 4px}
 <ul>
 <li>A title band above the grid shows the schedule title (if enabled in <em>Appearance</em>).</li>
 <li>Group headers and footers are tinted and bold, the grand total is bold on the header colour, and rows can be striped. Cells with conditional formatting get their colour.</li>
-<li><strong>Read-only values are easy to spot:</strong> their cells are <strong>grey and hatched</strong> (calculated values, totals of several objects, read-only properties, xref objects, segments / points), and a column whose values cannot be edited at all has a <strong>lock</strong> in its heading. Hover over a cell or a heading to see the reason. Values on a plain background can be edited (<kbd>F2</kbd> or double-click; the mouse shows a text cursor over them). A line above the grid repeats this.</li>
+<li><strong>Read-only values are easy to spot:</strong> their cells are <strong>grey and hatched</strong> (calculated values, totals of several objects, read-only properties, xref objects, segments / points), and a column whose values cannot be edited at all has a <strong>lock</strong> in its heading. Hover over a cell or a heading to see the reason. Values on a plain background can be edited: click the cell (or press <kbd>F2</kbd>; the mouse shows a text cursor over them). A line above the grid repeats this.</li>
 <li>Hover a row to see its tooltip. Click a row to highlight its objects in the drawing; double-click selects them (see <a href="#preview">Geometry preview and highlighting</a>). A bar above the grid tells you when the AutoCAD tables of the schedule are out of date.</li>
 <li>Columns can be resized by dragging the header border; the width is remembered in the schedule.</li>
 </ul>
@@ -261,15 +261,12 @@ footer a{margin:0 4px}
 <tr><td>Sort ascending / Sort descending</td><td>Sorts by the column under the pointer (changes the sorting of the schedule and stores it).</td></tr>
 <tr><td>Hide column</td><td>Hides the column (<em>Hidden field</em>); Schedule Properties &rarr; Formatting shows it again.</td></tr>
 <tr><td>Highlight in drawing</td><td>Highlights the objects of the selected rows in the drawing.</td></tr>
-<tr><td>Select in drawing</td><td>Selects the objects of the selected rows in the drawing.</td></tr>
-<tr><td>Zoom to</td><td>Zooms to the objects of the selected rows.</td></tr>
 </table>
 
 <h3 id="window-footer">Status bar and footer</h3>
 <p>The status line tells what happened (for example <em>Ready.</em>, the number of objects changed, errors) and a summary line shows how many objects were read, how many passed the filters and how many rows the schedule has. Warnings and notes of the last operation appear in an expandable list below the grid.</p>
 <ul>
-<li><strong>Select in drawing</strong>: selects the objects of the selected rows in the drawing.</li>
-<li><strong>Zoom to</strong>: zooms to the objects of the selected rows.</li>
+<li><strong>Zoom to</strong>: zooms to the objects of the selected rows. To select them in the drawing, double-click a row or right-click the selected rows and choose <em>Select in drawing</em>.</li>
 <li><strong>Help</strong> and <strong>Privacy policy</strong> links, and the checkbox <strong>Update automatically</strong> with a hint about the state of the update (see <a href="#updates">Automatic updates</a>).</li>
 </ul>
 
@@ -425,7 +422,7 @@ footer a{margin:0 4px}
 <h3 id="manual-columns">Manual columns</h3>
 <p><strong>Add manual column</strong> (the pen with a line on the Fields tab) adds a column whose values you type yourself: notes, site status, checked yes / no, a cost per object. Choose a name and a type (Text, Number, Integer, Yes/No). In the schedule the column is <strong>tinted</strong> and its heading shows the <strong>pen</strong>; the line above the grid explains it.</p>
 <ul>
-<li>Type a value with <kbd>F2</kbd> or a double-click; an empty value removes it. A row of several objects (itemize off) sets all of them after a confirmation. Values typed into an AutoCAD table of the schedule are taken over with <em>Apply table edits</em>.</li>
+<li>Click a cell (or press <kbd>F2</kbd>) and type a value; an empty value removes it. A row of several objects (itemize off) sets all of them after a confirmation. Values typed into an AutoCAD table of the schedule are taken over with <em>Apply table edits</em>.</li>
 <li>The values are saved <strong>with the schedule in the drawing</strong>, per object (its handle; xref objects and segment / point rows can have one too). They are <strong>not written to the objects</strong>, so other schedules and AutoCAD do not see them.</li>
 <li>Manual columns work like other fields: filters, sorting / grouping, formulas (<code>[Cost] * 1.19</code>), totals (Number / Integer, Formatting tab), conditional formats, export and AutoCAD tables.</li>
 <li>A copy of an object starts empty (new handle); values of erased objects are simply no longer shown. Templates and settings files never carry the values (handles belong to one drawing). Double-click the field to rename it, change its type or clear all values.</li>
@@ -497,7 +494,7 @@ pi() * Radius ^ 2</pre>
 
 <h2 id="editing">12. Editing cells and writing back</h2>
 <ol>
-<li>Values on a plain background (not grey and hatched, no lock in the heading) are editable. Press <kbd>F2</kbd> or double-click the cell, type the new value and press <kbd>Enter</kbd>. <kbd>Esc</kbd> cancels.</li>
+<li>Values on a plain background (not grey and hatched, no lock in the heading) are editable. Click the cell (or press <kbd>F2</kbd>), type the new value and press <kbd>Enter</kbd>. <kbd>Esc</kbd> cancels.</li>
 <li>The new value is written to every object of the row. If the row stands for more than one object (a total row, itemize off), you are asked to confirm: <em>This changes ... of N objects to '...'. Continue?</em></li>
 <li>The write is all or nothing: all objects change in one operation or none does (use AutoCAD's <code>UNDO</code> if you need to take it back). The status line reports how many objects changed and how many already had the value.</li>
 <li>Numbers accept a decimal point or comma; Yes/No, colours, layer and style names are accepted as text; angles are typed in degrees; lineweights accept <code>0.25 mm</code>. Type the value without the unit suffix.</li>
@@ -617,19 +614,19 @@ pi() * Radius ^ 2</pre>
 <p>A key schedule can be exported (Excel, CSV; <strong>Export all</strong> includes it), inserted as an AutoCAD table and updated like any schedule, and it is part of the templates. The key assignment is stored in the objects (extended data, with ids, not names, so renaming a key never loses it); the key schedules are stored in the drawing. The <a href="#preview">preview</a> does not highlight key rows; <em>Select in drawing</em> and <em>Zoom to</em> on a key row use the objects that have the key.</p>
 
 <h2 id="preview">14. Geometry preview and highlighting</h2>
-<p>The <strong>Preview</strong> tab (next to the <strong>Schedule</strong> tab) shows a simplified plan view (the X / Y of the drawing) of the objects that are in the
+<p>The <strong>Preview Elements</strong> tab (next to the <strong>Schedule</strong> tab) shows a simplified plan view (the X / Y of the drawing) of the objects that are in the
 schedule: lines, polylines, arcs, circles, ellipses and splines as their outline, hatches by their boundary, block references by the curves of their block,
 points as small crosses; text, dimensions, solids, tables and Civil 3D or other custom objects as a box around them. Objects in layouts and
 objects inside blocks are not shown. The preview is for orientation, not for measuring.</p>
 <ul>
 <li><strong>Click a row</strong> of the schedule: the objects of the row are highlighted in the drawing and in the preview (several rows: <kbd>Ctrl</kbd> / <kbd>Shift</kbd> click).
 Up to 5 000 objects are highlighted at once. Objects of xrefs are shown in the preview but are not highlighted or selected in the drawing.</li>
-<li><strong>Double-click a row</strong>: the objects of the row are selected in the drawing (they become the current selection, as with the button <em>Select in drawing</em>). In a cell you can edit, a double-click keeps editing the cell.</li>
-<li><strong>Right-click</strong> (a row or a shape in the preview): <em>Highlight in drawing</em>, <em>Select in drawing</em>, <em>Zoom to</em>.</li>
-<li><strong>Preview</strong>: the mouse wheel zooms at the pointer, dragging (left or middle button) pans, a double-click on empty space fits everything, a click on a
+<li><strong>Double-click a row</strong>: the objects of the row are selected in the drawing (they become the current selection, as with <em>Select in drawing</em> in the right-click menu). This also works on a cell you can edit: the first click opens the editor, the second closes it again unchanged and selects the objects.</li>
+<li><strong>Right-click</strong> one row or several selected rows (or a shape in the preview): <em>Select in drawing</em> and <em>Zoom to</em> are at the top of the menu and act on all selected rows; <em>Highlight in drawing</em> is further down. A right click on a row that is not selected selects only that row.</li>
+<li><strong>Preview Elements</strong>: the mouse wheel zooms at the pointer, dragging (left or middle button) pans, a double-click on empty space fits everything, a click on a
 shape selects its row in the schedule (<kbd>Ctrl</kbd> adds), a double-click on a shape selects its objects in the drawing. Hover for the values of the row.
 Click into the preview once before using the wheel when Schedules is docked as a palette.</li>
-<li><strong>Settings</strong> (and the <em>Preview</em> box above the grid): show the preview or turn it off (then no geometry is read at all), show it beside the
+<li><strong>Settings</strong> (and the <em>Preview Elements</em> switch above the grid): show the preview or turn it off (then no geometry is read at all), show it beside the
 schedule instead of in its own tab, and switch the highlighting of selected rows in the drawing on or off. <em>Highlight in drawing</em> in the menu works in any case.</li>
 </ul>
 <p>The highlight is taken off when you select other rows, rebuild the schedule, switch the drawing or close Schedules. A <code>REGEN</code> or a command that redraws
@@ -714,10 +711,11 @@ It is active in sessions where Schedules was opened (the add-in loads on demand)
 <h2 id="shortcuts">19. Keyboard shortcuts and mouse</h2>
 <table>
 <tr><th>Key / action</th><th>Effect</th></tr>
-<tr><td><kbd>F2</kbd> or double-click an editable cell</td><td>Edit the cell</td></tr>
+<tr><td>Click an editable cell (or <kbd>F2</kbd>)</td><td>Edit the cell</td></tr>
 <tr><td><kbd>Enter</kbd> / <kbd>Esc</kbd> in a cell</td><td>Commit / cancel the edit</td></tr>
 <tr><td>Click a row</td><td>Highlight its objects in the drawing and in the preview</td></tr>
-<tr><td>Double-click a row (not editable cell)</td><td>Select the objects of the row in the drawing</td></tr>
+<tr><td>Double-click a row</td><td>Select the objects of the row in the drawing</td></tr>
+<tr><td>Right-click selected rows</td><td><em>Select in drawing</em>, <em>Zoom to</em> (all selected rows)</td></tr>
 <tr><td>Double-click a schedule in the list</td><td>Open its Schedule Properties</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> in the grid</td><td>Copy the selected rows (tab separated)</td></tr>
 <tr><td><kbd>Ctrl</kbd> / <kbd>Shift</kbd> + click</td><td>Select several rows or schedules</td></tr>
