@@ -137,7 +137,7 @@ footer a{margin:0 4px}
 <li><strong>Edit in the schedule.</strong> Change a value in a cell and it is written back to the objects of the row.</li>
 <li><strong>Key schedules</strong> like Revit's schedule keys: give objects a key and show or write its values in schedules.</li>
 <li><strong>Preview and highlighting.</strong> A plan preview of the scheduled objects; click a row to highlight its objects in the drawing, double-click to select them (<em>Preview Elements</em> tab).</li>
-<li><strong>Output:</strong> Excel (<code>.xlsx</code>, <code>.xls</code>) and CSV export with an export window; AutoCAD tables that follow your table style and update in place, also before saving or plotting (optional).</li>
+<li><strong>Output:</strong> Excel (<code>.xlsx</code>, <code>.xls</code>) and CSV export with an export window; AutoCAD tables in model space or on layouts that follow your table style, have the text size you set on paper, and update when the drawing changes (can be switched off).</li>
 <li><strong>Templates and settings.</strong> Export schedules to a file and import them into other drawings, or take only the settings of a template into a schedule; export and import your own settings.</li>
 <li><strong>Civil 3D property sets</strong> (and those of other AEC verticals) appear automatically as fields.</li>
 <li><strong>Segments and points.</strong> One row per segment or vertex of polylines, 3D polylines and (Civil 3D) feature lines, alignments and profiles: coordinates, 2D / 3D lengths, slopes in %, 1:n, degrees ...; see <a href="#segments">Segments and points</a>.</li>
@@ -238,10 +238,10 @@ footer a{margin:0 4px}
 <tr><td><strong>Export all</strong></td><td>Opens the export window for every schedule of the drawing (key schedules included), by default one workbook with one sheet each. Available when the drawing has schedules or only key schedules.</td></tr>
 <tr><td><strong>Insert table...</strong></td><td>Inserts this schedule as AutoCAD table(s); you pick the upper left corner in the drawing.</td></tr>
 <tr><td><strong>Update tables</strong></td><td>Rebuilds the AutoCAD tables of this schedule from the current objects of the drawing (see <a href="#tables">AutoCAD tables</a>).</td></tr>
-<tr><td><strong>Update all tables</strong></td><td>Rebuilds the AutoCAD tables of every schedule, key schedules included (tables update only when you ask, or before saving and plotting if you switch that on). If tables have cells you typed over, you are asked what to do with those edits.</td></tr>
+<tr><td><strong>Update all tables</strong></td><td>Rebuilds the AutoCAD tables of every schedule, key schedules included (tables also update by themselves when the drawing changes, unless you switch that off). If tables have cells you typed over, you are asked what to do with those edits.</td></tr>
 <tr><td><strong>Apply table edits</strong></td><td>Writes values you typed into this schedule's AutoCAD tables back to the objects.</td></tr>
 <tr><td><strong>Search</strong></td><td>Quick search: shows only rows that contain every word you type. The schedule itself is not changed.</td></tr>
-<tr><td><strong>Settings</strong></td><td>Palette or regular window, preview and highlighting, table update before saving, export and import of your settings, and the automatic update checkbox (see <a href="#palette">Palette or window</a>).</td></tr>
+<tr><td><strong>Settings</strong></td><td>Palette or regular window, preview and highlighting, automatic table update, export and import of your settings, and the automatic update checkbox (see <a href="#palette">Palette or window</a>).</td></tr>
 <tr><td><strong>Help</strong> (?)</td><td>Opens this help online (the same as <kbd>F1</kbd>).</td></tr>
 </table>
 
@@ -648,19 +648,33 @@ The tab shows how many objects have a shape.</p>
 <p>Select a schedule and click <strong>Insert table...</strong>. The dialog <em>Insert as AutoCAD table</em> asks:</p>
 <table>
 <tr><th>Option</th><th>Meaning</th></tr>
+<tr><td>Place in</td><td>Model space or a layout. The layout is opened for picking the point.</td></tr>
+<tr><td>Scale in model space</td><td>See <a href="#table-scale">Text size on paper</a>.</td></tr>
+<tr><td>Title / Headers / Data</td><td>For each: text style, font, height, <strong>B</strong>old, <em>I</em>talic, <u>U</u>nderline. Empty = as the table style says. Data also covers group headers, footers and totals.</td></tr>
+<tr><td>Show (title, headers)</td><td>Shows or hides the title row and the column headers of this table only.</td></tr>
 <tr><td>Table style</td><td>The AutoCAD table style (fonts, borders, colours).</td></tr>
-<tr><td>Text height</td><td>In drawing units; empty = the text height of the table style.</td></tr>
 <tr><td>Layer</td><td>A layer of the drawing; an unknown name uses the current layer.</td></tr>
 <tr><td>Rows per table</td><td>Longer schedules are split into several tables side by side; empty = one table.</td></tr>
 <tr><td>Repeat the title in every part / Repeat the column headers in every part</td><td>For split tables.</td></tr>
 <tr><td>Group headers / Group footers and grand total / Blank rows</td><td>Which kinds of rows go into the table.</td></tr>
 <tr><td>Lock cells that cannot be written back (calculated values, totals, titles, headers)</td><td>Cells of writable properties stay editable.</td></tr>
+<tr><td>Update this table automatically when the drawing changes</td><td>Off = only <em>Update tables</em> changes this table.</td></tr>
 </table>
 <p>Click <strong>Insert</strong>, then pick the upper left corner in the drawing (<kbd>Esc</kbd> cancels). The window hides while you pick.</p>
+<h3 id="table-scale">Text size on paper</h3>
+<p>The heights you set are heights on the printed sheet. On a layout the table is written with exactly these sizes. In model space it is enlarged by the scale:</p>
+<ul>
+<li><strong>Automatic</strong> (default): the scale of the layout viewport that shows the insertion point of the table; if no viewport shows it, the current annotation scale. When you change the scale of the viewport, or move the table into another one, the table is resized at the next update.</li>
+<li><strong>A fixed scale</strong> such as 1:100, from the scale list of the drawing.</li>
+<li><strong>None</strong>: heights are drawing units.</li>
+</ul>
+<p>Example: data height 2.5 in a viewport at 1:100 of a drawing in millimetres gives text of 250 units in the model, 2.5 mm on the sheet. One table has one size: if viewports with different scales show it, the first one counts and a note tells you.
+For the other scale insert a second table with a fixed scale and freeze its layer in the viewports that should not show it.</p>
+<p>Fonts, bold and italic are done with text styles named <code>Spark ...</code> that Schedules adds to the drawing; your own text styles are not changed. SHX fonts have no bold or italic: choose a TrueType font.</p>
 <h3>Where the look comes from</h3>
 <ul>
 <li><strong>The AutoCAD table style (recommended).</strong> Schedules writes only the content, the cell style of every row (<code>_TITLE</code>, <code>_HEADER</code>, <code>_DATA</code>) and the column widths.
-Text height, colours, margins, alignment and borders come from the table style: change them in <code>TABLESTYLE</code> and the tables follow.
+Text height, colours, margins, alignment and borders come from the table style: change them in <code>TABLESTYLE</code>, then click <em>Update tables</em>. The text settings of the dialog replace those of the table style.
 Fields you aligned to the centre or right keep that alignment; colours from conditional formats stay.</li>
 <li><strong>The schedule formatting.</strong> Text height, striped rows and field alignments of the schedule are written to the cells.</li>
 </ul>
@@ -670,15 +684,23 @@ the grand total and blank rows use them (otherwise the data cell style). Create 
 <strong>Add Spark cell styles to this style</strong> in the table options. <strong>Create table style 'Spark Schedule'</strong> makes a complete style (title, shaded header, fine grid) with these cell styles.
 AutoCAD's programming interface cannot set colours, bold text or borders of a cell style it creates: finish them in <code>TABLESTYLE</code>.</p>
 <h3>Column widths</h3>
-<p>Automatic (from the content) or <strong>Keep the widths I set in AutoCAD</strong>: on update, columns whose field is still in the table keep their current width; new fields get an automatic width.</p>
+<ul>
+<li><strong>Fit to the longest cell</strong> (default): every column is as wide as its longest text in the chosen font and height.</li>
+<li><strong>Set manually</strong>: type a width per column, in the units of the text height; an empty width fits the longest cell.</li>
+<li><strong>Keep the widths I set in AutoCAD</strong>: columns whose field is still in the table keep their current width; new fields get an automatic width.</li>
+<li><strong>Use the field widths of the schedule</strong>: the widths in characters of the Formatting tab.</li>
+</ul>
 <h3>Update</h3>
 <p>The table keeps a link to its schedule, and the options it was made with are stored in the table. The same table object keeps its position, layer and table style; rows and columns are adjusted and parts are added or erased when the number of rows changes.</p>
 <ul>
 <li><strong>Update tables</strong> (selected schedule) / <strong>Update all tables</strong> (every schedule, key schedules included) in the window rebuild the tables in place with the settings stored in each table. If tables have cells you typed over, you are asked whether to write those edits to the objects first.</li>
 <li>A bar above the grid tells you when tables of the selected schedule are out of date.</li>
 <li><strong>Table settings...</strong> changes the settings of tables already in the drawing (pick the table, change, it is rebuilt).</li>
+<li><strong>Settings &gt; Update schedule tables automatically when the drawing changes</strong> (on by default): about a second after a change, when no command is running, the tables that are out of date are updated; only the cells that changed are written.
+Switch it off there for all tables, or in <em>Table settings...</em> for one table. Tables with cells you typed over are left alone, and so are schedules with the scope <em>Selected objects</em>.
+The update is an undo step of its own: the first <kbd>U</kbd> may undo only the table update. If an update takes longer than 3 seconds, live updating pauses for that drawing and its tables are updated before saving and plotting instead.</li>
 <li><strong>Settings &gt; Update schedule tables automatically before saving and plotting</strong> (off by default) rebuilds the out-of-date tables (tables with typed-over cells are skipped) before <code>QSAVE</code>, <code>SAVE</code>, <code>SAVEAS</code>, <code>PLOT</code>, <code>PUBLISH</code> and <code>EXPORTPDF</code>.
-It is active in sessions where Schedules was opened (the add-in loads on demand), only changes tables whose content changed, and never stops saving or plotting. On very large drawings it can make saving slower.</li>
+Both are active in sessions where Schedules was opened (the add-in loads on demand), only changes tables whose content changed, and never stops saving or plotting. On very large drawings it can make saving slower.</li>
 </ul>
 <h3>Edit in the table and write back</h3>
 <p>You can type new values directly into table cells. <strong>Apply table edits</strong> reads the cells you changed, shows what will be written (<em>Write N edited value(s) to M object(s)?</em>) and writes them to the objects. Edits that cannot be written (for example calculated cells or xref objects) are skipped and listed in the notes.</p>
@@ -743,7 +765,7 @@ It is active in sessions where Schedules was opened (the add-in loads on demand)
 <tr><td>The schedule is empty</td><td>Check <em>Scope</em> (types ticked, scope, selection) and the <em>Filter</em> tab. The summary under the grid shows how many objects were read and how many passed the filter. Click <em>Refresh</em>.</td></tr>
 <tr><td>A column is empty</td><td>The property does not exist for those objects, or it has no value. Block attributes appear only for block references that have them.</td></tr>
 <tr><td>A cell cannot be edited</td><td>Hover over it for the reason (calculated, read only, xref, total, locked layer).</td></tr>
-<tr><td>The AutoCAD table is out of date</td><td>Click <em>Update tables</em> or <em>Update all tables</em>; tables update by themselves only if you switch on the update before saving and plotting in the settings.</td></tr>
+<tr><td>The AutoCAD table is out of date</td><td>Click <em>Update tables</em> or <em>Update all tables</em>; tables update by themselves only in a session in which Schedules was opened, and if automatic updating is on in the Settings and in the table settings.</td></tr>
 <tr><td>Update tables does nothing / "no table"</td><td>The tables must still exist in the drawing and must have been created by Spark Schedules. A schedule that was deleted can no longer update its tables.</td></tr>
 <tr><td>The schedules are gone after reopening the drawing</td><td>They are stored in the drawing; save the drawing after creating them. A drawing saved by a program that drops unknown data may lose them.</td></tr>
 <tr><td>A formula is rejected</td><td>Read the message under the box. Use <code>[brackets]</code> around names with operators; use a dot for decimals and commas between arguments.</td></tr>
