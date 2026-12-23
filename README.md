@@ -1,6 +1,6 @@
 # Spark Schedules - Pages
 
-Static GitHub Pages site for **Spark Schedules** (Revit-style schedules for AutoCAD and Civil 3D 2022-2027). The source code is in `braileee/Spark.Schedule`.
+Static GitHub Pages site for **Spark Schedules** (live schedules for AutoCAD and Civil 3D 2022-2027). The source code is in `braileee/Spark.Schedule`.
 No build step, no external resources (no CDN fonts or scripts).
 
 Published at <https://braileee.github.io/Spark.Schedule.Pages/>

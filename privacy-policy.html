@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Spark Schedules privacy policy: the app collects no personal data; its only network use is the optional automatic update.">
+<meta name="description" content="Spark Schedules privacy policy: what the app sends for the subscription check and the optional automatic update, and what it stores.">
 <title>Privacy Policy - Spark Schedules</title>
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/site.css">
@@ -13,47 +13,64 @@
 <header class="site-header"><div class="wrap"><a class="brand" href="./"><img src="assets/icon-120.png" alt="" width="32" height="32"><span>Spark Schedules</span></a><nav aria-label="Main"><a href="./">Home</a><a href="help/">Help</a><a href="privacy-policy.html" aria-current="page">Privacy</a><a href="eula.html">License</a><a href="./#support">Support</a></nav></div></header>
 <main class="page">
 <h1>Privacy Policy</h1>
-<p class="muted">Spark Schedules for AutoCAD and Civil 3D &middot; Effective date: 2026-12-17 (updated for the automatic update)</p>
+<p class="muted">Spark Schedules for AutoCAD and Civil 3D &middot; Effective date: 2026-12-22 (updated for the subscription)</p>
 <h2>Summary</h2>
-<p>Spark Schedules does not collect, store on any server, transmit or share personal data or drawing data. Everything it does happens on your computer, inside your AutoCAD or Civil 3D session. The only network use is the optional automatic update (see below): at most one request per day for the number of the newest version, and the download of the installer when there is a new version. You can switch it off.</p>
+<p>Spark Schedules works on your computer, inside your AutoCAD or Civil 3D session. It never sends drawing data. To check your subscription it sends your Autodesk user id and the app's App Store number to Autodesk's server <code>apps.autodesk.com</code>. The publisher runs no server of its own for the app. An edition that was not obtained from the Autodesk App Store can also update itself, which you can switch off.</p>
 
 <h2>Who is responsible</h2>
 <p>Stanislau Paulavitski, publisher of Spark Schedules. Contact: <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a>.</p>
 
-<h2>What data the app handles</h2>
+<h2>Data the app handles on your computer</h2>
 <ul>
-<li><strong>Drawing data.</strong> The app reads the objects of the drawing you are working in to build schedules, and stores your schedule definitions inside the same drawing file (the record <code>SPARK_SCHEDULES</code>). When you export, insert a table or write values back, the result goes to the file or drawing you chose. The data stays in your drawing and in the files you create; the publisher never receives it.</li>
-<li><strong>Settings file.</strong> <code>%LocalAppData%\Spark\Schedules\settings.json</code> holds the window size, the last export and template folders and table options. It stays on your computer.</li>
-<li><strong>Update state.</strong> <code>%LocalAppData%\Spark\Schedules\update.json</code> holds your choice &ldquo;Update automatically&rdquo; and the state of the update (date of the last check, newest version, a waiting installer). Downloaded installers are kept in <code>%LocalAppData%\Spark\Schedules\Updates</code>. They stay on your computer.</li>
-<li><strong>Log files.</strong> <code>%LocalAppData%\Spark\Logs</code> holds technical messages and error details to help with troubleshooting. They do not contain drawing contents, and they are never sent anywhere. If you ask for support you may send a log file by e-mail yourself; check it first.</li>
+<li><strong>Drawing data.</strong> The app reads the objects of the drawing you are working in to build schedules, and stores your schedule definitions inside the same drawing file (the dictionary <code>SPARK_SCHEDULE</code>). When you export, insert a table or write values back, the result goes to the file or drawing you chose. The publisher never receives it.</li>
+<li><strong>Settings file.</strong> <code>%LocalAppData%\Spark\Schedules\settings.json</code> holds the window size, the last export and template folders and table options.</li>
+<li><strong>License file.</strong> <code>%LocalAppData%\Spark\Schedules\license.dat</code> holds the results and dates of the last subscription checks, the date of the first start and SHA-256 hashes of the Autodesk user ids that were checked (not the ids themselves). It is protected with Windows data protection for your Windows account. The date of the first start is also kept in the registry under <code>HKEY_CURRENT_USER\Software\Spark\Schedules</code>.</li>
+<li><strong>Update state</strong> (only for the automatic update). <code>%LocalAppData%\Spark\Schedules\update.json</code> holds the state of the update. Downloaded installers are kept in <code>%LocalAppData%\Spark\Schedules\Updates</code>.</li>
+<li><strong>Log files.</strong> <code>%LocalAppData%\Spark\Logs</code> holds technical messages and error details. They do not contain drawing contents or your Autodesk user id, and they are never sent anywhere. If you ask for support you may send a log file by e-mail yourself; check it first.</li>
 </ul>
 
-<h2>Automatic update (the only network use)</h2>
+<h2>Subscription check</h2>
 <ul>
-<li><strong>What happens.</strong> When you run the command <code>SPKSCHEDULES</code>, the app asks the public file <code>https://braileee.github.io/Spark.Schedule.Pages/updates/latest.json</code> (GitHub Pages) whether a newer version exists. This happens at most once a day, in the background. If there is a newer version, the app downloads its installer from the same site, verifies its size and SHA-256 checksum and starts it silently when AutoCAD closes.</li>
-<li><strong>What is sent.</strong> A plain HTTPS request for a file. It contains no personal data, no drawing data, no identifiers and no cookies; the standard <code>User-Agent</code> header carries the product name and version. Like every web server, GitHub Pages (operated by GitHub, Inc.) may log the IP address and the time of the request under its own privacy statement; the publisher does not receive these logs for individual users and does not run any server for the app.</li>
-<li><strong>How to switch it off.</strong> Untick <em>Update automatically</em> in the footer of the Schedules window (default: ticked), or set the environment variable <code>SPARK_SCHEDULES_NO_UPDATE=1</code>. Then the app makes no network request at all.</li>
-<li><strong>Autodesk App Store.</strong> Versions from the App Store can also be updated through the store; the automatic update is an additional, optional convenience.</li>
+<li><strong>What is sent.</strong> An HTTPS request to <code>apps.autodesk.com</code> with your Autodesk user id (the AutoCAD system variable <code>ONLINEUSERID</code>) and the app's App Store number (App ID). The request also carries the app's name and version. No drawing data, file names or computer identifiers are sent. As with every request to a web server, Autodesk can see your IP address and the time.</li>
+<li><strong>When.</strong> In the background when you run the command <code>SPKSCHEDULES</code> (at most once a day while your subscription is confirmed, otherwise at each run, at least a minute apart), and when you click <em>Check again</em>. If you are not signed in to Autodesk in AutoCAD, there is no id to send.</li>
+<li><strong>What comes back.</strong> Whether the subscription for this app and this user id is valid, with the two numbers repeated and a short status message.</li>
+<li><strong>Who receives it.</strong> Autodesk, under its own privacy statement. The publisher does not receive this request.</li>
+<li><strong>It cannot be switched off.</strong> The check is how the subscription works. Without it the app becomes view only once the start-up period and the offline allowance are over.</li>
+</ul>
+
+<h2>Buying a subscription</h2>
+<p>You subscribe through the Autodesk App Store and pay with PayPal. Autodesk and PayPal process your purchase data under their own privacy statements. The app never sees your payment details. The publisher, as seller, receives purchase data from Autodesk and PayPal, such as your name, e-mail address and transaction details, and uses it to deliver the subscription and for invoices, taxes, refunds and support. It is kept as long as the law requires for accounting and tax records.</p>
+
+<h2>Automatic update (not in the App Store edition)</h2>
+<p>The edition from the Autodesk App Store does not update itself and contacts no update server. An edition obtained elsewhere from the publisher can:</p>
+<ul>
+<li><strong>What happens.</strong> When you run <code>SPKSCHEDULES</code>, the app asks the public file <code>https://braileee.github.io/Spark.Schedule.Pages/updates/latest.json</code> (GitHub Pages) whether a newer version exists, at most once a day, in the background. If there is one, the app downloads its installer from the same site, verifies its size and SHA-256 checksum and starts it silently when AutoCAD closes.</li>
+<li><strong>What is sent.</strong> A plain HTTPS request for a file, without personal data, drawing data, identifiers or cookies; the standard <code>User-Agent</code> header carries the product name and version. GitHub Pages (operated by GitHub, Inc.) may log the IP address and the time of the request under its own privacy statement; the publisher does not receive these logs for individual users.</li>
+<li><strong>How to switch it off.</strong> Set the environment variable <code>SPARK_SCHEDULES_NO_UPDATE=1</code> (default: not set). If you switched the automatic update off in an earlier version, it stays off. This does not switch off the subscription check.</li>
 </ul>
 
 <h2>What the app does not do</h2>
 <ul>
-<li>No telemetry, no analytics, no advertising, no cookies, no accounts, and no network access except the optional update described above.</li>
-<li>No collection of names, e-mail addresses, licence data, computer identifiers or usage statistics.</li>
-<li>No sharing of data with third parties.</li>
+<li>No telemetry, no analytics, no advertising, no cookies, and no network access except what is described above.</li>
+<li>No collection of names, e-mail addresses, computer identifiers or usage statistics by the app.</li>
+<li>No sale of data.</li>
 </ul>
 
-<h2>Deleting the data</h2>
-<p>Delete the folders <code>%LocalAppData%\Spark\Schedules</code> and <code>%LocalAppData%\Spark\Logs</code> to remove the settings, update files and log files. Stored schedules can be removed with the Delete button in the app; AutoCAD tables created from schedules are ordinary drawing objects that you can erase. Uninstalling the app removes its program files.</p>
+<h2>Legal basis</h2>
+<p>The subscription check and the handling of purchase data are needed to perform the contract with you (the license agreement and your subscription). Tax and accounting records are kept because the law requires it. The automatic update is optional and can be switched off.</p>
+
+<h2>Keeping and deleting data</h2>
+<p>The publisher keeps no data that comes from the app itself. The files on your computer stay until you delete them: the folders <code>%LocalAppData%\Spark\Schedules</code> and <code>%LocalAppData%\Spark\Logs</code> and the registry key <code>HKEY_CURRENT_USER\Software\Spark\Schedules</code>. Uninstalling the app removes its program files only. Stored schedules can be removed with the Delete button in the app; AutoCAD tables made from schedules are ordinary drawing objects that you can erase.</p>
+<p>To ask what purchase data the publisher holds about you, or to have it corrected or deleted as far as the law allows, contact the publisher (see Contact). You may also have the right to complain to your data protection authority.</p>
 
 <h2>Children</h2>
-<p>The app is a professional tool and is not directed at children. It collects no data from anybody.</p>
+<p>The app is a professional tool and is not directed at children. A subscription requires an age of at least 18.</p>
 
 <h2>Autodesk App Store</h2>
-<p>If you download the app from the Autodesk App Store, Autodesk's own privacy statement governs the store and the download. This policy covers the app itself.</p>
+<p>Autodesk's own privacy statement governs the store, your Autodesk account and the download. This policy covers the app and the publisher.</p>
 
 <h2>Changes</h2>
-<p>If the app ever changes how it handles data (as it did when the automatic update was added), this policy will be updated before the change and the effective date will change.</p>
+<p>If the app ever changes how it handles data (as it did when the subscription check was added), this policy will be updated before the change and the effective date will change.</p>
 
 <h2>Contact</h2>
 <p>Questions about privacy: <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a>.</p>
