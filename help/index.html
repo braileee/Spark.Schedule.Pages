@@ -267,7 +267,7 @@ footer a{margin:0 4px}
 <tr><th>Button</th><th>What it does</th></tr>
 <tr><td><strong>Refresh</strong></td><td>The one button that updates everything: reads the objects of the drawing again and updates every AutoCAD table made from a schedule or key schedule of this drawing (see <a href="#tables">AutoCAD tables</a>). Usually you do not need it: the schedule and its tables follow the drawing by themselves (see <a href="#window-grid">Schedule grid</a>).</td></tr>
 <tr><td><strong>Properties...</strong></td><td>Opens <a href="#props">Schedule Properties</a>: fields, filter, sorting/grouping, formatting, appearance.</td></tr>
-<tr><td><strong>Export and import</strong></td><td>Opens the export window: this schedule, the selected ones or all, to Excel, CSV or text, or their settings as a template file. <em>Import settings...</em> is in the same window. Also for a key schedule. See <a href="#export">Excel and CSV export</a> and <a href="#templates">Templates and settings</a>.</td></tr>
+<tr><td><strong>Export and import</strong></td><td>Opens the export window: this schedule, the selected ones or all, to Excel, CSV or text, or their settings as a template file. <em>Import values...</em> brings values edited in an exported file back; <em>Import settings...</em> is in the same window. Also for a key schedule. See <a href="#export">Excel and CSV export</a> and <a href="#templates">Templates and settings</a>.</td></tr>
 <tr><td><strong>Insert table</strong></td><td>Inserts this schedule as AutoCAD table(s); you pick the upper left corner in the drawing.</td></tr>
 <tr><td><strong>Search</strong></td><td>Quick search: shows only rows that contain every word you type. The schedule itself is not changed.</td></tr>
 </table>
@@ -439,7 +439,9 @@ footer a{margin:0 4px}
 <h4>Units of a field</h4>
 <p>Fields that are a length, area, volume, angle or slope have three more options (see <a href="#units">Units</a>): <em>Dimension</em> (Automatic, None, Length, Area, Volume, Angle, Slope (rise / run); use it to declare that a property-set or calculated value is a length or a slope), <em>Unit</em> (<em>Schedule setting</em>, with the unit that is now, or a unit of that dimension), <em>Show unit</em>: <em>Use schedule setting</em>, <em>None</em>, <em>In header</em> (<code>Length [m]</code>), <em>In values</em> (<code>12.50 m</code>) or <em>Header and values</em>, <em>Unit position</em> (<em>Use schedule setting</em>, <em>After the number</em> <code>12.50 mm</code> or <em>Before the number</em> <code>mm 12.50</code>) and <em>Unit label</em> (your own text for the unit, for example <code>MM</code> or <code>metres</code>; empty = the unit's own label; used in the heading <code>[label]</code> and in the values). Fields without a dimension never show a unit.</p>
 <h4>Conditional formatting</h4>
-<p>Data cells of the field get a background colour when a condition holds; the first matching condition wins. Click <strong>Add condition</strong>, choose a field, an operator, a value, and a colour from the swatches or type <code>#RRGGBB</code>. <strong>Remove</strong> deletes a condition. The colours also appear in the AutoCAD table and in the Excel export.</p>
+<p>Data cells of the field get a background colour when a condition holds; the first matching condition wins. With <strong>Whole row</strong> every cell of the row gets the colour, also when the field is hidden; a cell with a condition of its own keeps its own colour. Click <strong>Add condition</strong>, choose a field, an operator, a value, and a colour from the swatches or type <code>#RRGGBB</code>. <strong>Remove</strong> deletes a condition. The colours also appear in the AutoCAD table and in the Excel export (.xlsx).</p>
+<p>Values count in the unit the field is shown in; slopes can be typed in any notation (<code>0.5%</code>, <code>1:200</code>). An empty value is never greater or less than a number: use <em>has no value</em> to mark missing data.</p>
+<p><strong>Example, pipes with too little cover:</strong> make the calculated field <em>Cover</em> (see <a href="#stations">the example with a step</a>), select it on the Formatting tab and add the condition <em>(this field)</em> <em>is less than</em> <code>1.2</code> with a red colour and <em>Whole row</em>. A second condition on the slope field with <em>is less than</em> <code>0.5%</code> marks pipes that are too flat.</p>
 
 <h3 id="tab-units">Units tab</h3>
 <p>Shows the units of the active drawing (insertion units, linear and angular display units) and sets the units the schedule shows: <em>Length</em>, <em>Area</em>, <em>Volume</em> and <em>Angle</em> (each <em>Drawing units</em> by default = no conversion), the <em>length style</em> (Decimal, Drawing units' own style, Engineering, Architectural, Fractional), the decimals, <em>Unit position</em> (after / before the number) and <em>Unit symbols</em> (<em>Symbols</em>: m&sup2;, m&sup3;, &deg;; or <em>Letters</em>: m2, m3, deg) for all fields, <em>Show unit</em> for all fields (new schedules: <em>In header</em>; schedules from earlier versions: <em>None</em>) <em>If the drawing has no units</em> (treat it as a chosen unit) and <em>Slopes</em> (the notation and the decimals of slope fields, see <a href="#slopes">Slopes</a>). A change applies at once on all tabs: see <em>When you change a unit</em> under <a href="#units">Units</a>.</p>
@@ -763,9 +765,9 @@ pi() * Radius ^ 2</pre>
 <ul>
 <li><strong>Click a row</strong> of the schedule: the objects of the row are highlighted in the drawing (several rows: <kbd>Ctrl</kbd> / <kbd>Shift</kbd> click).
 Up to 5 000 objects are highlighted at once. Objects of xrefs and of other layouts are not highlighted.</li>
-<li><strong>Double-click a row</strong>: the objects of the row are selected in the drawing (they become the current selection, as with <em>Select in drawing</em> in the right-click menu). This also works on a cell you can edit: the first click opens the editor, the second closes it again unchanged and selects the objects.</li>
+<li><strong>Double-click a row</strong>: the objects of the row are selected in the drawing (they become the current selection, as with <em>Select in drawing</em> in the right-click menu) and the view zooms to them. This also works on a cell you can edit: the first click opens the editor, the second closes it again unchanged.</li>
 <li><strong>Right-click</strong> one row or several selected rows: <em>Select in drawing</em> and <em>Zoom to</em> are at the top of the menu and act on all selected rows; <em>Highlight in drawing</em> is further down. A right click on a row that is not selected selects only that row.</li>
-<li><strong>Settings</strong>: switch the highlighting of selected rows in the drawing on or off. <em>Highlight in drawing</em> in the menu works in any case.</li>
+<li><strong>Settings</strong>: switch the highlighting of selected rows in the drawing on or off. <em>Highlight in drawing</em> in the menu works in any case. With <em>Zoom to the objects of the selected rows</em> (off by default) one click on a row, or the arrow keys, already moves the view to its objects.</li>
 </ul>
 <p>The highlight is taken off when you select other rows, rebuild the schedule, switch the drawing or close Schedules. A <code>REGEN</code> or a command that redraws
 the drawing can remove it as well; select the row again.</p>
@@ -854,6 +856,31 @@ Both are active in sessions where Schedules was opened (the add-in loads on dema
 <p>The file dialog proposes the name "&lt;drawing&gt; schedules.xlsx" in the folder of the last export.</p>
 <p>You can also select rows and press <kbd>Ctrl</kbd>+<kbd>C</kbd> to paste them into Excel.</p>
 
+<h3 id="import-values">Editing the file and importing the changes</h3>
+<p>Values can be changed in Excel (or another program) and brought back into the drawing.</p>
+<ol>
+<li>Click <strong>Export and import</strong>, tick <strong>I will edit this file and import the changes back</strong>, and export.</li>
+<li>Change values in the file and save it. Rows can be sorted and columns moved; keep the headings as they are.</li>
+<li>Click <strong>Export and import</strong> again, then <strong>Import values...</strong>, and choose the file (or several).</li>
+<li>A window lists every changed value with the one in the drawing now. Untick what you do not want, then click <strong>Write</strong>. One <code>U</code> takes everything back.</li>
+</ol>
+<p><strong>What the tick does.</strong> The file remembers which object each row belongs to and which values were exported. Your headings stay as you named them. In Excel (<code>.xlsx</code>, <code>.xls</code>) this is in a hidden column. CSV and text files cannot hide anything: one more column, <code>SparkLink</code>, is added at the end; leave it as it is. The column headers are always written. Without the tick (default) the file has nothing extra, and cannot be imported.</p>
+<table>
+<tr><th>Status</th><th>Meaning</th></tr>
+<tr><td>Change</td><td>Changed in the file only. Ticked.</td></tr>
+<tr><td>Conflict</td><td>Changed in the file, and in the drawing since the export. Not ticked: tick it to use the value of the file.</td></tr>
+<tr><td>Check</td><td>Probably not what you meant: no number in a column of numbers, zeros that Excel dropped (<code>0010</code> became <code>10</code>), or a date Excel made of <code>1-2</code>. Not ticked.</td></tr>
+<tr><td>Not possible</td><td>Calculated and read-only values, xrefs, entities, points and stations, values given by a key, names of blocks. The note says why.</td></tr>
+</table>
+<ul>
+<li>Import into the same drawing. It may have been saved or renamed since; another drawing is refused.</li>
+<li>Rows you add to the file are ignored: an import changes objects, it does not make or erase any. Objects that are no longer in the schedule are named below the list.</li>
+<li>When the unit, the number format or the property of a column was changed after the export, the column is left out: export again.</li>
+<li>A row that stands for several objects writes to all of them. Fields <code>Layer: ...</code> and <code>Type: ...</code> change the layer or style itself; the note says so.</li>
+<li>Values of manual columns are imported too. Key schedules cannot be imported back: change them in the window.</li>
+<li>CSV: Excel may turn texts such as <code>1-2</code> into dates and drop leading zeros. Use <code>.xlsx</code> when you want to edit.</li>
+</ul>
+
 <h2 id="templates">17. Templates and settings (import/export)</h2>
 <p>A template is a file with one or more schedule definitions (fields, filters, sorting, formatting, units; no drawing data), with the extension <code>.sparkschedules.json</code>. Key schedules are part of it.</p>
 <ul>
@@ -880,7 +907,7 @@ Both are active in sessions where Schedules was opened (the add-in loads on dema
 <tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd> in a manual text cell</td><td>New line</td></tr>
 <tr><td><kbd>Ctrl</kbd> / <kbd>Shift</kbd> + click, <kbd>Delete</kbd> in <em>Scheduled fields</em></td><td>Select several fields, remove them</td></tr>
 <tr><td>Click a row</td><td>Highlight its objects in the drawing</td></tr>
-<tr><td>Double-click a row</td><td>Select the objects of the row in the drawing</td></tr>
+<tr><td>Double-click a row</td><td>Select the objects of the row in the drawing and zoom to them</td></tr>
 <tr><td>Right-click selected rows</td><td><em>Select in drawing</em>, <em>Zoom to</em> (all selected rows)</td></tr>
 <tr><td>Double-click a schedule in the list</td><td>Open its Schedule Properties</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> in the grid</td><td>Copy the selected rows (tab separated)</td></tr>
@@ -908,6 +935,7 @@ Both are active in sessions where Schedules was opened (the add-in loads on dema
 <tr><td>A formula is rejected</td><td>Read the message under the box. Use <code>[brackets]</code> around names with operators; use a dot for decimals and commas between arguments.</td></tr>
 <tr><td>Property set fields are missing</td><td>Property sets exist in Civil 3D and AEC verticals only; the objects must have property sets attached.</td></tr>
 <tr><td>The highlight does not show or disappeared</td><td>Highlighting is switched off in the settings, the objects are in another layout or in an xref, or a <code>REGEN</code> removed the highlight: select the row again.</td></tr>
+<tr><td>"... has no link to a drawing" at an import</td><td>The file was exported without the tick <em>I will edit this file and import the changes back</em>, or the last column was deleted. Export again with the tick.</td></tr>
 <tr><td>Excel export fails</td><td>The file may be open in Excel or in a folder you cannot write to. Close it or choose another location.</td></tr>
 <tr><td>The app is view only, or buttons are greyed out</td><td>Read the banner. <em>Not signed in</em>: sign in to Autodesk in AutoCAD and click <em>Check again</em>. <em>No subscription</em>: subscribe or start the trial on the app's page with the same Autodesk account, then <em>Check again</em>. <em>Cannot verify</em>: check the internet connection, the firewall or proxy (<code>apps.autodesk.com</code>) and the date and time of the computer.</td></tr>
 <tr><td>I subscribed but the app is still view only</td><td>The Autodesk account signed in in AutoCAD must be the one that subscribed. Click <em>Check again</em>; the log <code>%LocalAppData%\Spark\Logs\Schedules_license*.log</code> helps support.</td></tr>

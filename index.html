@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Spark Schedules: live schedules for AutoCAD and Civil 3D 2022-2027. List, filter, group, total and calculate object properties; export to Excel or AutoCAD tables.">
+<meta name="description" content="Spark Schedules: live schedules for AutoCAD and Civil 3D 2022-2027. List, filter, group, total and calculate object properties; edit them in the schedule or in Excel; insert AutoCAD tables.">
 <title>Spark Schedules - schedules for AutoCAD and Civil 3D</title>
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/site.css">
@@ -17,7 +17,7 @@
 <img src="assets/icon-512.png" alt="Spark Schedules icon" width="160" height="160">
 <div>
 <h1>Spark Schedules</h1>
-<p>Live schedules for AutoCAD and Civil 3D: list, filter, group, total and calculate the properties of drawing objects and export them to Excel or AutoCAD tables.</p>
+<p>Live schedules for AutoCAD and Civil 3D: list, filter, group, total and calculate the properties of drawing objects edit them in the schedule or in Excel, and insert them as AutoCAD tables.</p>
 <!-- OWNER: replace the href="#app-store" below with the URL of the Autodesk App Store listing once the app is published. -->
 <a class="button" href="#app-store" id="app-store">Get it on the Autodesk App Store</a>
 <a class="button secondary" href="help/">Read the help</a>
@@ -33,15 +33,17 @@
 <div class="card"><h3>Formulas, percentages, counts</h3><p>A formula language (if, and, or, round, concat, text functions and more), percentages of a total or group, combined columns and an object count.</p></div>
 <div class="card"><h3>Filter, sort, group, total</h3><p>14 filter operators in nested AND / OR sets, or a list of objects picked in the drawing; multi-level sorting and grouping with headers, footers, blank lines and grand totals; totals, minimum and maximum per column. Filters and sorting use the fields of the schedule, hidden ones included.</p></div>
 <div class="card"><h3>Pick types in the drawing</h3><p>Select objects and their types are ticked for you. With several types, list only the properties they have in common (&ldquo;3/4 types&rdquo; shows what is missing where), property sets included.</p></div>
-<div class="card"><h3>Formatting</h3><p>Decimals, rounding, unit multiplier, prefix and suffix, digit grouping, alignment, width and conditional colours.</p></div>
+<div class="card"><h3>Formatting</h3><p>Decimals, rounding, unit multiplier, prefix and suffix, digit grouping, alignment and width. Conditional colours for a cell or the whole row, for example every pipe with a cover below 1.2 or a slope below 0.5%.</p></div>
 <div class="card"><h3>Edit in the schedule</h3><p>Type a value or choose it from a searchable list (layers, linetypes, colours, styles); the objects change at once. Mark several cells of a column to give them one value, create a layer from the list, rename blocks and headings, drag columns.</p></div>
 <div class="card"><h3>AutoCAD tables</h3><p>Insert a schedule as an AutoCAD table that uses your AutoCAD table styles, in model space or on a layout, with text sizes on paper; split long tables. The tables update when the drawing changes; the <em>Tables</em> tab lists them, goes to one or deletes it.</p></div>
 <div class="card"><h3>Export</h3><p>Excel (.xlsx, .xls) with frozen headers, filter buttons and number formats, or CSV with your regional delimiter; one schedule, the selected ones or all of them.</p></div>
-<div class="card"><h3>Segments and points, with slopes</h3><p>One row per segment or vertex of polylines and 3D polylines and, in Civil 3D, of feature lines, alignments and profiles: start and end points, 2D and 3D lengths, directions, radii, stations and grades. Slopes in %, per mille, 1:n, n:1, run:rise or degrees, chosen in the Units tab.</p></div>
+<div class="card"><h3>Edit in Excel, import the changes</h3><p>Tick one box at the export, change values in the .xlsx, .xls, CSV or text file and import them back. A preview shows every change, and what was changed in the drawing meanwhile, before anything is written. An ordinary export stays clean.</p></div>
+<div class="card"><h3>Entities and points, with slopes</h3><p>One row per entity (line, arc, curve, spiral) or vertex of polylines and 3D polylines and, in Civil 3D, of feature lines, alignments and profiles: start and end points, 2D and 3D lengths, directions, radii, stations and grades. Slopes in %, per mille, 1:n, n:1, run:rise or degrees, chosen in the Units tab.</p></div>
+<div class="card"><h3>Rows at a step</h3><p>A row every so many drawing units along lines, arcs and polylines and, in Civil 3D, along alignments, profiles, feature lines, pipes and corridors, with station, coordinates, elevation, direction and grade; the main points can be added.</p></div>
 <div class="card"><h3>Corridor regions and applied assemblies</h3><p>Civil 3D: schedule corridor regions (baseline, alignment, profile, stations, elevations, targets), applied assemblies per station and applied subassemblies with the Subassembly Composer parameters (slopes, widths, flags, targets) as columns.</p></div>
 <div class="card"><h3>References to alignments and surfaces</h3><p>Civil 3D: the References tab adds the station and offset of any scheduled object to an alignment, or its projected X, Y, Z and elevation difference to a TIN or grid surface.</p></div>
 <div class="card"><h3>Key schedules</h3><p>Named sets of values: make the keys as rows of a key schedule, choose a key for an object in any schedule, and the object gets all of its values. Change a key and every object that has it follows.</p></div>
-<div class="card"><h3>Highlight, select, zoom</h3><p>Click a row to highlight its objects in the drawing, double-click to select them; <em>Select in drawing</em> and <em>Zoom to</em> on right-click.</p></div>
+<div class="card"><h3>Highlight, select, zoom</h3><p>Click a row to highlight its objects in the drawing, double-click to select them and zoom to them; <em>Select in drawing</em> and <em>Zoom to</em> on right-click.</p></div>
 <div class="card"><h3>Palette or window, real units</h3><p>Dock it as a palette or use a window. Reads the drawing&rsquo;s units and can show any column in other units, with the unit in the header or the values, before or after the number, with your own label or in plain letters (m2, deg). A Material-style look in light and dark follows the AutoCAD theme.</p></div>
 <div class="card"><h3>Templates and settings</h3><p>Save schedules as templates and import them into other drawings; export and import the settings of one schedule or of the app.</p></div>
 <div class="card"><h3>Many schedules, stored in the drawing</h3><p>Every schedule is its own record inside the drawing, so they travel with the file. Find them with search (names, tags, object types, field names), folders, favorites and descriptions.</p></div>
@@ -72,7 +74,7 @@
 <tr><th>Products</th><td>AutoCAD 2022, 2023, 2024, 2025, 2026 and 2027; the AutoCAD verticals Architecture, Electrical, Mechanical and MEP; Civil 3D of the same years</td></tr>
 <tr><th>Operating system</th><td>Windows 10 and 11, 64-bit</td></tr>
 <tr><th>Not supported</th><td>AutoCAD LT (it cannot load .NET plug-ins)</td></tr>
-<tr><th>Property sets, corridors, references</th><td>Civil 3D (property sets also in AEC products), not plain AutoCAD; segments of polylines work everywhere</td></tr>
+<tr><th>Property sets, corridors, references</th><td>Civil 3D (property sets also in AEC products), not plain AutoCAD; entities of polylines work everywhere</td></tr>
 </table>
 <p class="muted">One bundle serves all of them: the Autodesk autoloader picks the right component for the installed release.</p>
 </div></section>
@@ -100,8 +102,8 @@ We aim to answer within a few working days.</p>
 <li>Schedules of drawing objects, stored in the drawing; scope: whole drawing, model space, current space or selected objects; optional xrefs (read only).</li>
 <li>Fields, calculated values with 32 functions, percentages, combined columns and object count; filters with 14 operators; multi-level sorting and grouping with totals.</li>
 <li>Formatting with conditional colours; editing values in the schedule and writing them back to the objects.</li>
-<li>AutoCAD tables (insert, automatic update); export to Excel, CSV and text; schedule templates; Civil 3D property sets.</li>
-<li>Segments and points of polylines, 3D polylines and (Civil 3D) feature lines, alignments and profiles, with slopes in several notations; Civil 3D corridor regions, applied assemblies and subassembly parameters; the References tab (station / offset to alignments, elevations on surfaces).</li>
+<li>AutoCAD tables (insert, automatic update); export to Excel, CSV and text, and import of the values edited there; schedule templates; Civil 3D property sets.</li>
+<li>Entities and points of polylines, 3D polylines and (Civil 3D) feature lines, alignments and profiles, with slopes in several notations; Civil 3D corridor regions, applied assemblies and subassembly parameters; the References tab (station / offset to alignments, elevations on surfaces); rows at a step along linear objects.</li>
 <li>Autodesk autoloader bundle with demand loading, per-user installer, local help and privacy policy.</li>
 </ul>
 </div></section>

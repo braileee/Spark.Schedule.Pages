@@ -65,3 +65,4 @@ pre.eula { white-space: pre-wrap; word-wrap: break-word; font: 14px/1.6 ui-monos
 .site-footer { border-top: 1px solid var(--border); padding: 20px 0; color: var(--muted); font-size: 14px; text-align: center; }
 .site-footer a { margin: 0 6px; }
 @media (max-width: 600px) { .hero h1 { font-size: 30px; } .hero { padding: 32px 0; } .button.secondary { margin: 10px 0 0; } }
+code { overflow-wrap: anywhere; }
