@@ -171,7 +171,7 @@ footer a{margin:0 4px}
 <li>Start AutoCAD or Civil 3D. The app loads automatically; no commands such as <code>NETLOAD</code> and no manual setting are needed.</li>
 <li>Open the <strong>Add-ins</strong> tab of the ribbon. The panel <strong>Spark Schedules</strong> has one button, <em>Schedules</em>. You can also type <code>SPKSCHEDULES</code> on the command line. Everything else (update tables, export, help) is in the Schedules window.</li>
 </ol>
-<p>The installer copies the application bundle to <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> (your user profile; no administrator rights needed). AutoCAD scans this folder on startup. The plug-in is loaded when you first use one of its commands (demand loading), so AutoCAD starts as fast as before.</p>
+<p>The installer copies the application bundle to <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> (your user profile; no administrator rights needed). AutoCAD scans this folder on startup. Only a very small part that shows the ribbon panel is loaded at startup; the plug-in itself is loaded when you first use its command (demand loading).</p>
 <p>Silent installation (for IT departments): <code>Spark.Schedule-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES</code>. Newer versions install over the old one; this edition can also update itself (see <a href="#updates">Automatic updates</a>).</p>
 <div class="note">If you use the Spark.BIM suite as well: its Schedules commands have other names (<code>SparkSchedules</code>, <code>Civil3DSchedules</code>), so both can be installed side by side.</div>
 
@@ -836,7 +836,7 @@ Both are active in sessions where Schedules was opened (the add-in loads on dema
 <h2 id="troubleshooting">20. Troubleshooting</h2>
 <table>
 <tr><th>Problem</th><th>What to do</th></tr>
-<tr><td>The panel <em>Spark Schedules</em> is not on the Add-ins tab</td><td>Check that the folder <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> exists. Restart AutoCAD. Type <code>SPKSCHEDULES</code> to test the command. If the ribbon is customized by a workspace, switch to the default workspace or use <code>CUI</code> / <code>WSCURRENT</code>.</td></tr>
+<tr><td>The panel <em>Spark Schedules</em> is not on the Add-ins tab</td><td>Check that the folder <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> exists. Restart AutoCAD. Type <code>SPKSCHEDULES</code> to test the command. If the workspace has no Add-ins tab, the panel is on a tab of its own, <em>Spark Schedules</em>.</td></tr>
 <tr><td>AutoCAD says the command is unknown</td><td>The bundle is not found or AutoCAD blocked it. Check <code>SECURELOAD</code> / <code>TRUSTEDPATHS</code>: the Autodesk ApplicationPlugins folders are trusted by default. Reinstall the app.</td></tr>
 <tr><td>"Open a drawing to see its schedules."</td><td>The window needs an active drawing.</td></tr>
 <tr><td>The schedule is empty</td><td>Check <em>Scope</em> (types ticked, scope, selection) and the <em>Filter</em> tab. The summary under the grid shows how many objects were read and how many passed the filter. Click <em>Refresh</em>.</td></tr>
