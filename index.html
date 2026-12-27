@@ -4,22 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Spark Schedules: live schedules for AutoCAD and Civil 3D 2022-2027. List, filter, group, total and calculate object properties; edit them in the schedule or in Excel; insert AutoCAD tables.">
-<title>Spark Schedules - schedules for AutoCAD and Civil 3D</title>
+<meta name="description" content="Spark Live Schedules: live schedules for AutoCAD and Civil 3D 2022-2027. List, filter, group, total and calculate object properties; edit them in the schedule or in Excel; insert AutoCAD tables.">
+<title>Spark Live Schedules - schedules for AutoCAD and Civil 3D</title>
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header class="site-header"><div class="wrap"><a class="brand" href="./"><img src="assets/icon-120.png" alt="" width="32" height="32"><span>Spark Schedules</span></a><nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="help/">Help</a><a href="privacy-policy.html">Privacy</a><a href="eula.html">License</a><a href="./#support">Support</a></nav></div></header>
+<header class="site-header"><div class="wrap"><a class="brand" href="./"><img src="assets/icon-120.png" alt="" width="32" height="32"><span>Spark Live Schedules</span></a><nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="help/">Help</a><a href="privacy-policy.html">Privacy</a><a href="eula.html">License</a><a href="./#support">Support</a></nav></div></header>
 <main>
 <section class="hero">
 <div class="wrap">
-<img src="assets/icon-512.png" alt="Spark Schedules icon" width="160" height="160">
+<img src="assets/icon-512.png" alt="Spark Live Schedules icon" width="160" height="160">
 <div>
-<h1>Spark Schedules</h1>
-<p>Live schedules for AutoCAD and Civil 3D: list, filter, group, total and calculate the properties of drawing objects edit them in the schedule or in Excel, and insert them as AutoCAD tables.</p>
-<!-- OWNER: replace the href="#app-store" below with the URL of the Autodesk App Store listing once the app is published. -->
-<a class="button" href="#app-store" id="app-store">Get it on the Autodesk App Store</a>
+<h1>Spark Live Schedules</h1>
+<p>Live schedules for AutoCAD and Civil 3D: list, filter, group and total the properties of your objects, edit them in the schedule or in Excel, and place the result in the drawing as an AutoCAD table.</p>
+<a class="button" href="subscribe.html">Try it or subscribe</a>
 <a class="button secondary" href="help/">Read the help</a>
 </div>
 </div>
@@ -28,44 +27,40 @@
 <section id="features"><div class="wrap">
 <h2>Key features</h2>
 <div class="grid">
-<div class="card"><h3>List any objects</h3><p>Lines, polylines, blocks with attributes and dynamic block properties, text, hatches, layers, linetypes, text styles, dimension styles, block definitions, layouts and, in Civil 3D, alignments and other Civil objects.</p></div>
-<div class="card"><h3>Any property as a column</h3><p>Object properties, measured geometry (length, area, volume, extents), real colour, linetype and lineweight after ByLayer and ByBlock, layer state, location, XData and property set values in Civil 3D and AEC products.</p></div>
-<div class="card"><h3>Formulas, percentages, counts</h3><p>A formula language (if, and, or, round, concat, text functions and more), percentages of a total or group, combined columns and an object count.</p></div>
-<div class="card"><h3>Filter, sort, group, total</h3><p>14 filter operators in nested AND / OR sets, or a list of objects picked in the drawing; multi-level sorting and grouping with headers, footers, blank lines and grand totals; totals, minimum and maximum per column. Filters and sorting use the fields of the schedule, hidden ones included.</p></div>
-<div class="card"><h3>Pick types in the drawing</h3><p>Select objects and their types are ticked for you. With several types, list only the properties they have in common (&ldquo;3/4 types&rdquo; shows what is missing where), property sets included.</p></div>
-<div class="card"><h3>Formatting</h3><p>Decimals, rounding, unit multiplier, prefix and suffix, digit grouping, alignment and width. Conditional colours for a cell or the whole row, for example every pipe with a cover below 1.2 or a slope below 0.5%.</p></div>
-<div class="card"><h3>Edit in the schedule</h3><p>Type a value or choose it from a searchable list (layers, linetypes, colours, styles); the objects change at once. Mark several cells of a column to give them one value, create a layer from the list, rename blocks and headings, drag columns.</p></div>
-<div class="card"><h3>AutoCAD tables</h3><p>Insert a schedule as an AutoCAD table that uses your AutoCAD table styles, in model space or on a layout, with text sizes on paper; split long tables. The tables update when the drawing changes; the <em>Tables</em> tab lists them, goes to one or deletes it.</p></div>
-<div class="card"><h3>Export</h3><p>Excel (.xlsx, .xls) with frozen headers, filter buttons and number formats, or CSV with your regional delimiter; one schedule, the selected ones or all of them.</p></div>
-<div class="card"><h3>Edit in Excel, import the changes</h3><p>Tick one box at the export, change values in the .xlsx, .xls, CSV or text file and import them back. A preview shows every change, and what was changed in the drawing meanwhile, before anything is written. An ordinary export stays clean.</p></div>
-<div class="card"><h3>Entities and points, with slopes</h3><p>One row per entity (line, arc, curve, spiral) or vertex of polylines and 3D polylines and, in Civil 3D, of feature lines, alignments and profiles: start and end points, 2D and 3D lengths, directions, radii, stations and grades. Slopes in %, per mille, 1:n, n:1, run:rise or degrees, chosen in the Units tab.</p></div>
-<div class="card"><h3>Rows at a step</h3><p>A row every so many drawing units along lines, arcs and polylines and, in Civil 3D, along alignments, profiles, feature lines, pipes and corridors, with station, coordinates, elevation, direction and grade; the main points can be added.</p></div>
-<div class="card"><h3>Corridor regions and applied assemblies</h3><p>Civil 3D: schedule corridor regions (baseline, alignment, profile, stations, elevations, targets), applied assemblies per station and applied subassemblies with the Subassembly Composer parameters (slopes, widths, flags, targets) as columns.</p></div>
-<div class="card"><h3>References to alignments and surfaces</h3><p>Civil 3D: the References tab adds the station and offset of any scheduled object to an alignment, or its projected X, Y, Z and elevation difference to a TIN or grid surface.</p></div>
-<div class="card"><h3>Key schedules</h3><p>Named sets of values: make the keys as rows of a key schedule, choose a key for an object in any schedule, and the object gets all of its values. Change a key and every object that has it follows.</p></div>
-<div class="card"><h3>Highlight, select, zoom</h3><p>Click a row to highlight its objects in the drawing, double-click to select them and zoom to them; <em>Select in drawing</em> and <em>Zoom to</em> on right-click.</p></div>
-<div class="card"><h3>Palette or window, real units</h3><p>Dock it as a palette or use a window. Reads the drawing&rsquo;s units and can show any column in other units, with the unit in the header or the values, before or after the number, with your own label or in plain letters (m2, deg). A Material-style look in light and dark follows the AutoCAD theme.</p></div>
-<div class="card"><h3>Templates and settings</h3><p>Save schedules as templates and import them into other drawings; export and import the settings of one schedule or of the app.</p></div>
-<div class="card"><h3>Many schedules, stored in the drawing</h3><p>Every schedule is its own record inside the drawing, so they travel with the file. Find them with search (names, tags, object types, field names), folders, favorites and descriptions.</p></div>
-<div class="card"><h3>Subscription and privacy</h3><p>Monthly or yearly, with a 30-day trial, through the Autodesk App Store. No drawing data is sent: to check the subscription, your Autodesk user id and the app number go to Autodesk. Works offline for 14 days after a check. Without a subscription the app is view only and your drawings stay as they are. See the <a href="privacy-policy.html">privacy policy</a>.</p></div>
+<div class="card"><h3>List any objects</h3><p>Lines, polylines, blocks with attributes and dynamic properties, text, hatches, layers, layouts and attached drawings; in Civil 3D pipes and structures, surfaces, alignments, profiles, corridors, gradings, parcels, feature lines and points.</p></div>
+<div class="card"><h3>Any property as a column</h3><p>Properties have the names you know from the dialogs of AutoCAD and Civil 3D. Measured geometry, resolved color and linetype, XData and property sets are there too. A lock shows what is read-only, and why.</p></div>
+<div class="card"><h3>Edit in the schedule</h3><p>Type a value or choose it from a searchable list: layers, colors, linetypes, hatch patterns, styles. One value can go to many rows, in one undo step. Locked values stay locked.</p></div>
+<div class="card"><h3>Renumber</h3><p>Give a column new numbers with prefix, start, step and suffix. A preview shows every new value, and names that are already taken are refused.</p></div>
+<div class="card"><h3>Coordinates, elevations, grades</h3><p>Edit the points of lines, polylines, feature lines and profiles in rows: X, Y, elevation, slope and grade.</p></div>
+<div class="card"><h3>Formulas, percentages, counts</h3><p>A formula language with 32 functions, shares of a total or group, combined columns and an object count.</p></div>
+<div class="card"><h3>Filter, sort, group, total</h3><p>14 conditions in nested AND / OR sets; several sort levels with headers, footers, blank lines and grand totals; minimum and maximum per column.</p></div>
+<div class="card"><h3>Colors by rules</h3><p>Color a cell or a whole row, for example every pipe with too little cover. The Color Fill column shows the real color of each object.</p></div>
+<div class="card"><h3>AutoCAD tables</h3><p>Insert a schedule as an AutoCAD table that follows your table style, in model space or on a layout. It updates when the drawing changes; override its look for one table or save it as a new style.</p></div>
+<div class="card"><h3>Excel and CSV, both ways</h3><p>Export with real numbers, styled headers and units. Change values in the file and import them: a preview shows every change before it is written.</p></div>
+<div class="card"><h3>Stations and elevations</h3><p>Civil 3D: station and offset to an alignment, elevation on a surface or a profile, for every row of any schedule.</p></div>
+<div class="card"><h3>Rows at a step</h3><p>A row every 20 m, or for ranges, along alignments, profiles, feature lines, pipes, corridors and polylines, with station, coordinates and grade.</p></div>
+<div class="card"><h3>Pipes, corridors, gradings</h3><p>Pipe elevations and depths at invert, centerline, crown and outside; corridor regions, applied assemblies and subassembly parameters; gradings with their criteria; surface statistics; data shortcuts.</p></div>
+<div class="card"><h3>Units and slopes</h3><p>Show any column in mm, m, ft or in, areas, volumes and angles, and slopes as %, 1:n, n:1 or degrees. The drawing does not change.</p></div>
+<div class="card"><h3>Key schedules</h3><p>Named sets of values: choose a key for an object and it gets all of them. Change the key and every object follows.</p></div>
+<div class="card"><h3>Many schedules, in the drawing</h3><p>Schedules are saved in the drawing and travel with it. Keep them in folders, mark favorites, search them, and share them as template files.</p></div>
 </div>
 </div></section>
 
 <section class="alt" id="screenshots"><div class="wrap">
 <h2>Screenshots</h2>
-<!-- OWNER: replace each placeholder by an <img> from assets/screenshots/ (see assets/screenshots/README.md). -->
-<p class="muted">Placeholders: screenshots will be added here.</p>
 <div class="shots">
-<figure class="shot"><strong>Screenshot 1</strong><figcaption>Ribbon and window</figcaption></figure>
-<figure class="shot"><strong>Screenshot 2</strong><figcaption>Fields tab</figcaption></figure>
-<figure class="shot"><strong>Screenshot 3</strong><figcaption>Formatting and conditional colours</figcaption></figure>
-<figure class="shot"><strong>Screenshot 4</strong><figcaption>AutoCAD table</figcaption></figure>
-<figure class="shot"><strong>Screenshot 5</strong><figcaption>Calculated value dialog</figcaption></figure>
-<figure class="shot"><strong>Screenshot 6</strong><figcaption>Excel export</figcaption></figure>
-<figure class="shot"><strong>Screenshot 7</strong><figcaption>Civil 3D property sets</figcaption></figure>
-<figure class="shot"><strong>Screenshot 8</strong><figcaption>Filter and sorting tabs</figcaption></figure>
-<figure class="shot"><strong>Screenshot 9</strong><figcaption>Schedule list with search, folders and favorites</figcaption></figure>
+<figure class="shot"><a href="assets/screenshots/01-table-in-drawing.webp"><img src="assets/screenshots/01-table-in-drawing.webp" alt="A pipe schedule as an AutoCAD table in a Civil 3D drawing" width="1920" height="1080" loading="lazy"></a><figcaption>A pipe schedule as an AutoCAD table in a Civil 3D drawing</figcaption></figure>
+<figure class="shot"><a href="assets/screenshots/02-pipe-schedule.webp"><img src="assets/screenshots/02-pipe-schedule.webp" alt="Groups, totals and color rules" width="1920" height="1080" loading="lazy"></a><figcaption>Groups, totals and color rules</figcaption></figure>
+<figure class="shot"><a href="assets/screenshots/03-edit-values.webp"><img src="assets/screenshots/03-edit-values.webp" alt="One layer for all selected rows" width="1920" height="1080" loading="lazy"></a><figcaption>One layer for all selected rows</figcaption></figure>
+<figure class="shot"><a href="assets/screenshots/04-stations-and-levels.webp"><img src="assets/screenshots/04-stations-and-levels.webp" alt="Structures measured against a road and the ground" width="1920" height="1080" loading="lazy"></a><figcaption>Structures measured against a road and the ground</figcaption></figure>
+<figure class="shot"><a href="assets/screenshots/05-block-counts.webp"><img src="assets/screenshots/05-block-counts.webp" alt="Blocks counted, with their share" width="1920" height="1080" loading="lazy"></a><figcaption>Blocks counted, with their share</figcaption></figure>
+<figure class="shot"><a href="assets/screenshots/06-fields.webp"><img src="assets/screenshots/06-fields.webp" alt="Fields tab with search and locks" width="1920" height="1080" loading="lazy"></a><figcaption>Fields tab with search and locks</figcaption></figure>
+<figure class="shot"><a href="assets/screenshots/07-insert-table.webp"><img src="assets/screenshots/07-insert-table.webp" alt="Insert as AutoCAD table, with a sample" width="1920" height="1080" loading="lazy"></a><figcaption>Insert as AutoCAD table, with a sample</figcaption></figure>
+<figure class="shot"><a href="assets/screenshots/08-excel-round-trip.webp"><img src="assets/screenshots/08-excel-round-trip.webp" alt="Preview of values imported from a file" width="1920" height="1080" loading="lazy"></a><figcaption>Preview of values imported from a file</figcaption></figure>
+<figure class="shot"><a href="assets/screenshots/09-renumber.webp"><img src="assets/screenshots/09-renumber.webp" alt="Renumber with a preview" width="1920" height="1080" loading="lazy"></a><figcaption>Renumber with a preview</figcaption></figure>
+<figure class="shot"><a href="assets/screenshots/10-dark-theme.webp"><img src="assets/screenshots/10-dark-theme.webp" alt="Dark theme" width="1920" height="1080" loading="lazy"></a><figcaption>Dark theme</figcaption></figure>
 </div>
+<p class="muted">The pictures show the windows of the app with sample drawings.</p>
 </div></section>
 
 <section id="compatibility"><div class="wrap">
@@ -81,33 +76,37 @@
 
 <section class="alt" id="install"><div class="wrap">
 <h2>Installation</h2>
-<p>Close AutoCAD or Civil 3D and run <code>Spark.Schedule-Setup-1.0.0.exe</code>. The installer works per user: it needs no administrator rights and installs to
-<code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code>. Start AutoCAD or Civil 3D: the app loads automatically (no <code>NETLOAD</code>), as the panel
-<strong>Spark Schedules</strong> on the Add-ins tab, or type <code>SPKSCHEDULES</code>. To uninstall use Windows Settings &rarr; Apps. See the <a href="help/#install">help</a> for details.</p>
+<p>Get the app from the Autodesk store, close AutoCAD and Civil 3D and run the installer. Start AutoCAD or Civil 3D: the app is ready, without any further step. Open it from the panel
+<strong>Spark Live Schedules</strong> on the Add-ins tab, or type <code>SPKSCHEDULES</code>. To uninstall it, use Windows Settings &rarr; Apps. See the <a href="help/#install">help</a> for details.</p>
 </div></section>
 
-<section id="support"><div class="wrap">
+<section id="subscription"><div class="wrap">
+<h2>Subscription and privacy</h2>
+<p>A yearly subscription, one seat per user, with a 30-day trial in the Autodesk store. Everything also works for 7 days after the first start, without sign-in or purchase. After that the app is view only without a subscription, and your drawings stay as they are.
+<a href="subscribe.html">How to try and subscribe</a></p>
+<p>No drawing data is sent. To check the subscription, your Autodesk user id and the number of the app go to Autodesk; after a check the app works for 14 days without a connection. See the <a href="privacy-policy.html">privacy policy</a>.</p>
+</div></section>
+
+<section class="alt" id="support"><div class="wrap">
 <h2>Support</h2>
-<p>Support is provided by e-mail by the publisher, Stanislau Paulavitski: <a href="mailto:s.pavlovitsky@gmail.com?subject=Spark%20Schedules%20support">s.pavlovitsky@gmail.com</a>.
+<p>Support is provided by e-mail by the publisher, Stanislau Paulavitski: <a href="mailto:s.pavlovitsky@gmail.com?subject=Spark%20Live%20Schedules%20support">s.pavlovitsky@gmail.com</a>.
 Please include the app version (1.0.0), your product and year (for example Civil 3D 2026), a short description of what you did and the latest log file from <code>%LocalAppData%\Spark\Logs</code>.
 We aim to answer within a few working days.</p>
-<p>Documents: <a href="help/">Help</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="eula.html">License agreement</a> &middot; <a href="mailto:s.pavlovitsky@gmail.com?subject=Spark%20Schedules%20support">E-mail support</a></p>
+<p>Documents: <a href="help/">Help</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="eula.html">License agreement</a> &middot; <a href="mailto:s.pavlovitsky@gmail.com?subject=Spark%20Live%20Schedules%20support">E-mail support</a></p>
 </div></section>
 
-<section class="alt" id="release-notes"><div class="wrap">
+<section id="release-notes"><div class="wrap">
 <h2>Version 1.0.0 &middot; release notes</h2>
-<p class="muted">2026-12-17 &middot; Initial release. One bundle for AutoCAD and Civil 3D 2022 - 2027 (and the AutoCAD verticals).</p>
+<p class="muted">First release. AutoCAD and Civil 3D 2022 - 2027 and the AutoCAD verticals.</p>
 <ul>
-<li>Command <code>SPKSCHEDULES</code> opens Spark Schedules (update tables, export and help are buttons of the window; <kbd>F1</kbd> opens the help); ribbon panel &ldquo;Spark Schedules&rdquo; with one button on the Add-ins tab.</li>
-<li>Schedules of drawing objects, stored in the drawing; scope: whole drawing, model space, current space or selected objects; optional xrefs (read only).</li>
-<li>Fields, calculated values with 32 functions, percentages, combined columns and object count; filters with 14 operators; multi-level sorting and grouping with totals.</li>
-<li>Formatting with conditional colours; editing values in the schedule and writing them back to the objects.</li>
-<li>AutoCAD tables (insert, automatic update); export to Excel, CSV and text, and import of the values edited there; schedule templates; Civil 3D property sets.</li>
-<li>Entities and points of polylines, 3D polylines and (Civil 3D) feature lines, alignments and profiles, with slopes in several notations; Civil 3D corridor regions, applied assemblies and subassembly parameters; the References tab (station / offset to alignments, elevations on surfaces); rows at a step along linear objects.</li>
-<li>Autodesk autoloader bundle with demand loading, per-user installer, local help and privacy policy.</li>
+<li>Schedules of any objects, stored in the drawing: all objects, selected spaces or selected objects; attached drawings can be included.</li>
+<li>Fields, formulas, percentages, combined columns, counts; filters, groups and totals; formatting, units and color rules.</li>
+<li>Editing in the schedule with lists, for one or many rows; renumbering; coordinates, elevations and grades of points.</li>
+<li>AutoCAD tables that follow the drawing; export to Excel, CSV and text, and import of the changed values; templates; key schedules.</li>
+<li>Civil 3D: stations and elevations, rows at a step, corridor regions and applied assemblies, pipes and structures, gradings, surfaces, property sets, data shortcuts.</li>
 </ul>
 </div></section>
 </main>
-<footer class="site-footer"><div class="wrap"><p>Spark Schedules 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="./">Home</a> &middot; <a href="help/">Help</a> &middot; <a href="privacy-policy.html">Privacy</a> &middot; <a href="eula.html">License</a> &middot; <a href="./#support">Support</a></p></div></footer>
+<footer class="site-footer"><div class="wrap"><p>Spark Live Schedules 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="./">Home</a> &middot; <a href="help/">Help</a> &middot; <a href="privacy-policy.html">Privacy</a> &middot; <a href="eula.html">License</a> &middot; <a href="./#support">Support</a></p></div></footer>
 </body>
 </html>

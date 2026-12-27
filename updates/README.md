@@ -1,6 +1,6 @@
 # updates/
 
-The update feed of **Spark Schedules**. The plug-in checks `latest.json` at most once a day (when the command `SPKSCHEDULES` runs; it can be switched off in the
+The update feed of **Spark Live Schedules**. The plug-in checks `latest.json` at most once a day (when the command `SPKSCHEDULES` runs; it can be switched off in the
 app or with `SPARK_SCHEDULES_NO_UPDATE=1`), and downloads the installer named in it when its version is newer than the installed one.
 
 ```json

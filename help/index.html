@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spark Schedules for AutoCAD and Civil 3D - Help</title>
+<title>Spark Live Schedules for AutoCAD and Civil 3D - Help</title>
 <style>
 :root { --accent:#1f6feb; --accent-soft:#e8f0fe; --text:#1f2933; --muted:#5f6c7b; --border:#d6dde6; --code:#f3f5f8; --bg:#ffffff; }
 * { box-sizing:border-box; }
@@ -54,9 +54,9 @@ footer a{margin:0 4px}
 </style>
 </head>
 <body>
-<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Schedules</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../eula.html">License</a><a href="../#support">Support</a></nav></div></header>
+<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Live Schedules</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../eula.html">License</a><a href="../#support">Support</a></nav></div></header>
 <header class="top">
-<h1>Spark Schedules</h1>
+<h1>Spark Live Schedules</h1>
 <p>Live schedules for AutoCAD and Civil 3D 2022 - 2027 &middot; Version 1.0.0 &middot; User guide</p>
 </header>
 <div class="layout">
@@ -69,7 +69,7 @@ footer a{margin:0 4px}
 <li><a href="#uninstall">4. Uninstallation</a></li>
 <li><a href="#subscription">4a. Subscription</a></li>
 <li><a href="#quickstart">5. Getting started (2 minutes)</a></li>
-<li><a href="#window">6. The Spark Schedules palette and window</a>
+<li><a href="#window">6. The Spark Live Schedules palette and window</a>
  <ol>
  <li><a href="#palette">Palette or window</a></li>
  <li><a href="#window-browser">Schedule list (left)</a></li>
@@ -83,7 +83,7 @@ footer a{margin:0 4px}
 <li><a href="#props">7. Schedule Properties</a>
  <ol>
  <li><a href="#tab-scope">Scope tab</a></li>
- <li><a href="#tab-step">Step tab</a></li>
+ <li><a href="#tab-step">Step/Range tab</a></li>
  <li><a href="#tab-fields">Fields tab</a></li>
  <li><a href="#tab-filter">Filter tab</a></li>
  <li><a href="#tab-sorting">Sorting/Grouping tab</a></li>
@@ -110,9 +110,11 @@ footer a{margin:0 4px}
  <li><a href="#segments-polylines">Polylines and 3D polylines</a></li>
  <li><a href="#segments-civil">Feature lines, alignments, profiles (Civil 3D)</a></li>
  <li><a href="#stations">Rows at a step along linear objects</a></li>
+<li><a href="#ranges">Rows for ranges</a></li>
  <li><a href="#slopes">Slopes</a></li>
  </ol></li>
 <li><a href="#corridors">12c. Corridor regions and applied assemblies (Civil 3D)</a></li>
+<li><a href="#civil">12d. More Civil 3D data</a></li>
 <li><a href="#key-schedules">13. Key schedules</a></li>
 <li><a href="#preview">14. Highlighting and selecting objects</a></li>
 <li><a href="#tables">15. AutoCAD tables and table styles</a></li>
@@ -132,23 +134,23 @@ footer a{margin:0 4px}
 <main>
 
 <h2 id="overview">1. Overview</h2>
-<p><strong>Spark Schedules</strong> brings live schedules to AutoCAD and Civil 3D. A schedule is a live, tabular view of the objects of your drawing: you choose which object types to list, which properties become columns, filter and sort the rows, group them, show totals, and format the result. One window serves everything; objects of the drawing change only when you edit a value.</p>
+<p><strong>Spark Live Schedules</strong> brings live schedules to AutoCAD and Civil 3D. A schedule is a live, tabular view of the objects of your drawing: you choose which object types to list, which properties become columns, filter and sort the rows, group them, show totals, and format the result. One window serves everything; objects of the drawing change only when you edit a value.</p>
 <ul>
-<li><strong>Any object, any property.</strong> Lines, polylines, blocks (with block attributes and dynamic block properties), text, hatches, layers and more. Geometry values such as length and area, resolved colour or linetype, layer state and XData are available as columns.</li>
+<li><strong>Any object, any property.</strong> Lines, polylines, blocks (with block attributes and dynamic block properties), text, hatches, layers, layouts, attached drawings and more; in Civil 3D surfaces, alignments, profiles, pipe networks, parcels, gradings, corridors and points. Properties have the names you know from the dialogs of AutoCAD and Civil 3D. Geometry values such as length and area, resolved colour or linetype, layer state and XData are available as columns.</li>
 <li><strong>Fields.</strong> Property fields, calculated values (formulas), percentages, combined columns and an object count.</li>
 <li><strong>Filters, sorting and grouping</strong> with headers, footers, blank lines and grand totals; totals, minimum and maximum per column.</li>
 <li><strong>Formatting</strong> of decimals, rounding, unit multiplier, prefix/suffix, digit grouping, alignment, column width and conditional colours.</li>
-<li><strong>Edit in the schedule.</strong> Type or choose a new value in a cell (layers, colours, linetypes ... from a list) and the objects of the row change right away. Rename headings and the title and drag columns in the schedule too.</li>
+<li><strong>Edit in the schedule.</strong> Type or choose a new value in a cell (layers, colours, linetypes, hatch patterns ... from a list) and the objects of the row change right away. Coordinates, elevations and grades of lines, polylines and feature lines can be edited too, and whole columns renumbered. Rename headings and the title and drag columns in the schedule.</li>
 <li><strong>Key schedules</strong>: named sets of values; an object that gets a key gets all its values.</li>
-<li><strong>Highlighting.</strong> Click a row to highlight its objects in the drawing, double-click to select them.</li>
+<li><strong>Highlighting.</strong> Click a row to highlight its objects in the drawing, double-click to select them and zoom to them.</li>
 <li><strong>Output:</strong> Excel (<code>.xlsx</code>, <code>.xls</code>) and CSV export with an export window; AutoCAD tables in model space or on layouts that follow your table style, have the text size you set on paper, and update when the drawing changes (can be switched off).</li>
 <li><strong>Templates and settings.</strong> Export schedules to a file and import them into other drawings, or take only the settings of a template into a schedule; export and import your own settings.</li>
 <li><strong>Civil 3D property sets</strong> (and those of other AEC verticals) appear automatically as fields.</li>
 <li><strong>Entities and points.</strong> One row per element (line, arc, spiral, parabola) or vertex of polylines, 3D polylines and (Civil 3D) feature lines, alignments and profiles: coordinates, 2D / 3D lengths, slopes in %, 1:n, degrees ...; see <a href="#segments">Entities, points and stations</a>.</li>
-<li><strong>Corridors and references (Civil 3D).</strong> Corridor regions, applied assemblies and subassembly parameters as schedules (<a href="#corridors">Corridors</a>); station / offset to an alignment and elevation on a surface for any object (<a href="#tab-references">References tab</a>).</li>
-<li><strong>Many schedules per drawing.</strong> Find them with search, filters, folders, favorites and tags.</li>
+<li><strong>Civil 3D design data.</strong> Corridor regions, applied assemblies and subassembly parameters (<a href="#corridors">Corridors</a>); elevations and depths of pipes, part data, gradings, surface statistics and user-defined properties (<a href="#civil">More Civil 3D data</a>); station / offset to an alignment and elevation on a surface for any object (<a href="#tab-references">References tab</a>).</li>
+<li><strong>Many schedules per drawing.</strong> Keep them in folders and find them by name.</li>
 <li>Schedules are stored <strong>inside the drawing</strong>. No drawing data is ever sent anywhere; the network is used for the <a href="#subscription">subscription check</a> only (and, outside the App Store edition, for the optional <a href="#updates">automatic update</a>).</li>
-<li><strong>Subscription</strong> with a 30-day trial from the Autodesk App Store; without it the app is view only (<a href="#subscription">Subscription</a>).</li>
+<li><strong>Free for the first 7 days</strong>, nothing to buy; then a yearly <strong>subscription</strong> from the Autodesk App Store (with a 30-day trial). Without it the app is view only (<a href="#subscription">Subscription</a>).</li>
 </ul>
 
 <h2 id="requirements">2. Requirements</h2>
@@ -158,55 +160,64 @@ footer a{margin:0 4px}
 <tr><td>AutoCAD</td><td>AutoCAD 2022, 2023, 2024, 2025, 2026 and 2027 (vertical products listed below)</td></tr>
 <tr><td>Civil 3D</td><td>Civil 3D 2022 - 2027</td></tr>
 <tr><td>Other verticals</td><td>AutoCAD Architecture, Electrical, Mechanical and MEP 2022 - 2027 (they load the same bundle)</td></tr>
-<tr><td>Rights</td><td>The publisher's own installer needs no administrator rights: it installs for the current user only.</td></tr>
+<tr><td>Rights</td><td>To run the app: none beyond those of AutoCAD. To install: the installer of the Autodesk App Store may ask for administrator rights; the publisher's own installer needs none.</td></tr>
 <tr><td>Autodesk account</td><td>Sign in to AutoCAD with the account that holds the <a href="#subscription">subscription</a>.</td></tr>
 <tr><td>Network</td><td>An internet connection to <code>apps.autodesk.com</code> to check the subscription, at least once in 14 days. Everything else works offline.</td></tr>
 </table>
 <p>AutoCAD LT is not supported (it cannot load .NET plug-ins).</p>
 
 <h2 id="install">3. Installation</h2>
-<p><strong>From the Autodesk App Store:</strong> close AutoCAD / Civil 3D, run the installer you downloaded from the app's page and start AutoCAD again. <strong>From the publisher's own installer</strong> (<code>Spark.Schedule-Setup-&lt;version&gt;.exe</code>):</p>
+<p><strong>From the Autodesk App Store (Design and Make Marketplace):</strong></p>
+<ol>
+<li>Close AutoCAD / Civil 3D and run the installer you downloaded from the app's page.</li>
+<li>Start AutoCAD or Civil 3D. The app loads automatically; no commands such as <code>NETLOAD</code> and no manual setting are needed.</li>
+<li>Open the <strong>Add-ins</strong> tab of the ribbon. The panel <strong>Spark Live Schedules</strong> has one button, <em>Schedules</em>. You can also type <code>SPKSCHEDULES</code> on the command line. Everything else (update tables, export, help) is in the Schedules window.</li>
+</ol>
+<p>The installer puts the folder <code>Spark.Schedule.bundle</code> into Autodesk's folder for plug-ins, <code>Autodesk\ApplicationPlugins</code> (in <code>%AppData%</code> or <code>%ProgramData%</code>), which AutoCAD scans when it starts. Only a very small part that shows the ribbon panel is loaded at startup; the plug-in itself is loaded when you first use its command (demand loading). New versions come from the store: install them over the old one.</p>
+<h3>The publisher's own installer</h3>
+<p>If you received <code>Spark.Schedule-Setup-&lt;version&gt;.exe</code> from the publisher instead:</p>
 <ol>
 <li>Close AutoCAD / Civil 3D.</li>
 <li>Run <code>Spark.Schedule-Setup-1.0.0.exe</code>.</li>
-<li>Read the license information and click <em>Install</em>.</li>
-<li>Start AutoCAD or Civil 3D. The app loads automatically; no commands such as <code>NETLOAD</code> and no manual setting are needed.</li>
-<li>Open the <strong>Add-ins</strong> tab of the ribbon. The panel <strong>Spark Schedules</strong> has one button, <em>Schedules</em>. You can also type <code>SPKSCHEDULES</code> on the command line. Everything else (update tables, export, help) is in the Schedules window.</li>
+<li>Read the license information, click <em>Install</em> and start AutoCAD again.</li>
 </ol>
-<p>The installer copies the application bundle to <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> (your user profile; no administrator rights needed). AutoCAD scans this folder on startup. Only a very small part that shows the ribbon panel is loaded at startup; the plug-in itself is loaded when you first use its command (demand loading).</p>
+<p>It installs for your Windows user only, to <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code>, and needs no administrator rights.</p>
 <p>Silent installation (for IT departments): <code>Spark.Schedule-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES</code>. Newer versions install over the old one; this edition can also update itself (see <a href="#updates">Automatic updates</a>).</p>
 <div class="note">If you use the Spark.BIM suite as well: its Schedules commands have other names (<code>SparkSchedules</code>, <code>Civil3DSchedules</code>), so both can be installed side by side.</div>
 
 <h2 id="uninstall">4. Uninstallation</h2>
 <ol>
 <li>Close AutoCAD / Civil 3D.</li>
-<li>Open <em>Settings &rarr; Apps &rarr; Installed apps</em> (Windows 10: <em>Apps &amp; features</em>), select <strong>Spark Schedules</strong> and click <em>Uninstall</em>.</li>
+<li>Open <em>Settings &rarr; Apps &rarr; Installed apps</em> (Windows 10: <em>Apps &amp; features</em>), select <strong>Spark Live Schedules</strong> and click <em>Uninstall</em>.</li>
 </ol>
-<p>The uninstaller removes the whole <code>Spark.Schedule.bundle</code> folder, so no program file remains. Two kinds of data stay on purpose: the schedules in your drawings (they are part of the <code>.dwg</code> file and are harmless without the app) and, in your user profile, the optional files described in <a href="#logs">Log files and settings</a> (delete the folders <code>%LocalAppData%\Spark\Schedules</code> and <code>%LocalAppData%\Spark\Logs</code> if you want them gone). AutoCAD tables created from schedules remain ordinary AutoCAD tables. Uninstalling does not cancel your <a href="#subscription">subscription</a>.</p>
+<p>The uninstaller removes the whole <code>Spark.Schedule.bundle</code> folder, so no program file remains. Two kinds of data stay on purpose: the schedules in your drawings (they are part of the <code>.dwg</code> file and are harmless without the app) and, in your user profile, the files described in <a href="#logs">Log files and settings</a> (delete the folders <code>%LocalAppData%\Spark\Schedules</code> and <code>%LocalAppData%\Spark\Logs</code> and the registry key <code>HKEY_CURRENT_USER\Software\Spark\Schedules</code> if you want them gone). AutoCAD tables created from schedules remain ordinary AutoCAD tables. Uninstalling does not cancel your <a href="#subscription">subscription</a>.</p>
 
 <h2 id="subscription">4a. Subscription</h2>
-<p>Spark Schedules is a subscription app, monthly or yearly, sold on its page in the Autodesk App Store (Autodesk Design and Make Marketplace) and paid with PayPal. The price is shown there. The store offers a 30-day trial.</p>
+<p>Spark Live Schedules is a yearly subscription, sold on its page in the Autodesk App Store (Autodesk Design and Make Marketplace) and paid with PayPal. The price per year is shown there. The subscription renews every year until you cancel it. The store offers a 30-day trial, which ends by itself and does not become a paid subscription.</p>
+<h3>Try it first: 7 days free</h3>
+<p>Everything works for 7 days from the first start, without buying anything and without signing in. The banner in the window shows the last day. After that the app is view only until you subscribe or start the trial of the store; your schedules stay in the drawing.</p>
 <h3>Start</h3>
 <ol>
-<li>Get the trial or subscribe on the app's page, signed in with your Autodesk account. The <em>Subscribe</em> button in the app opens the page.</li>
-<li>Sign in to Autodesk in AutoCAD with the <strong>same</strong> account.</li>
+<li>Get the trial or subscribe on the app's page, signed in with your Autodesk account. The <em>Subscribe</em> button in the app opens the product page, which leads to the page in the store.</li>
+<li>Sign in to Autodesk in AutoCAD with the <strong>same</strong> account, or with the account a <a href="#seats">seat</a> was assigned to.</li>
 <li>Run <code>SPKSCHEDULES</code>. The app checks the subscription in the background; AutoCAD is never held up. <em>Check again</em> checks at once.</li>
 </ol>
 <h3>What works when</h3>
 <table>
 <tr><th>Situation</th><th>What you can do</th></tr>
 <tr><td>The store confirms your subscription (or trial)</td><td>Everything.</td></tr>
-<tr><td>The first 7 days after the first start (for your Windows user)</td><td>Everything, with or without a subscription, so you have time to sign in. The window shows a banner.</td></tr>
+<tr><td>Free trial: the first 7 days after the first start (for your Windows user)</td><td>Everything, without a subscription or sign-in. The window shows a banner with the last day.</td></tr>
 <tr><td>No connection after a successful check</td><td>Everything for 14 days after the last successful check.</td></tr>
 <tr><td>Otherwise: not signed in, no subscription, or it cannot be checked</td><td><strong>View only</strong>. The window shows a banner with the reason.</td></tr>
 </table>
 <p><strong>View only</strong> means: you can open, search, build and refresh schedules, highlight, select and zoom to objects, copy rows, export templates and settings, change settings and read this help. You cannot create, change, duplicate or delete schedules and key schedules, import schedules into the drawing, export to Excel or CSV, insert or update AutoCAD tables (the automatic update too), edit cells, create, rename or delete folders, assign, remove or write keys, or create table styles. Nothing in your drawings is changed or removed because a subscription ended, and AutoCAD tables stay ordinary AutoCAD tables.</p>
-<p>The status of the subscription is in the line <em>License</em> of the settings dialog, with the buttons <em>Subscribe</em> and <em>Check again</em> and links to the privacy policy and the license agreement.</p>
-<h3>Cancel, change of account, new employee</h3>
+<p>The banner has the buttons <em>Subscribe</em> and <em>Check again</em>. When there is no banner the subscription is active and everything works. The privacy policy opens from the shield icon at the bottom left; the <a href="../eula.html">license agreement</a> is part of this help.</p>
+<h3 id="seats">Cancel, several users, new employee</h3>
 <ul>
-<li><strong>Cancel</strong> in your PayPal account or in the Autodesk App Store. Uninstalling the app does not cancel.</li>
+<li><strong>Cancel</strong> before the next yearly payment: in the store open <em>My products</em>, the page of Spark Live Schedules, <em>Manage subscription</em> (it leads to PayPal), or cancel in your PayPal account. Everything works until the end of the year you paid for. Uninstalling the app does not cancel.</li>
 <li><strong>Refunds:</strong> write to <a href="#support">support</a>. Your legal rights stay as they are.</li>
-<li>A subscription belongs to <strong>one Autodesk account</strong> and cannot be shared. A new employee, or a new account, needs its own subscription; cancel the one that is no longer used. For several users, each needs one.</li>
+<li><strong>Several users:</strong> each user needs a seat. Choose the number of seats when you buy, then assign each seat to the e-mail address of a user's Autodesk account (<em>My products</em> &gt; the page of Spark Live Schedules &gt; <em>Assigned users</em>). With two or more seats none is assigned by itself, not even to the buyer.</li>
+<li><strong>New employee or new account:</strong> remove the old user from the seat and assign it to the new one. Then sign in with that account in AutoCAD and click <em>Check again</em>.</li>
 </ul>
 <h3>Firewall and proxy</h3>
 <p>Allow HTTPS to <code>apps.autodesk.com</code>. The app sends your Autodesk user id and the app's number, no drawing data (see the <a href="PrivacyPolicy.html">Privacy Policy</a>).</p>
@@ -214,24 +225,24 @@ footer a{margin:0 4px}
 <h2 id="quickstart">5. Getting started (first schedule in 2 minutes)</h2>
 <p>Example: a list of all lines with their layer and length, and the total length.</p>
 <ol>
-<li>Open a drawing that contains objects and click <em>Add-ins &rarr; Spark Schedules &rarr; Schedules</em> (command <code>SPKSCHEDULES</code>). The window <strong>Spark Schedules</strong> opens and stays open while you work in the drawing.</li>
+<li>Open a drawing that contains objects and click <em>Add-ins &rarr; Spark Live Schedules &rarr; Schedules</em> (command <code>SPKSCHEDULES</code>). The window <strong>Spark Live Schedules</strong> opens and stays open while you work in the drawing.</li>
 <li>Click <strong>New</strong> (the <em>+</em> button above the schedule list). The dialog <strong>New Schedule</strong> opens.</li>
-<li>On the <strong>Scope</strong> tab type a name, for example <code>Lines</code>, and tick <code>Line</code> in <em>Object types</em>.</li>
+<li>On the <strong>Scope</strong> tab type a name, for example <code>Lines</code>, and tick <code>Line</code> in <em>Object types</em>. The other tabs open as soon as a type is ticked.</li>
 <li>On the <strong>Fields</strong> tab select <code>Layer</code> and <code>Geometry: Length</code> in <em>Available fields</em> (use the search box to find them) and click <strong>Add &rarr;</strong>.</li>
 <li>On the <strong>Formatting</strong> tab select the field <code>Geometry: Length</code> and set <em>Totals</em> to <em>Calculate totals</em>.</li>
 <li>On the <strong>Sorting/Grouping</strong> tab click <strong>Add level</strong>, choose <code>Layer</code>, tick <em>Footer</em> and, at the top, <em>Grand totals</em>. A new schedule has one row per object; switch <em>Itemize every instance</em> off if you want one row per layer.</li>
 <li>Click <strong>OK</strong>. The schedule is stored in the drawing and built.</li>
 <li>Click <strong>Insert table</strong> in the toolbar, then <strong>Insert</strong>, and pick a point in the drawing: the schedule becomes an AutoCAD table. Or click <strong>Export and import</strong> to save it as an Excel or CSV file.</li>
 </ol>
-<div class="tip">Select objects in the drawing first, then open the window; in the <em>Scope</em> tab use <em>Use current selection</em> to schedule exactly those objects.</div>
+<div class="tip">Only some objects? Choose <em>Selected objects</em> on the <em>Scope</em> tab and pick them in the drawing (see <a href="#scope">Scope</a>).</div>
 <p>Remember to save your drawing: schedules are saved with it.</p>
 
-<h2 id="window">6. The Spark Schedules palette and window</h2>
+<h2 id="window">6. The Spark Live Schedules palette and window</h2>
 <h3 id="palette">Palette or window</h3>
-<p>By default Spark Schedules opens as a <strong>dockable palette</strong> like Properties or Tool Palettes: dock it to the left, right, top or bottom of AutoCAD, float it or auto-hide it. AutoCAD remembers where you put it. If you prefer a normal window, click the <strong>Settings</strong> button at the bottom left, choose <em>A separate window</em> and click <strong>OK</strong>: Schedules switches right away. The command <code>SPKSCHEDULES</code> shows the palette (or window) that is already open instead of opening a second one. Closing the palette only hides it; while it is hidden it does not follow the drawing and refreshes when you show it again.</p>
-<p>The interface has a Material Design look (rounded buttons, outlined fields, switches for on / off settings, thin scroll bars) in light and dark, following the AutoCAD colour theme.</p>
+<p>By default Spark Live Schedules opens as a <strong>dockable palette</strong> like Properties or Tool Palettes: dock it to the left, right, top or bottom of AutoCAD, float it or auto-hide it. AutoCAD remembers where you put it. If you prefer a normal window, click the <strong>Settings</strong> button at the bottom left, choose <em>A separate window</em> and click <strong>OK</strong>. Schedules says that it is switching, opens in the other form with the same schedule, and the status line confirms it. The command <code>SPKSCHEDULES</code> shows the palette (or window) that is already open instead of opening a second one. Closing the palette only hides it; while it is hidden it does not follow the drawing and refreshes when you show it again.</p>
+<p>The interface has a Material Design look (rounded buttons, outlined fields, switches for on / off settings, thin scroll bars) in light and dark. It follows the colour theme of AutoCAD until you choose the other one with the <strong>moon</strong> / <strong>sun</strong> icon at the bottom left (see <a href="#window-footer">Status bar and footer</a>).</p>
 <p>Everything described below is the same in both. <kbd>F1</kbd> opens this help from the palette, the window and every dialog. Dialogs opened from the palette are AutoCAD modal dialogs; while one is open the drawing window waits.</p>
-<p>The palette or window is modeless: it can stay open while you draw. It follows the colour theme of AutoCAD (light or dark). Its size and the width of the schedule list are remembered. When you switch to another drawing the window shows the schedules of that drawing.</p>
+<p>The palette or window is modeless: it can stay open while you draw. Its size and the width of the schedule list are remembered. When you switch to another drawing the window shows the schedules of that drawing.</p>
 
 <h3 id="window-browser">Schedule list (left)</h3>
 <p>The list shows the schedules stored in the active drawing (<a href="#key-schedules">key schedules</a> have a key in front of the name), with the object types, the number of fields and the note <em>with xrefs</em> if reference files are included, and badges for the AutoCAD tables made from it. Hover to see the details. With many schedules, see <a href="#browser">Finding your schedules</a>.</p>
@@ -240,7 +251,7 @@ footer a{margin:0 4px}
 <tr><td><strong>New</strong> (+)</td><td>Creates a schedule of objects or of keys: opens Schedule Properties.</td></tr>
 <tr><td><strong>Duplicate</strong></td><td>Copies the selected schedule.</td></tr>
 <tr><td><strong>Rename</strong></td><td>Changes the name of the selected schedule. A name must not be empty or used twice.</td></tr>
-<tr><td><strong>Delete</strong></td><td>Removes the selected schedule from the drawing after confirmation. If AutoCAD tables were made from it, you are asked whether to delete them too; tables you keep can no longer be updated.</td></tr>
+<tr><td><strong>Delete</strong></td><td>Removes the selected schedule from the drawing after confirmation; several selected schedules (<kbd>Ctrl</kbd> / <kbd>Shift</kbd> + click) go together. If AutoCAD tables were made from them, you are asked whether to delete them too; tables you keep can no longer be updated.</td></tr>
 </table>
 <p>Right-click a schedule for its commands, among them <em>Move to folder</em>, <em>Export settings...</em> and <em>Import settings into this schedule...</em> (see <a href="#templates">Templates and settings</a>). Right-click a free place of the list for <em>New schedule...</em>, <em>New folder...</em> and <em>Import settings...</em>.</p>
 <p>Double-click a schedule to open its properties. Schedules are stored in the drawing when they are created or changed; save the drawing to keep them.</p>
@@ -248,18 +259,19 @@ footer a{margin:0 4px}
 <h3 id="browser">Finding your schedules</h3>
 <p>With dozens of schedules in a drawing:</p>
 <ul>
-<li><strong>Search</strong> (<kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Esc</kbd> clears): type one or more words. Every word must be found in the name, description, folder, tags, object types or field names of the schedule; matches in the name come first (exact name, name start, start of a word, inside the name), then tags, object types, folder, field names and description.</li>
-<li><strong>Show</strong>: <em>All schedules</em> or <em>Favorites</em>. The star on an item marks a favorite (a click saves it).</li>
-<li><strong>Sort</strong> (the button beside it): by schedule name, created date, last modified or object type, ascending or descending.</li>
-<li><strong>Folders</strong> are listed from A to Z; schedules without one come last, under <em>No folder</em>. Click a folder to collapse or open it. Right-click a folder for <em>New folder...</em>, <em>Rename folder...</em> and <em>Delete folder...</em>; when a folder holds schedules you are asked whether to keep them (without a folder) or to delete them too. Right-click a schedule and choose <em>Move to folder</em> to put it into one, or to take it out with <em>No folder</em>. Folders are saved in the drawing, also empty ones.</li>
-<li>The count under the search reads "12 of 48 schedules".</li>
-<li>Right-click: <em>Favorite on / off</em>, <em>Move to folder</em>, <em>Edit description...</em>, <em>Edit tags...</em> (several schedules at once with <kbd>Ctrl</kbd> / <kbd>Shift</kbd>), plus the commands named above. <kbd>Enter</kbd> or double-click opens the properties; the arrow keys move.</li>
-<li>Show and Sort are remembered; the search text is not.</li>
+<li><strong>Search</strong> (<kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Esc</kbd> clears): the box above the list shows only the schedules and folders whose name has the text you type. A folder that matches is shown with all its schedules. With several words, every word must be in the name of the schedule or of its folder. The best matches come first.</li>
+<li>The <strong>star</strong> on an item marks a favorite (a click saves it). The star button above the list shows only the favorites; click it again for all schedules.</li>
+<li><strong>Sort</strong> (the button above the search): by schedule name, created date, last modified or object type, ascending or descending.</li>
+<li><strong>Folders</strong> are listed from A to Z, or in the order you drag them to; schedules without one come last, under <em>No folder</em>. Click a folder to collapse or open it. Right-click a folder for <em>New folder...</em>, <em>Rename folder...</em> and <em>Delete folder...</em>; when a folder holds schedules you are asked whether to keep them (without a folder) or to delete them too. Right-click a schedule and choose <em>Move to folder</em> to put it into one, or to take it out with <em>No folder</em>. Folders are saved in the drawing, also empty ones and their order.</li>
+<li><strong>Drag and drop</strong>: drag a schedule (or several selected with <kbd>Ctrl</kbd> / <kbd>Shift</kbd>) onto a folder, or onto a schedule in it, to move it there; onto <em>No folder</em> or the free space below the list to take it out. A frame shows where it goes. Drag the heading of a folder up or down to change the order of the folders; a line shows the new place. <kbd>Esc</kbd> cancels. Right-click a folder and choose <em>Sort folders from A to Z</em> to give up your own order.</li>
+<li>The count under the list reads "12 of 48 schedules".</li>
+<li>Right-click: <em>Favorite on / off</em>, <em>Move to folder</em> (several schedules at once with <kbd>Ctrl</kbd> / <kbd>Shift</kbd>), plus the commands named above. <kbd>Enter</kbd> or double-click opens the properties; the arrow keys move.</li>
+<li>The sort order is remembered; the search text is not.</li>
 </ul>
 
 <h3 id="storage">Where the schedules are saved</h3>
 <p>Schedules are saved inside the drawing (DWG), in the named objects dictionary, as plain data (Xrecords): one record per schedule. They travel with the file, survive Save As to older DWG versions and DXF, are not removed by <code>PURGE</code> and need no add-in to open the drawing. Changing one schedule rewrites only that schedule's record. A damaged record loses only that schedule; the others load and a note says which one was skipped. Save the drawing to keep changes, as for any other change.</p>
-<p>Drawings made with an earlier version store all schedules in one older record. They are read as before; the first time you change a schedule, Spark Schedules writes the new storage and tells you so. The older record is left untouched (the Schedules of Spark.BIM still read it); from then on the two copies no longer follow each other. Templates carry description, folder and tags; imported schedules start without favorite and dates.</p>
+<p>Drawings made with an earlier version store all schedules in one older record. They are read as before; the first time you change a schedule, Spark Live Schedules writes the new storage and tells you so. The older record is left untouched (the Schedules of Spark.BIM still read it); from then on the two copies no longer follow each other. Templates carry the folder; imported schedules start without favorite and dates.</p>
 
 <h3 id="window-toolbar">Toolbar</h3>
 <p>The buttons are icons; hover one to read what it does. When the palette is too narrow for all of them, the ones that do not fit are in the <strong>More</strong> menu (three dots) at the end.</p>
@@ -267,7 +279,7 @@ footer a{margin:0 4px}
 <tr><th>Button</th><th>What it does</th></tr>
 <tr><td><strong>Refresh</strong></td><td>The one button that updates everything: reads the objects of the drawing again and updates every AutoCAD table made from a schedule or key schedule of this drawing (see <a href="#tables">AutoCAD tables</a>). Usually you do not need it: the schedule and its tables follow the drawing by themselves (see <a href="#window-grid">Schedule grid</a>).</td></tr>
 <tr><td><strong>Properties...</strong></td><td>Opens <a href="#props">Schedule Properties</a>: fields, filter, sorting/grouping, formatting, appearance.</td></tr>
-<tr><td><strong>Export and import</strong></td><td>Opens the export window: this schedule, the selected ones or all, to Excel, CSV or text, or their settings as a template file. <em>Import values...</em> brings values edited in an exported file back; <em>Import settings...</em> is in the same window. Also for a key schedule. See <a href="#export">Excel and CSV export</a> and <a href="#templates">Templates and settings</a>.</td></tr>
+<tr><td><strong>Export and import</strong></td><td>Opens the export window: this schedule, the selected ones or all, to Excel, CSV or text, or their settings as a template file. The <em>Import</em> tab of this window brings values edited in an exported file back (<em>Import values...</em>) and adds schedules of a template file (<em>Import settings...</em>). Also for a key schedule. See <a href="#export">Excel and CSV export</a> and <a href="#templates">Templates and settings</a>.</td></tr>
 <tr><td><strong>Insert table</strong></td><td>Inserts this schedule as AutoCAD table(s); you pick the upper left corner in the drawing.</td></tr>
 <tr><td><strong>Search</strong></td><td>Quick search: shows only rows that contain every word you type. The schedule itself is not changed.</td></tr>
 </table>
@@ -276,20 +288,27 @@ footer a{margin:0 4px}
 
 <h3 id="window-grid">Schedule grid</h3>
 <ul>
-<li><strong>The schedule follows the drawing.</strong> Draw, change or delete an object and the schedule shows it about a second later, when no command is running; the selected rows and the scroll position stay. It waits while you edit a cell, and schedules with the scope <em>Selected objects</em> are updated by <em>Refresh</em> only. If reading a schedule takes longer than 3 seconds it stops following and says so: click <em>Refresh</em>. Switch it off in the Settings (<em>Update the schedule and its AutoCAD tables when the drawing changes</em>).</li>
+<li><strong>The schedule follows the drawing.</strong> Draw, change or delete an object and the schedule shows it a moment later (up to a second in large drawings), when no command is running; the selected rows and the scroll position stay. It waits while you edit a cell. If reading a schedule takes longer than 3 seconds it stops following and says so: click <em>Refresh</em>. Switch it off in the Settings (<em>Automatic update of schedules and tables</em>).</li>
 <li><strong>Changes in other schedules.</strong> When elements were changed in the drawing and the AutoCAD tables of a schedule you are not looking at were updated, the schedule gets the mark <em>changed hh:mm</em> in the list until you open it. The schedule on the screen simply follows the drawing.</li>
 <li>Group headers and footers are tinted and bold, the grand total is bold on the header colour, and rows can be striped. Cells with conditional formatting get their colour.</li>
-<li><strong>Read-only values are easy to spot:</strong> their cells are <strong>grey and hatched</strong> (calculated values, totals of several objects, read-only properties, xref objects, design data of data shortcut references, rows of entities / points / stations), and a column whose values cannot be edited at all has a <strong>lock</strong> in its heading. Hover over a cell or a heading to see the reason. Values on a plain background can be edited: click the cell (or press <kbd>F2</kbd>; the mouse shows a text cursor over them).</li>
+<li><strong>Read-only values are easy to spot:</strong> their cells are <strong>grey and hatched</strong> (calculated values, totals of several objects, read-only properties, xref objects, design data of data shortcut references, properties another setting of the object decides about), and a column whose values cannot be edited at all has a <strong>lock</strong> in its heading. Hover over a cell or a heading to see the reason. Values on a plain background can be edited: click the cell (or press <kbd>F2</kbd>; the mouse shows a text cursor over them).</li>
 <li>Hover a row to see its tooltip. Click a row to highlight its objects in the drawing; double-click selects them (see <a href="#preview">Highlighting and selecting objects</a>). When automatic updating is off, a bar above the grid tells you when the AutoCAD tables of the schedule are out of date.</li>
-<li><strong>Columns:</strong> drag a heading to another place to move the column (also in tables and exports); drag its border to change the width; double-click it to type another heading (empty = the name of the field). The width, the order and the headings are saved with the schedule.</li>
+<li>When changing values, reading the drawing or updating tables takes longer than a moment, a small <strong>progress bar</strong> over the schedule shows how far it is.</li>
+<li><strong>Columns:</strong> drag a heading to another place to move the column (also in tables and exports); drag its border to change the width; double-click it to type another heading (empty = the name of the field). The column shows exactly what you type: delete the unit (<code>[m]</code>) and it is gone, leave it at the end and it stays and follows the unit of the column. The width, the order and the headings are saved with the schedule.</li>
 </ul>
 <h4>Context menu (right-click)</h4>
 <table>
 <tr><th>Item</th><th>Meaning</th></tr>
 <tr><td>Select in drawing</td><td>Selects the objects of the selected rows in the drawing (same as a double-click on a row).</td></tr>
-<tr><td>Zoom to</td><td>Zooms to the objects of the selected rows.</td></tr>
+<tr><td>Zoom to</td><td>Zooms to the objects of the selected rows. When they lie on another layout or in model space, that space is opened first; the same goes for the two <em>Select</em> commands, <em>Highlight in drawing</em> and a double click.</td></tr>
+<tr><td>Zoom to and select</td><td>Both in one step, as with a double-click on a row.</td></tr>
+<tr><td>Unselect all</td><td>No row is selected any more; the highlight in the drawing goes too.</td></tr>
+<tr><td>Edit "<em>column</em>"...</td><td>Opens what is behind the column of the cell: a <strong>property</strong> opens Schedule Properties on the Fields tab with this field selected, a <strong>calculated value</strong> or percentage opens its formula, a <strong>combined value</strong> opens <em>Combine Parameters</em>, a manual column its name and type.</td></tr>
+<tr><td>Renumber...</td><td>Gives the cells of this column new names or numbers in order, for example <em>S-1-T</em>, <em>S-2-T</em>, <em>S-3-T</em>: see <a href="#renumber">Renumber a column</a>.</td></tr>
+<tr><td>Edit formatting...</td><td>Opens Schedule Properties on the <a href="#tab-formatting">Formatting</a> tab with the field of this column selected: heading, alignment, totals, units, number format, colours.</td></tr>
 <tr><td>Sort ascending / Sort descending</td><td>Sorts by the column under the pointer (changes the sorting of the schedule and stores it).</td></tr>
 <tr><td>Hide column</td><td>Hides the column (<em>Hidden field</em>); Schedule Properties &rarr; Formatting shows it again.</td></tr>
+<tr><td>Remove column</td><td>Takes the field out of the schedule; the objects in the drawing are not changed. You are asked first when filters, sorting or calculated fields use the column, or when it holds values typed for it, because these go too. Schedule Properties &rarr; Fields adds the field again. The only visible column and the name of the keys in a key schedule cannot be removed.</td></tr>
 <tr><td>Highlight in drawing</td><td>Highlights the objects of the selected rows in the drawing.</td></tr>
 <tr><td>Rename block...</td><td>On the name of a block: renames the block definition (see <a href="#edit-blocks">Block names</a>).</td></tr>
 <tr><td>Rename heading... / Move column left / Move column right</td><td>The same as double-clicking and dragging a heading.</td></tr>
@@ -301,70 +320,74 @@ footer a{margin:0 4px}
 <ul>
 <li><strong>Double-click</strong> a table, or right-click and choose <strong>Go to</strong>: AutoCAD opens its layout, zooms to it and selects it.</li>
 <li>Right-click a table and choose <strong>Table settings...</strong> to change its layer, text, scale, column widths, table style and updating (see <a href="#tables">AutoCAD tables</a>).</li>
+<li>Right-click and choose <strong>Disconnect from Schedule</strong> to turn a table into an ordinary AutoCAD table: all its cells can be edited, no update changes it any more and it leaves this list. The app asks first, because a table cannot be connected again; only <code>UNDO</code> takes it back. The schedule and its other tables stay.</li>
 <li><strong>Delete</strong> removes the table from the drawing after a question; the schedule stays. Select several with <kbd>Ctrl</kbd> / <kbd>Shift</kbd>.</li>
 </ul>
 
 <h3 id="window-footer">Status bar and footer</h3>
 <p>The status line tells what happened (for example <em>Ready.</em>, the number of objects changed, errors) and a summary line shows how many objects were read, how many passed the filters and how many rows the schedule has. Warnings and notes of the last operation appear in an expandable list below the grid.</p>
 <ul>
-<li><strong>Settings</strong>, <strong>Help</strong> (?) and <strong>Privacy policy</strong> are the icons at the bottom left. Settings: palette or window, highlighting, automatic updating, export and import of your settings, license.</li>
+<li><strong>Settings</strong>, <strong>Help</strong> (?), <strong>Privacy policy</strong> and <strong>Dark theme</strong> / <strong>Light theme</strong> are the icons at the bottom left. Settings: palette or window, highlighting, automatic updating, export and import of your settings.</li>
+<li>The <strong>moon</strong> switches Schedules and its dialogs to dark colours, the <strong>sun</strong> to light ones, at once and also for the next sessions. Go back to the theme AutoCAD has, and Schedules follows AutoCAD again.</li>
 <li>The version of the app is beside these icons; outside the App Store edition also the state of the update (see <a href="#updates">Automatic updates</a>).</li>
-<li>A <strong>subscription banner</strong> with <em>Subscribe</em> and <em>Check again</em> during the first 7 days without a confirmed subscription, and whenever the app is view only (see <a href="#subscription">Subscription</a>).</li>
+<li>A <strong>subscription banner</strong> with <em>Subscribe</em> and <em>Check again</em> during the 7-day free trial, and whenever the app is view only (see <a href="#subscription">Subscription</a>).</li>
 </ul>
 
 <h2 id="props">7. Schedule Properties</h2>
-<p>The dialog is titled <em>New Schedule</em> for a new schedule and <em>Schedule Properties - &lt;name&gt;</em> otherwise. It has nine tabs: Scope, Step, Fields, Filter, Sorting/Grouping, References, Formatting, Units and Appearance. <strong>OK</strong> applies the changes, stores the schedule in the drawing and builds it; <strong>Cancel</strong> discards the changes. The dialog can be resized, and the small grip between the left and the right side of a tab can be dragged to make the left side wider; both are remembered. A <strong>?</strong> beside a setting explains it: point at it or click it.</p>
+<p>The dialog is titled <em>New Schedule</em> for a new schedule and <em>Schedule Properties - &lt;name&gt;</em> otherwise. It has nine tabs: Scope, Step/Range, Fields, Filter, Sorting/Grouping, References, Formatting, Units and Appearance. <strong>OK</strong> applies the changes, stores the schedule in the drawing and builds it; <strong>Cancel</strong> discards the changes. The dialog can be resized, and the small grip between the left and the right side of a tab can be dragged to make the left side wider; both are remembered. A <strong>?</strong> beside a setting explains it: point at it or click it.</p>
 
 <h3 id="tab-scope">Scope tab</h3>
 <table>
 <tr><th>Option</th><th>Meaning</th></tr>
 <tr><td>Name</td><td>The name of the schedule (unique in the drawing).</td></tr>
 <tr><td>Rows (new schedules)</td><td><em>Objects of the drawing</em>: one row per object. <em>Schedule keys</em>: you make the rows yourself, see <a href="#key-schedules">Key schedules</a>; the settings that only concern objects are hidden then.</td></tr>
-<tr><td>Objects (drop-down)</td><td>Which part of the drawing is read: <em>Whole drawing (model space and every layout)</em>, <em>Model space</em>, <em>Current space (when the schedule is built)</em> or <em>Selected objects</em>.</td></tr>
-<tr><td>Pick objects</td><td>Closes the dialog while you select objects in the drawing; it opens again afterwards. Use it with the scope <em>Selected objects</em>.</td></tr>
-<tr><td>Use current selection</td><td>Takes the objects selected in the drawing now. The selection is kept while the window is open; it is not stored in the drawing.</td></tr>
-<tr><td>Include objects of xrefs (read only)</td><td>Also lists objects of reference files. Tick xrefs to limit the schedule to them; none ticked means every loaded xref. The column <code>Location: Reference</code> names the xref of an object.</td></tr>
-<tr><td>Pick in drawing (object types)</td><td>Next to the list of object types: the dialog closes (the window is hidden, the palette stays), the command line asks <em>Select objects to take their type (category)</em> and afterwards the types of the picked objects are ticked. Types that are already ticked stay ticked; a line under the list says what was ticked. <kbd>Esc</kbd> changes nothing. Objects inside an xref cannot be picked by their own type (picking the xref gives <code>BlockReference</code>): to list xref objects, tick the type and <em>Include objects of xrefs</em>.</td></tr>
-<tr><td>Object types</td><td>The types to list, with their counts in the drawing (the class names such as <code>Line</code>, <code>BlockReference</code>, <code>Alignment</code> ...). The <em>search box</em> filters the list; <em>Tick all</em> ticks every type of whole objects in it, <em>Untick all</em> clears it. <strong>At least one type must be ticked</strong>; with none, the text below the list is red and OK is refused. With <em>Include objects of xrefs</em> on, types that exist only in the xrefs are listed too, with their number there (<code>Line (12, 40 in xrefs)</code>). A schedule of an earlier version without a ticked type gets the types of the drawing ticked when you open its properties. Besides object types the list offers <em>part categories</em> (one row per element or vertex of an object, see <a href="#segments">Entities, points and stations</a>; in Civil 3D also corridor categories, see <a href="#corridors">Corridors</a>). Non-graphical types are also available: <code>Layer</code>, <code>Linetype</code>, <code>TextStyle</code>, <code>DimStyle</code>, <code>BlockDefinition</code> and <code>Layout</code> (these always read the whole drawing).</td></tr>
+<tr><td>Objects</td><td><em>All</em>: the objects of model space and of every layout. <em>Selected spaces</em>: only those of the spaces you tick, model space and layouts. <em>Selected objects</em>: only the objects you pick, see the next line.</td></tr>
+<tr><td>Selected objects</td><td>A table with type, name, layer and space of the picked objects. <em>Pick in drawing</em> closes the dialog while you select objects in model space or a layout; it opens again with them added. <em>Add selected</em> takes the objects that are selected in the drawing now. <em>Remove</em> and <em>Clear all</em> take rows out of the table, the objects stay in the drawing. <em>Zoom to and select</em> (or a double-click on a row) shows them. The picked objects are stored with the schedule; the object types still have to be ticked (picking ticks them).</td></tr>
+<tr><td>Include objects of xrefs (read only)</td><td>Also lists objects of reference files. Tick xrefs to limit the schedule to them; none ticked means every loaded xref. The columns <code>External Reference: ...</code> tell which xref an object comes from (see <a href="#xrefs">External references</a>).</td></tr>
+<tr><td>Pick in drawing (object types)</td><td>Next to the list of object types: the dialog closes (the window is hidden, the palette stays), the command line asks <em>Select objects to take their type (category)</em> and afterwards the types of the picked objects are ticked. Types that are already ticked stay ticked; a line under the list says what was ticked. <kbd>Esc</kbd> changes nothing. Objects inside an xref cannot be picked by their own type (picking the xref gives <code>External Reference</code>): to list xref objects, tick the type and <em>Include objects of xrefs</em>.</td></tr>
+<tr><td>Object types</td><td>The types to list, with their counts in the drawing with the names AutoCAD and Civil 3D use (<em>Line</em>, <em>3D Polyline</em>, <em>Block Reference</em>, <em>Section View</em> ...). The <em>search box</em> filters the list; the checkbox <em>All types</em> ticks or unticks every type in the list (with a search: the types found), the button beside <em>Pick in drawing</em> shows the ticked types only. <strong>At least one type must be ticked</strong>; with none, the text below the list is red and OK is refused. Until then the other tabs are off. With <em>Include objects of xrefs</em> on, types that exist only in the xrefs are listed too, with their number there (<code>Line (12, 40 in xrefs)</code>). A schedule of an earlier version without a ticked type gets the types of the drawing ticked when you open its properties. Besides object types the list offers <em>part categories</em> (one row per element or vertex of an object, see <a href="#segments">Entities, points and stations</a>; in Civil 3D also corridor categories, see <a href="#corridors">Corridors</a>). Non-graphical types are also available: <code>Layer</code>, <code>Linetype</code>, <code>TextStyle</code>, <code>DimStyle</code>, <code>BlockDefinition</code> and <code>Layout</code> (these always read the whole drawing).</td></tr>
 </table>
 
-<h3 id="tab-step">Step tab</h3>
-<p>For linear objects: alignments, profiles, feature lines, lines, polylines, pipes, parcels, corridor lines. The tab can be used when such a type is ticked on the Scope tab.</p>
+<h3 id="tab-step">Step/Range tab</h3>
+<p>For linear objects: alignments, profiles, feature lines, lines, polylines, pipes, parcels, corridors. The tab can be used when such a type is ticked on the Scope tab.</p>
 <table>
 <tr><th>Option</th><th>Meaning</th></tr>
 <tr><td>As it is</td><td>The rows the ticked types give: one per object, entity or point (default).</td></tr>
-<tr><td>A row every ...</td><td>A row at the start, at every step (in drawing units) and at the end of each linear object, for example every 10 or 20. Types that are not linear, such as blocks or COGO points, are listed as usual. Rows with a step have other fields: check the Fields tab after changing this.</td></tr>
-<tr><td>Also rows at the main points</td><td>Alignments also where lines, arcs and spirals meet (PC, PT, TS, SC ...), profiles where grades and curves meet (PVI, PVC, PVT) and at high and low points, polylines and feature lines at their vertices, corridor lines at the assemblies. <code>Point: Type</code> tells them apart.</td></tr>
+<tr><td>A row every ...</td><td>A row at the start, at every step (in drawing units) and at the end of each linear object, for example every 10 or 20. Types that are not linear, such as blocks or COGO points, are listed as usual. Rows with a step have the fields <code>Step: ...</code>; the <code>Point: ...</code> fields of point categories that mean the same are changed to them, and back with <em>As it is</em>. Check the Fields tab after changing this.</td></tr>
+<tr><td>Ranges</td><td>One row for every range of the table, for example 0 to 100 and 100 to 200: see <a href="#ranges">Rows for ranges</a>. The columns <code>Step: Station</code>, <code>X</code>, <code>Y</code>, <code>Z</code> become <code>Range: Start station</code>, <code>Start X</code> ..., and back.</td></tr>
+<tr><td>Also rows at the main points</td><td>Alignments also where lines, arcs and spirals meet (PC, PT, TS, SC ...), profiles where grades and curves meet (PVI, PVC, PVT) and at high and low points, polylines and feature lines at their vertices, corridor lines at the assemblies. <code>Step: Type</code> tells them apart.</td></tr>
 </table>
 <p>What each object gives, and examples with a profile and with the cover of pipes: <a href="#stations">Rows at a step along linear objects</a>.</p>
 
 <h3 id="tab-fields">Fields tab</h3>
-<p>Left: <strong>Available fields</strong>, the properties of the chosen types, as a tree of groups (see the table below): click a heading to close or open its group; the two buttons beside the search box open or close all. Closed groups stay closed the next time. The search box finds properties whose name or group has every word, also in closed groups. Right: <strong>Scheduled fields (in order)</strong>, the columns of the schedule.</p>
+<p>Left: <strong>Available fields</strong>, the properties of the chosen types, as a tree of groups (see the table below): click a heading to close or open its group; the two buttons beside the search box open or close all. Closed groups stay closed the next time. The search box finds properties whose name or group has every word, also in closed groups. Properties have the names of the dialogs of AutoCAD and Civil 3D (<em>Insertion Rim Elevation</em>); where the programming interface calls them differently (<code>RimElevation</code>) that name stands beside it and is found too. In brackets you see an example: the value of the first object that has one. Read-only properties are muted and have a lock; the buttons <strong>All</strong>, <strong>Editable</strong> and <strong>Read-only</strong> above the list show only those. Right: <strong>Scheduled fields (in order)</strong>, the columns of the schedule.</p>
 <table>
 <tr><th>Control</th><th>Meaning</th></tr>
-<tr><td>Add &rarr;</td><td>Adds the selected properties as fields. <kbd>Ctrl</kbd> or <kbd>Shift</kbd> + click selects several; <kbd>Enter</kbd> or a double-click adds too.</td></tr>
-<tr><td>&larr; Remove</td><td>Removes the selected fields (<kbd>Ctrl</kbd> or <kbd>Shift</kbd> + click selects several; also the <kbd>Delete</kbd> key). Filters, sort levels and conditions that use them are removed too, after one question.</td></tr>
+<tr><td>&rarr; (Add)</td><td>Adds the selected properties as fields. <kbd>Ctrl</kbd> or <kbd>Shift</kbd> + click selects several; <kbd>Enter</kbd> or a double-click adds too.</td></tr>
+<tr><td>&larr; (Remove)</td><td>Removes the selected fields (<kbd>Ctrl</kbd> or <kbd>Shift</kbd> + click selects several; also the <kbd>Delete</kbd> key). Filters, sort levels and conditions that use them are removed too, after one question.</td></tr>
 <tr><td>Move up / Move down</td><td>Moves the selected fields one column to the left / right.</td></tr>
-<tr><td>Edit</td><td>Changes the selected calculated, percentage or combined field (also: double-click it).</td></tr>
+<tr><td>Edit</td><td>Changes the selected calculated, percentage or combined field (also: double-click it, or right-click a cell of its column in the grid and choose <em>Edit</em>).</td></tr>
 <tr><td>Calculated value</td><td>Adds a new field from a formula (for example <code>Length * 2</code>) or a percentage of another field.</td></tr>
 <tr><td>Combine parameters</td><td>Adds a column that combines several fields, with prefix, suffix and separator.</td></tr>
 <tr><td>Add count</td><td>The same as <em>Count</em> at the top of the available fields: adds a field with the number of objects in a row (1 when every instance is itemized).</td></tr>
+<tr><td>Add manual column</td><td>A column whose values you type yourself, see <a href="#manual-columns">Manual columns</a>.</td></tr>
 </table>
 <h4>Groups of available fields</h4>
 <table>
 <tr><th>Group</th><th>Content</th></tr>
 <tr><td>Schedule</td><td><code>Count</code>, the number of objects in a row (listed until the schedule has it).</td></tr>
-<tr><td>Object properties</td><td>The properties of the AutoCAD objects themselves (layer, colour, linetype, handle, text contents, radius, coordinates ...), whatever the type offers. <strong>Current properties</strong> belong to the type of the object itself (the <code>PointName</code> of a COGO point, the <code>Length</code> of a line), <strong>Inherited properties</strong> are shared with other types (<code>Layer</code>, <code>Transparency</code>, <code>Handle</code>).</td></tr>
+<tr><td>Object properties</td><td>The properties of the AutoCAD objects themselves (layer, colour, linetype, handle, text contents, radius, coordinates ...), whatever the type offers. <code>Color Fill</code> fills the cell with the colour of the object, see <a href="#color-fill">Colours</a>. With entities, points, a step, ranges or corridor parts, the values of the row itself come first: <code>Entity: ...</code>, <code>Point: ...</code>, <code>Step: ...</code>, <code>Range: ...</code>, <code>Region: ...</code>, <code>Assembly: ...</code>, <code>Subassembly: ...</code> (see <a href="#segments">Entities, points and stations</a> and <a href="#corridors">Corridors</a>).</td></tr>
 <tr><td>Layer</td><td><code>Layer: Color</code>, <code>Layer: Linetype</code>, <code>Layer: Lineweight</code>, <code>Layer: Transparency</code>, <code>Layer: Description</code>, <code>Layer: Is Frozen</code>, <code>Layer: Is Off</code>, <code>Layer: Is Locked</code>, <code>Layer: Is Plottable</code>. A new value changes the layer itself, see <a href="#edit-shared">Layers, styles and block definitions</a>.</td></tr>
 <tr><td>Type (style or block definition)</td><td><code>Type: ...</code>, the properties of what the object shares with others: the text, dimension, multileader, multiline or table style, the style of a Civil 3D object, or the block definition (<code>Type: Comments</code>, <code>Type: Units</code> ...).</td></tr>
 <tr><td>Effective (ByLayer / ByBlock resolved)</td><td><code>Effective: Color</code>, <code>Effective: Linetype</code>, <code>Effective: Lineweight</code>, <code>Effective: Transparency</code>, <code>Effective: Plot Style</code>: the real value after ByLayer / ByBlock is resolved.</td></tr>
 <tr><td>Geometry</td><td><code>Geometry: Length</code>, <code>Area</code>, <code>Volume</code>, <code>Min X/Y/Z</code>, <code>Max X/Y/Z</code>, <code>Center X/Y/Z</code>, <code>Size X/Y/Z</code> (measured from the object, read only; which values exist depends on the object type).</td></tr>
-<tr><td>Location</td><td><code>Location: Space</code>, <code>Location: Owner Block</code>, <code>Location: Reference</code> (the xref of the object).</td></tr>
+<tr><td>Location</td><td><code>Location: Space</code>, <code>Location: Owner Block</code>.</td></tr>
+<tr><td>External reference</td><td><code>External Reference: Reference Name</code>, <code>File Name</code>, <code>File Path</code>, <code>Saved Path</code>, <code>Found At</code>, <code>Status</code>, <code>Type</code> ...: the attached drawing, or the one an object comes from (see <a href="#xrefs">External references</a>).</td></tr>
 <tr><td>Block attributes</td><td><code>Attribute: TAG</code> for the attributes of block references.</td></tr>
 <tr><td>Dynamic block properties</td><td>The custom properties of dynamic blocks.</td></tr>
 <tr><td>Property sets</td><td><code>PSet: Set.Property</code> (Civil 3D and AEC verticals only, see <a href="#psets">Civil 3D property sets</a>).</td></tr>
+<tr><td>Civil 3D data</td><td><code>Pipe elevation: ...</code>, <code>Pipe depth: ...</code>, <code>Part data: ...</code>, <code>Grading: ...</code>, <code>Grading criteria: ...</code>, <code>Statistics: ...</code> of surfaces, <code>User-defined: ...</code> of points and parcels, <code>Data Shortcut: ...</code>: see <a href="#civil">More Civil 3D data</a>.</td></tr>
 <tr><td>XData</td><td><code>XData: APP</code>, the extended data of an application.</td></tr>
-<tr><td>Entity / Point / Corridor</td><td>Only with a part category ticked: <code>Entity: ...</code>, <code>Point: ...</code>, <code>Region: ...</code>, <code>Assembly: ...</code>, <code>Subassembly: ...</code> (read only, see <a href="#segments">Entities, points and stations</a> and <a href="#corridors">Corridors</a>).</td></tr>
 <tr><td>References</td><td><code>Ref: Name.Property</code>, only after a reference was added on the <a href="#tab-references">References tab</a> (Civil 3D).</td></tr>
 </table>
 <p>Hover a field in either list to see its full name, type and description.</p>
@@ -372,9 +395,8 @@ footer a{margin:0 4px}
 <p>When two or more types are ticked (types without objects in the drawing are ignored and named in a hint), the Fields tab offers <strong>Common properties only</strong>, on by default: only properties that objects of every compared type have are listed. Switch it off to see all properties; a property that is missing on some types shows "3/4 types" and, in the tooltip, "not on: Circle, Line". Objects of the types that lack a property show an empty cell. Property sets (<code>PSet: Set.Property</code>) follow the same rule: a set counts for a type when it is attached to, or applies to (object based definitions), the sampled objects of that type. The field <code>Type</code> (property <code>ObjectType</code>) exists for every object: group or sort by it in a mixed schedule. With no type ticked (every type of the drawing) the switch is off by default. Properties are read from up to 20 objects per type.</p>
 
 <h3 id="tab-filter">Filter tab</h3>
-<p>At the top, <strong>Filter by</strong> chooses how the schedule picks its objects: <strong>Properties</strong> (the filter rules below, the default) or <strong>Selection</strong> (only objects you pick in the drawing).</p>
-<p><strong>Selection:</strong> click <strong>Pick in drawing</strong>; the dialog closes, you select objects in model space or any layout (press Enter), and the dialog opens again with them added to the table. The table shows each object's handle, type, layer, space (Model or the layout name) and status: <em>Listed</em>, <em>Type not ticked on the Scope tab</em> (the object types of the Scope tab still apply) or <em>Erased or not in this drawing</em>. <strong>Remove</strong> (or Delete) takes the selected rows out, <strong>Clear all</strong> empties the table. The picked objects are stored with the schedule in the drawing (by handle), so the schedule keeps listing exactly them; objects inside xrefs cannot be picked, and schedule templates leave the picked objects out. The filter rules are kept while Selection is chosen and apply again when you switch back to Properties.</p>
-<p><strong>Properties:</strong> filters are <strong>rules</strong> grouped in <strong>sets</strong>, each set combining its members with <strong>AND</strong> (all rules must be true) or <strong>OR</strong> (any rule must be true). Sets can hold rules and other sets, so conditions such as <em>Layer begins with A-DOOR</em> AND (<em>Width &ge; 900</em> OR <em>Fire rating = EI30</em>) are possible.</p>
+<p>The filter keeps only the objects whose values match your rules. To list objects you pick by hand, use <em>Selected objects</em> on the <a href="#tab-scope">Scope tab</a>; filter rules work for them too.</p>
+<p>Filters are <strong>rules</strong> grouped in <strong>sets</strong>, each set combining its members with <strong>AND</strong> (all rules must be true) or <strong>OR</strong> (any rule must be true). Sets can hold rules and other sets, so conditions such as <em>Layer begins with A-DOOR</em> AND (<em>Width &ge; 900</em> OR <em>Fire rating = EI30</em>) are possible.</p>
 <ul>
 <li>Every rule is in a set, the first ones too: the tab always starts with the top-level set. Each set has a header with <strong>AND (all rules must be true)</strong> / <strong>OR (any rule must be true)</strong>, <strong>Add rule</strong> and <strong>Add set</strong> (a set inside this set); a nested set also has a bin button that removes it with everything in it.</li>
 <li>Each <strong>rule</strong> has a field (type to search), a condition, a value (type a value or open the list of the values the objects have, shown as the schedule shows them: converted to the unit of the field) and a red minus that removes it.</li>
@@ -388,22 +410,21 @@ footer a{margin:0 4px}
 <table>
 <tr><th>Option</th><th>Meaning</th></tr>
 <tr><td>Grand totals + display + Title</td><td>Adds a grand total row at the end. The drop-down chooses what it shows: <em>Title, count, and totals</em>, <em>Title and totals</em>, <em>Count and totals</em> or <em>Totals only</em>. <em>Title</em> is the text of the row.</td></tr>
-<tr><td>Total every number field automatically</td><td>On: every field whose values are all numbers gets a total in footers and the grand total, even without <em>Calculate totals</em> (the behaviour of schedules made with 1.0.0, which keep it on). Off (new schedules): only the fields set on the Formatting tab are totalled.</td></tr>
-<tr><td>Itemize every instance</td><td>On (new schedules): one row per object. Off: objects with equal values in every sort level share one row (counts and totals per row). With no sort level and the option off, the whole schedule is a single row.</td></tr>
-<tr><td>Add level</td><td>Adds a sort level (the first one is the outermost). Each level has a field, an order (<em>Ascending</em> / <em>Descending</em>), <strong>Up</strong> / <strong>Down</strong> / <strong>Remove</strong> buttons and:</td></tr>
+<tr><td>Itemize every instance</td><td>On (new schedules): one row per object. Off: objects with equal values in every sort level share one row (counts and totals per row). A cell whose objects have different values shows <code>*VARIES*</code>, as the Properties palette of AutoCAD does. With no sort level and the option off, the whole schedule is a single row.</td></tr>
+<tr><td>Add level</td><td>Adds a sort level (the first one is the outermost). Each level has a field, an order (<em>Ascending</em> / <em>Descending</em>), buttons to move it up or down and to remove it, and:</td></tr>
 <tr><td>&nbsp;&nbsp;Header</td><td>Inserts a group header row with the group value.</td></tr>
 <tr><td>&nbsp;&nbsp;Footer</td><td>Inserts a group footer with the same choices as grand totals (title, count, totals).</td></tr>
 <tr><td>&nbsp;&nbsp;Blank line</td><td>Inserts an empty row after each group.</td></tr>
 </table>
 <p>The field lists of the sort levels are the fields of the schedule, as in the Filter tab. Removing a field that a filter or sort level uses asks first and removes those too. A schedule from an earlier version whose filters or sort levels name a property that is not a field gets a hidden field for it when Schedule Properties opens (the table does not change); the dialog says so.</p>
-<p>Text sorts in natural order (<code>P2</code> before <code>P10</code>), numbers by value. Totals are calculated for fields set to <em>Calculate totals / minimum / maximum</em> on the Formatting tab (and, with <em>Total every number field automatically</em> on, for every field whose values are all numbers).</p>
+<p>Text sorts in natural order (<code>P2</code> before <code>P10</code>), numbers by value. Totals are calculated for fields set to <em>Calculate totals / minimum / maximum</em> on the Formatting tab. Schedules made with an earlier version may total every number field; when you open their Schedule Properties, these fields are set to <em>Calculate totals</em>, so you can change each of them.</p>
 
 <h3 id="tab-references">References tab (Civil 3D)</h3>
 <p>The References tab (between <em>Sorting/Grouping</em> and <em>Formatting</em>) links the schedule to alignments, profiles and TIN / grid surfaces of the drawing, so every row gets a station and offset along an alignment, the elevation of a profile there or an elevation on a surface. It works in Civil 3D; in plain AutoCAD the tab only says that Civil 3D is needed.</p>
 <ul>
 <li><strong>Add alignment / surface / profile reference</strong> creates a reference. Choose the target in the drop-down (type to search) or with <strong>Pick in drawing</strong> (the dialog closes, you pick the object, it opens again with your edits kept). If the drawing has only one alignment / surface it is chosen for you. Data shortcut references are listed; targets inside xrefs are not.</li>
-<li><strong>Name</strong>: the reference name used in the property names (default: the name of the target). Renaming updates the fields, filters, sorting and formulas that use it.</li>
-<li><strong>Point of the row</strong>: which point of each object is measured: <em>Location</em> (insertion point, position or centre; the middle of a curve), <em>Start</em>, <em>End</em> or <em>Middle</em>. Rows of entities, points and stations (see <a href="#segments">Entities, points and stations</a>) use their own point.</li>
+<li>A reference is <strong>named after its element</strong>: the surface <em>EG</em> gives the fields <code>Ref: EG.Z</code> and so on. If you choose another element, the fields, filters, sorting and formulas that use it are renamed with it. If the element is renamed in the drawing, the schedule, its tables and exports show the new name at the next update. A second reference with the same name is called <em>EG (2)</em>.</li>
+<li>Objects with one point (points, structures, blocks) are measured at that point, objects with two ends (pipes, lines, alignments, rows of entities) at the start and at the end. Rows of points and stations (see <a href="#segments">Entities, points and stations</a>) use their own point.</li>
 <li><strong>Remove</strong> asks first and also removes the fields, filters and sort levels that use the reference.</li>
 </ul>
 <p>The new properties appear in the Fields tab, group <strong>References</strong> (read only):</p>
@@ -413,13 +434,14 @@ footer a{margin:0 4px}
 <tr><td>Surface</td><td><code>Ref: Name.Name</code>, <code>.X</code>, <code>.Y</code>, <code>.Z</code> (the point projected vertically onto the surface), <code>.Elevation difference</code> (Z of the object minus Z of the surface)</td></tr>
 <tr><td>Profile</td><td><code>Ref: Name.Name</code>, <code>.Alignment</code>, <code>.Station</code>, <code>.Station text</code>, <code>.Elevation</code> (of the profile at the station of the row on the profile's alignment), <code>.Elevation difference</code> (Z of the object minus the profile), <code>.Grade</code> (slope)</td></tr>
 </table>
-<p>The numbers are lengths (drawing units, converted by the Units tab), the grade is a slope. Profiles are listed as <em>profile (alignment)</em>. A point outside the station range of the alignment or profile, or outside the surface (or in a hole of it), gets empty cells. Several references can be used in one schedule; only the ones whose properties are used are calculated.</p>
+<p>Objects with two ends have these properties for each end instead: <code>.Start X</code>, <code>.Start Y</code>, <code>.Start Z</code>, <code>.Start elevation difference</code>, <code>.End X</code>, <code>.End station</code> and so on. For a pipe, <em>Start elevation difference</em> is the elevation of its start point (on the centre line) minus the surface there: negative means below the surface. If a schedule lists both kinds of objects, both sets of fields are offered, and the <em>Start</em> / <em>End</em> cells of objects with one point are empty. Fields that a schedule already uses stay as they are.</p>
+<p>The numbers are lengths (drawing units, converted by the Units tab), the grade is a slope. Profiles are listed as <em>profile (alignment)</em>. A point outside the station range of the alignment or profile, or outside the surface (or in a hole of it), gets empty cells. If a reference has no value in any row, a note below the grid says why: for example the surface is empty (it has no points in Civil 3D), or no object lies on it. Several references can be used in one schedule; only the ones whose properties are used are calculated.</p>
 
 <h3 id="tab-formatting">Formatting tab</h3>
 <p>Select a field in the list; its settings are on the right.</p>
 <table>
 <tr><th>Option</th><th>Meaning</th></tr>
-<tr><td>Heading</td><td>Column title. Empty = the field's name.</td></tr>
+<tr><td>Heading</td><td>Column title. Empty = the field's name. A heading of your own has no unit, unless <em>Show unit</em> of the field is <em>In header</em> or <em>Header and values</em>.</td></tr>
 <tr><td>Alignment</td><td>Left, Center or Right.</td></tr>
 <tr><td>Column width</td><td>In characters (Excel's unit); empty = automatic.</td></tr>
 <tr><td>Totals</td><td>No calculation, Calculate totals, Calculate minimum, Calculate maximum, Calculate minimum and maximum.</td></tr>
@@ -437,7 +459,7 @@ footer a{margin:0 4px}
 <tr><td>Show zero as blank</td><td>Zero values are shown as empty cells.</td></tr>
 </table>
 <h4>Units of a field</h4>
-<p>Fields that are a length, area, volume, angle or slope have three more options (see <a href="#units">Units</a>): <em>Dimension</em> (Automatic, None, Length, Area, Volume, Angle, Slope (rise / run); use it to declare that a property-set or calculated value is a length or a slope), <em>Unit</em> (<em>Schedule setting</em>, with the unit that is now, or a unit of that dimension), <em>Show unit</em>: <em>Use schedule setting</em>, <em>None</em>, <em>In header</em> (<code>Length [m]</code>), <em>In values</em> (<code>12.50 m</code>) or <em>Header and values</em>, <em>Unit position</em> (<em>Use schedule setting</em>, <em>After the number</em> <code>12.50 mm</code> or <em>Before the number</em> <code>mm 12.50</code>) and <em>Unit label</em> (your own text for the unit, for example <code>MM</code> or <code>metres</code>; empty = the unit's own label; used in the heading <code>[label]</code> and in the values). Fields without a dimension never show a unit.</p>
+<p>Fields that are a length, area, volume, angle or slope have more options (see <a href="#units">Units</a>). A sentence there tells in which unit the drawing stores the values and in which they are shown. <em>Dimension</em> (<em>Automatic</em>, with what the property is, for example <em>Automatic: Length \ Elevation</em>; None, Length \ Elevation, Area, Volume, Angle, Slope (rise / run); use it to declare that a property-set or calculated value is a length or a slope), <em>Unit</em> (<em>Schedule setting</em>, with the unit that is now, or a unit of that dimension), <em>Show unit</em>: <em>Use schedule setting</em>, <em>None</em>, <em>In header</em> (<code>Length [m]</code>), <em>In values</em> (<code>12.50 m</code>) or <em>Header and values</em>, <em>Unit position</em> (<em>Use schedule setting</em>, <em>After the number</em> <code>12.50 mm</code> or <em>Before the number</em> <code>mm 12.50</code>) and <em>Unit label</em> (your own text for the unit, for example <code>MM</code> or <code>metres</code>; empty = the unit's own label; used in the heading <code>[label]</code> and in the values). Fields without a dimension never show a unit.</p>
 <h4>Conditional formatting</h4>
 <p>Data cells of the field get a background colour when a condition holds; the first matching condition wins. With <strong>Whole row</strong> every cell of the row gets the colour, also when the field is hidden; a cell with a condition of its own keeps its own colour. Click <strong>Add condition</strong>, choose a field, an operator, a value, and a colour from the swatches or type <code>#RRGGBB</code>. <strong>Remove</strong> deletes a condition. The colours also appear in the AutoCAD table and in the Excel export (.xlsx).</p>
 <p>Values count in the unit the field is shown in; slopes can be typed in any notation (<code>0.5%</code>, <code>1:200</code>). An empty value is never greater or less than a number: use <em>has no value</em> to mark missing data.</p>
@@ -453,7 +475,7 @@ footer a{margin:0 4px}
 <tr><td>Show headers</td><td>Shows the column headings.</td></tr>
 <tr><td>Blank row before data</td><td>An empty row between the headings and the data.</td></tr>
 <tr><td>Striped rows</td><td>Alternate row shading.</td></tr>
-<tr><td>Text for different values in one row</td><td>What a cell shows when the objects that share a row have different values. Empty = blank cell; for example <code>&lt;varies&gt;</code>.</td></tr>
+<tr><td>Text for different values in one row</td><td>What a cell shows when the objects that share a row have different values. Empty = <code>*VARIES*</code>, as in the Properties palette of AutoCAD; a space = blank cell.</td></tr>
 </table>
 <p>Fonts, borders and colours of AutoCAD tables come from the table style chosen when the table is inserted.</p>
 
@@ -469,9 +491,9 @@ footer a{margin:0 4px}
 <tr><td>Name</td><td>The name that formulas, filters and sorting use for this field.</td></tr>
 <tr><td>Type</td><td>The result is converted to <em>Number</em>, <em>Integer</em>, <em>Text</em> or <em>Yes/No</em>.</td></tr>
 <tr><td>Formula / Percentage</td><td>Choose what kind of calculated field you create.</td></tr>
-<tr><td>Formula box</td><td>The formula; a message below it tells whether it is valid. <strong>OK</strong> is enabled only for a valid formula.</td></tr>
-<tr><td>Fields and properties</td><td>List of names you can use (double-click inserts the name; the search box filters).</td></tr>
-<tr><td>Functions</td><td>List of functions (double-click inserts it). Select one to see what it does, with examples.</td></tr>
+<tr><td>Formula box</td><td>The formula; a message below it tells whether it is valid. <strong>OK</strong> is enabled only for a valid formula. While you type, a list shows the fields, properties and functions that match: choose with the arrow keys and insert with <kbd>Enter</kbd> or <kbd>Tab</kbd>, or click one; <kbd>Esc</kbd> closes the list.</td></tr>
+<tr><td>Fields and properties</td><td>List of names you can use (double-click inserts the name, in place of the beginning you typed; the search box filters).</td></tr>
+<tr><td>Functions</td><td>List of functions (double-click inserts it with its brackets; the search box filters). Select one to see what it does, with examples.</td></tr>
 </table>
 <p>The syntax and every function are described in <a href="#formulas">Formula syntax</a> and <a href="#functions">Function reference</a>.</p>
 
@@ -479,7 +501,7 @@ footer a{margin:0 4px}
 <p>In the same dialog choose <strong>Percentage</strong>. <em>Of</em> is the numeric field whose share each row shows; <em>By</em> chooses the whole: the grand total or the group of a sort level. Example: the length of each pipe as a percentage of the grand total of lengths.</p>
 
 <h3 id="field-combined">Combine parameters</h3>
-<p>Fields tab &rarr; <strong>Combine parameters</strong> opens the dialog <em>Combine Parameters</em>. Give the column a <em>Name</em>, move fields from <em>Available fields</em> with <strong>Add &rarr;</strong> / <strong>&larr; Remove</strong>, order them with <strong>Move up</strong> / <strong>Move down</strong> and set for each part a <em>Prefix</em>, the <em>Field</em>, a <em>Suffix</em> and a <em>Separator</em> that follows it. The <em>Sample</em> shows the result. Parts without a value are skipped together with their prefix, suffix and separator.</p>
+<p>Fields tab &rarr; <strong>Combine parameters</strong> opens the dialog <em>Combine Parameters</em>. Give the column a <em>Name</em>, move fields from <em>Available fields</em> with <strong>&rarr;</strong> (Add) and <strong>&larr;</strong> (Remove), order them with <strong>&uarr;</strong> (Move up) and <strong>&darr;</strong> (Move down), and set for each part a <em>Prefix</em>, the <em>Field</em>, a <em>Suffix</em> and a <em>Separator</em> that follows it. The box <em>Search</em> above the available fields shows only those with every word you type; <kbd>Enter</kbd> adds the selected one. The <em>Sample</em> shows the result. Parts without a value are skipped together with their prefix, suffix and separator.</p>
 <p>Example: fields <code>Attribute: TYPE</code> and <code>Attribute: SIZE</code> with the separator <code>-</code> make <code>BEAM-200</code>.</p>
 
 <h3 id="field-count">Count</h3>
@@ -549,36 +571,69 @@ pi() * Radius ^ 2</pre>
 
 <h2 id="scope">11. Scope: all objects, selection, xrefs</h2>
 <ul>
-<li><strong>Whole drawing</strong> reads model space and every layout; <strong>Model space</strong> only model space; <strong>Current space</strong> the space that is active when the schedule is built; <strong>Selected objects</strong> exactly the objects you picked.</li>
-<li>The selection is not stored in the drawing. If you open the drawing later, a schedule with the scope <em>Selected objects</em> needs a new selection (<em>Pick objects</em> / <em>Use current selection</em>).</li>
+<li><strong>All</strong> reads model space and every layout; <strong>Selected spaces</strong> the spaces you tick (model space, layouts), also when a layout is renamed later; <strong>Selected objects</strong> exactly the objects you picked.</li>
+<li>The picked objects are stored with the schedule, so it lists them again when the drawing is opened later. Objects that were erased simply give no row. Objects inside xrefs cannot be picked, and templates leave the picked objects out. Schedules made with an earlier version (<em>Filter by: Selection</em>) are taken over.</li>
 <li>The fields <code>Location: Space</code> and <code>Location: Owner Block</code> tell where an object is (which space or block it belongs to).</li>
-<li><strong>Xrefs:</strong> tick <em>Include objects of xrefs</em> to list objects of reference files. They are read only: values cannot be written back. The xref must be loaded.</li>
+<li><strong>Xrefs:</strong> tick <em>Include objects of xrefs</em> to list objects of reference files. Their values are read only. The xref must be loaded.</li>
 <li>Filters, sorting and totals apply to the objects of the scope only.</li>
+</ul>
+
+<h3 id="xrefs">External references</h3>
+<p>Attached drawings are an object type of their own, <em>External Reference</em>, so a schedule of <em>Block Reference</em> lists real blocks only. Tick it to list the xrefs of the drawing with name, file, saved path, status and type.</p>
+<ul>
+<li><strong>Editable:</strong> <code>External Reference: Reference Name</code>, <code>Type</code> (attachment or overlay) and <code>Saved Path</code>. A new path is loaded at once, which can take a moment for a large file. The External References palette of AutoCAD shows the change too.</li>
+<li><strong>Objects read from an xref</strong> (<em>Include objects of xrefs</em>) have the same fields: they tell which reference an object comes from. Layer, block and style names of these objects are shown without the name of the reference: <code>Hydrant</code>, not <code>Blocks|Hydrant</code>.</li>
 </ul>
 
 <h2 id="editing">12. Editing cells and writing back</h2>
 <ol>
 <li>Values on a plain background (not grey and hatched, no lock in the heading) are editable. Click the cell (or press <kbd>F2</kbd>), type or choose the new value and press <kbd>Enter</kbd> or <kbd>Tab</kbd> (goes on to the next cell); clicking elsewhere works too. <kbd>Esc</kbd> cancels.</li>
-<li><strong>The objects change right away</strong>: there is no Save or Apply button. The new value is written to every object of the row, as one undo step.</li>
+<li><strong>The objects change right away</strong>: there is no Save or Apply button. The new value is written to every object of the row, as one undo step. AutoCAD's undo list names it, for example <em>Edit Description of 12 objects</em>.</li>
 <li>If the row stands for more than one object (<em>Itemize every instance</em> off), the new value is written to all of them. The status line tells how many objects the row stands for as soon as the cell opens.</li>
 <li>The write is all or nothing: all objects change or none does (use AutoCAD's <code>UNDO</code> to take it back). The status line reports how many objects changed and how many already had the value.</li>
 <li><kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line in the text of a manual column and of a key schedule column that is not written to a property.</li>
 <li>Numbers accept a decimal point or comma; angles are typed in degrees; lineweights accept <code>0.25 mm</code>. A unit may be typed after the number (see <a href="#units">Units</a>).</li>
 </ol>
 <h3 id="edit-lists">Values from a list</h3>
-<p>Where a property accepts only certain values, the cell opens a list: layers, linetypes, lineweights, colours, text, dimension and other styles, the styles of Civil 3D objects (surfaces, corridors, alignments, pipes ...), their reference surface and alignment, parts lists, blocks, yes / no and the other fixed choices of AutoCAD, dynamic block and Civil 3D properties and of property sets, and the keys of key schedules. <strong>Type a part of the name</strong> to search the list; the arrow keys move, <kbd>Enter</kbd> takes the marked value, a click takes any. In columns with free text the list offers the texts of the other rows; you can type anything.</p>
+<p>Where a property accepts only certain values, the cell opens a list: layers, linetypes, lineweights, colours, text, dimension and other styles, the styles of Civil 3D objects (surfaces, corridors, alignments, pipes ...), their reference surface and alignment, parts lists, blocks, yes / no and the other fixed choices of AutoCAD, dynamic block and Civil 3D properties and of property sets, and the keys of key schedules. <strong>Type a part of the name</strong> to search the list; the arrow keys move, <kbd>Enter</kbd> takes the marked value, a click takes any. Cells that take any text are a plain text box: click and type. While you type, texts of the other rows that match are suggested; <kbd>Enter</kbd> writes what you typed.</p>
 <ul>
 <li><strong>Pipes and structures (Civil 3D):</strong> add the field <code>PartSizeName</code> and choose another size from the parts list of the network; the sizes of the same part family come first. For pipes, the field <code>HoldOnResizeType</code> decides what keeps its elevation when the size changes: <em>Invert</em> (bottom), <em>Crown</em> (top) or <em>Centerline</em>; set it before the size. Pressure pipes, fittings and appurtenances have <code>PartSizeName</code> too; changing it needs Civil 3D 2025.1 or later, and they have no <code>HoldOnResizeType</code>. Data shortcut references cannot be resized.</li>
+<li id="subassembly-parameters"><strong>Subassemblies and assemblies (Civil 3D):</strong> tick <em>Subassembly</em> or <em>Assembly</em> on the Scope tab. The parameters from the Properties palette are fields with the same names as on applied rows: <code>Param: Width</code> of a subassembly, <code>SA Lane (Right): Width</code> of an assembly, where the value goes to that subassembly. Parameters with fixed choices (<code>Param: Use Superelevation</code>) have a list. Civil 3D redraws the subassembly at once and marks the corridors that use it out of date; rebuild them to see the change there. Parameters Civil 3D calculates (<code>Param: Lane Width</code>) or keeps fixed (<code>Param: Version</code>) are locked. Civil 3D accepts numbers that make no sense, for example a negative width, and draws its default instead, so check the drawing after unusual values.</li>
+<li><strong>Styles (Civil 3D):</strong> add the field <code>Style</code> (<em>Object properties</em>) and choose another style of that kind from the list: alignments, profiles, profile views, surfaces, corridors, feature lines, pipes, structures, COGO points, labels and others. The style of a subassembly cannot be changed; its code set style decides.</li>
 <li><strong>Layers:</strong> every layer of the drawing except those of xrefs. The first entry, <strong>New layer...</strong>, creates one: name (what you typed is taken over), colour, linetype, lineweight, transparency, plot style (in drawings with named plot styles), description, on / off, frozen, locked, plot, and frozen in new viewports. The layer is created and the objects of the row are moved to it in one undo step.</li>
-<li><strong>Colours:</strong> ByLayer, ByBlock and the seven standard colours; <strong>More colors...</strong> opens the colour dialog of AutoCAD. A number (<code>30</code>) or an RGB colour (<code>255,128,0</code>) can be typed.</li>
+<li id="color-fill"><strong>Colours:</strong> the list of the Properties palette, each entry with its colour: ByLayer, ByBlock, Red ... White and, last, <strong>Select Color...</strong>, which opens the colour dialog of AutoCAD. A number (<code>30</code>) or an RGB colour (<code>255,128,0</code> or <code>#FF8000</code>) can be typed. The field <code>Color Fill</code> (every object) fills its cell with the colour the object is drawn in, its own or that of its layer; it can be changed from the same list, and <code>Color</code> and <code>ColorIndex</code> follow. It works in AutoCAD tables and in Excel too: with one row per colour and a count it makes a legend. Filters, sorting and CSV files use the colour as text (<code>#FF0000</code>).</li>
+<li><strong>Hatches:</strong> the pattern, its scale, angle, gradient and colours. The pattern list has the patterns of your drawing and of AutoCAD; a solid hatch is <code>SOLID</code>.</li>
+<li><strong>Layouts:</strong> name, plotter, paper size, plot style table, scale, rotation and origin of the page setup.</li>
 </ul>
 <h3 id="edit-several">One value for several cells</h3>
 <ol>
 <li>Click a cell, then hold <kbd>Shift</kbd> and click another one of the same column to mark all cells between them, or hold <kbd>Ctrl</kbd> and click single cells. <kbd>Shift</kbd> with the arrow keys works too. The marked cells get a darker blue.</li>
-<li>Click one of the marked cells and type or choose the value.</li>
+<li>Click one of the marked cells and type or choose the value. The other cells stay marked.</li>
 <li>Press <kbd>Enter</kbd> or choose from the list: every marked cell gets the value, in one undo step.</li>
 </ol>
-<p>Read-only cells among them are left alone. If one object cannot be changed (for example because its layer is locked), nothing is written and a message says why. Names of blocks and keys are changed one at a time.</p>
+<p>It works like AutoCAD's list of layers: while several rows are selected, a click on a cell of one of them edits that column for all of them. To change only one of them, first click a row that is not selected, then the cell.</p>
+<p>Read-only cells among them are left alone. If one object cannot be changed (for example because its layer is locked), nothing is written and a message says why. Names of blocks and keys are changed one at a time. Civil 3D may refuse the same name for several objects, for example for parcels; then nothing is changed and the message says so.</p>
+
+<h3 id="renumber">Renumber a column</h3>
+<ol>
+<li>Right-click a cell of the column, for example <em>Name</em>, and choose <strong>Renumber...</strong>. To renumber some rows only, select them first with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>.</li>
+<li>Type what comes before and after the number: the prefix <code>S-</code> and the suffix <code>-T</code> give <code>S-1-T</code>, <code>S-2-T</code>, <code>S-3-T</code>. <em>Start at</em> is the first number (<code>001</code> keeps its zeros in texts), <em>Step</em> the distance to the next one.</li>
+<li>Choose the order, <em>Top to bottom</em> or <em>Bottom to top</em>, and the rows. The list shows the old and the new value of every row.</li>
+<li>Click <strong>Renumber</strong>. All values are written in one undo step.</li>
+</ol>
+<p>The rows are numbered in the order the schedule shows them, so sort the schedule first. Columns that hold numbers, such as point numbers, get whole numbers without prefix and suffix. Names may change places (<code>S-1</code> becomes <code>S-2</code> and the other way round). New names or point numbers that belong to other objects of the drawing, also those outside the schedule, are marked in the list; <strong>Renumber</strong> is off then, and the dialog says from which number on they are free. The same goes for objects on locked layers. Nothing is written until everything fits. Values from a list, block names and calculated values cannot be renumbered.</p>
+
+<h3 id="edit-geometry">Coordinates, elevations and grades</h3>
+<p>The points and entities of linear objects can be edited like in the Grading Elevation Editor of Civil 3D. Tick a category such as <em>Polyline points</em> or <em>Feature line entities</em> (see <a href="#segments">Entities, points and stations</a>).</p>
+<table>
+<tr><th>Object</th><th>What you can change</th></tr>
+<tr><td>Line</td><td>Start and end point (X, Y, Z), <code>Slope</code> and <code>Grade</code> (the end point moves), also in the rows of <em>Line entities</em> and <em>Line points</em>.</td></tr>
+<tr><td>Polyline, 2D polyline</td><td>X and Y of every point. It has one elevation: a new <code>Z</code> moves all points.</td></tr>
+<tr><td>3D polyline, feature line</td><td>X, Y and elevation of every point; start and end elevation, grade and slope of an entity; <code>Point: Grade ahead</code> (moves the next point) and <code>Point: Grade back</code> (moves the point of the row).</td></tr>
+<tr><td>Profile (static)</td><td>Station, elevation, grade in and out, curve length, K value and radius.</td></tr>
+<tr><td>Pipe, pressure pipe</td><td>Elevation and depth of both ends, see <a href="#civil">More Civil 3D data</a>.</td></tr>
+</table>
+<p>A feature line keeps its name, style, site and gradings. Its elevation points, and points beside an arc, can only be moved in the drawing in plan; the cell says so.</p>
 
 <h3 id="edit-shared">Layers, styles and block definitions</h3>
 <p>Fields that start with <code>Layer:</code> or <code>Type:</code> do not belong to one object but to its layer, or to its style or block definition. A new value there, for example another <code>Layer: Color</code> or another <code>Type: TextSize</code> of a text style, changes <strong>every object that uses the layer or style</strong>, also objects that are not in the schedule. The app names the layer or style and asks before it writes. Everything is one undo step. Those of xrefs cannot be changed here, and the current layer cannot be frozen.</p>
@@ -589,23 +644,26 @@ pi() * Radius ^ 2</pre>
 <h4>Cells that cannot be edited</h4>
 <table>
 <tr><th>Reason shown</th><th>Meaning</th></tr>
-<tr><td>Calculated value: change the formula in Schedule Properties.</td><td>Calculated, percentage and combined fields.</td></tr>
-<tr><td>This property cannot be changed (read only or calculated by AutoCAD).</td><td>For example geometry values, effective values, layer state.</td></tr>
+<tr><td>Calculated value: right click &gt; Edit to change it.</td><td>Calculated, percentage and combined fields: right-click the cell and choose <em>Edit</em> to change the formula or the combination.</td></tr>
+<tr><td>The number of objects of the row: it cannot be typed.</td><td>The field <em>Count</em>.</td></tr>
+<tr><td>This property cannot be changed (read only or calculated by AutoCAD).</td><td>For example geometry values, effective values, handles.</td></tr>
+<tr><td>Another setting of the object decides (the tooltip names it)</td><td>For example the rim of a structure with <em>Automatic Surface Adjustment</em>, the sump when it is controlled by depth, the elevation range of a profile view while it is automatic, points of a dynamic profile, targets and slopes with a closed lock in the grading criteria. Change that setting first, often in the same schedule; the cell opens then.</td></tr>
 <tr><td>Objects of an xref are read only.</td><td>Objects from reference files.</td></tr>
-<tr><td>Data shortcut reference: change it in the source drawing (...)</td><td>Civil 3D: the geometry, name and design data of a data shortcut reference are never changed. Its layer, style, display properties (colour, linetype, ...) and property sets belong to your drawing and can be edited.</td></tr>
+<tr><td>Data shortcut reference: change it in the source drawing (...)</td><td>Civil 3D: the geometry and design data of a data shortcut reference are never changed. Its name, layer, style, display properties (colour, linetype, ...) and property sets belong to your drawing and can be edited; a new name changes this drawing only, not the source.</td></tr>
+<tr><td>Calculated from the geometry of the object (...)</td><td>Values of entities, points, stations and corridor parts that follow from others. What can be edited there: <a href="#edit-geometry">Coordinates, elevations and grades</a>. The name, style, layer and other properties of the object can be edited in the same row.</td></tr>
 <tr><td>Total of the row's objects: itemize every instance to edit single values.</td><td>Total cells.</td></tr>
 </table>
 <p>While the app is view only no cell can be edited; the status line gives the reason (see <a href="#subscription">Subscription</a>).</p>
-<p>Cells of a row whose objects have different values are editable too (a new value sets it for all). Objects on <strong>locked layers</strong> are refused and reported.</p>
+<p>Cells of a row whose objects have different values (<code>*VARIES*</code>) are editable too (a new value sets it for all). Objects on <strong>locked layers</strong> are refused and reported.</p>
 <div class="warn">Editing a cell changes the objects of your drawing at once. Use <code>UNDO</code> to take a change back, and save the drawing to keep it.</div>
 
 <h2 id="units">12a. Units</h2>
-<p>Spark Schedules reads the units of the drawing (<code>INSUNITS</code>, <code>LUNITS</code>, <code>LUPREC</code>, <code>AUNITS</code>, <code>AUPREC</code>, <code>MEASUREMENT</code>) and shows them above the schedule (the tooltip has the details). Values are shown in the units of the drawing unless you choose others in the <em>Units</em> tab of Schedule Properties: for example a drawing in millimetres can show lengths in metres, areas in m&sup2; or hectares, volumes in litres and angles in radians, gradians or degrees-minutes-seconds. A field can override the schedule's unit in the Formatting tab. Only schedules convert: the drawing, the objects and the AutoCAD settings are never changed.</p>
+<p>Spark Live Schedules reads the units of the drawing (<code>INSUNITS</code>, <code>LUNITS</code>, <code>LUPREC</code>, <code>AUNITS</code>, <code>AUPREC</code>, <code>MEASUREMENT</code>) and shows them above the schedule (the tooltip has the details). Values are shown in the units of the drawing unless you choose others in the <em>Units</em> tab of Schedule Properties: for example a drawing in millimetres can show lengths in metres, areas in m&sup2; or hectares, volumes in litres and angles in radians, gradians or degrees-minutes-seconds. A field can override the schedule's unit in the Formatting tab. Only schedules convert: the drawing, the objects and the AutoCAD settings are never changed.</p>
 <ul>
-<li><strong>What is converted:</strong> lengths (Length, Radius, Width, Elevation, point coordinates, geometry length and extents, ...), areas, volumes, angles and dynamic block distance / area properties. Names the app does not know, attributes, property sets and XData are not converted unless you declare a dimension for the field. Calculated values are not converted; the dimension you give them only labels them.</li>
+<li><strong>What is converted:</strong> lengths and elevations (Length, Radius, Width, Elevation, rim, sump, stations, cover, point coordinates, geometry length and extents, ...), areas, volumes, angles and dynamic block distance / area properties. Names the app does not know, attributes, property sets and XData are not converted unless you declare a dimension for the field. Calculated values are not converted; the dimension you give them only labels them.</li>
 <li><strong>When:</strong> conversion happens before formatting, so totals, minimum / maximum, grouping, sorting, formulas and percentages all work with the converted values, and filter values are typed in the shown unit. In a formula, a property reference such as <code>[Length]</code> is the converted value.</li>
 <li><strong>When you change a unit</strong> (Units or Formatting tab), the values of filter rules and conditional formats are converted: <em>Length is greater than 15</em> in feet becomes 4.572 in metres, so the schedule lists the same objects. The unit stands behind each value, and a line under the units says how many values were converted. Fixed numbers inside a formula are not converted; the line names the formulas to check.</li>
-<li><strong>Showing the unit:</strong> per field and as a schedule default: in the header (<code>Length [m]</code>), in the values (<code>12.50 m</code>), both, or not at all. This applies to the grid, AutoCAD tables (insert and update) and exports. In Excel the numbers stay numbers: the unit goes into the header, and <em>In values</em> becomes a number format (<code>0.00 "m"</code>). Architectural, engineering and fractional values already contain their marks and get no extra symbol.</li>
+<li><strong>Showing the unit:</strong> per field and as a schedule default: in the header (<code>Length [m]</code>), in the values (<code>12.50 m</code>), both, or not at all. This applies to the grid, AutoCAD tables (insert and update) and exports. A heading you typed yourself is shown as typed: with the schedule's setting it gets no unit. In Excel the numbers stay numbers: the unit goes into the header, and <em>In values</em> becomes a number format (<code>0.00 "m"</code>). Architectural, engineering and fractional values already contain their marks and get no extra symbol.</li>
 <li><strong>Position and label:</strong> the unit goes after the number (<code>12.50 mm</code>) or before it (<code>mm 12.50</code>), per field or for the schedule. A field can show its own label instead of the unit's (<em>Unit label</em>, for example <code>MM</code> or <code>metres</code>); the heading and the values use it. The schedule's <em>Unit symbols</em> choice <em>Letters</em> writes every unit in plain letters (m2, m3, deg, u for the micro sign). In Excel the number format follows (<code>"mm "0.00</code> or <code>0.00" mm"</code>).</li>
 <li><strong>Symbols:</strong> mm, cm, dm, m, km, in, ft, yd, mi, ft (US survey); mm&sup2;, cm&sup2;, m&sup2;, ha, km&sup2;, in&sup2;, ft&sup2;, yd&sup2;, ac, mi&sup2;; mm&sup3;, cm&sup3;, l, m&sup3;, in&sup3;, ft&sup3;, yd&sup3;; &deg;, rad, gon.</li>
 <li><strong>Writing back:</strong> a value you type is converted back to the drawing unit. You may type it with or without the unit, before or after the number, with or without a space (<code>12,5 m&sup2;</code>, <code>m2 12,5</code>, <code>250 mm</code>, <code>3'-6 1/2"</code>); the default symbol, the letters spelling and your own label are accepted. Without a unit it is taken in the unit shown; your own label means "in the shown unit". Typing a unit in a drawing without units is refused.</li>
@@ -616,8 +674,10 @@ pi() * Radius ^ 2</pre>
 <h2 id="segments">12b. Entities, points and stations</h2>
 <p>Besides whole objects, a schedule can list the <em>parts</em> of objects: one row per element (line, arc, spiral, parabola), per vertex or per station. Tick one of these categories in <em>Schedule Properties &gt; Scope &gt; Object types</em> (groups <em>Entities</em>, <em>Points</em> and <em>Stations</em>); the fields <code>Entity: ...</code> and <code>Point: ...</code> then appear in the Fields tab. Every other property of the object (Layer, Colour, property sets, key values, <a href="#tab-references">references</a> ...) belongs to the owner and is shown on each of its rows.</p>
 <ul>
-<li>Rows of parts are <strong>read only</strong> (the tooltip of a cell says why). <em>Select</em> and <em>Highlight</em> act on the whole object; <em>Zoom to</em> zooms to the element or point itself.</li>
-<li>Earlier versions called the entity types <em>... segments</em> and their fields <code>Segment: ...</code>. Schedules and templates made with them are translated when they are opened.</li>
+<li><strong>Profile points and entities can be edited</strong> like in Civil 3D's <em>Profile Entities</em> table: station, elevation, grade in, grade out, curve length, K value and radius. A grade in moves the point before, a grade out the point after. A point stays between its neighbours, and a value that leaves no room for a curve is refused. Data shortcut references are locked.</li>
+<li><strong>Dynamic profiles.</strong> The points and entities of a profile whose <code>UpdateMode</code> is <em>Dynamic</em> are locked, because Civil 3D takes changes back; hover a cell to read the reason. Add the field <code>UpdateMode</code> (it is offered in the schedules of profiles, of their points and of their entities) and choose <em>Static</em> in its cell: the points can then be edited. Back to <em>Dynamic</em>, the profile takes its elevations from the surface again. Civil 3D sets the mode of some profiles itself (superimposed ones, for example); their cell is locked and says so.</li>
+<li><strong>Points and entities of lines, polylines and feature lines</strong> can be edited too: see <a href="#edit-geometry">Coordinates, elevations and grades</a>. The remaining values of a part (<code>Entity: ...</code>, <code>Point: ...</code>, <code>Step: ...</code>) are calculated from the geometry and <strong>read only</strong>. The properties of the object itself (<code>Name</code>, <code>Style</code>, <code>Layer</code>, property sets ...) can be edited in every one of its rows; all its rows then show the new value. <em>Select</em> and <em>Highlight</em> act on the whole object; <em>Zoom to</em> zooms to the element or point itself.</li>
+<li>Earlier versions called the entity types <em>... segments</em> and their fields <code>Segment: ...</code>. Schedules and templates made with them are translated when they are opened. The same goes for the fields of rows at a step, which were called <code>Point: ...</code> and are now <code>Step: ...</code>.</li>
 <li>A slope is rise / run over the plan length. Vertical and zero-length elements have no slope and no direction (empty cell).</li>
 <li>Mixing whole objects and parts in one schedule works, but the rows are of different kinds; one schedule per kind is usually clearer.</li>
 <li>Objects of xrefs: their rows are listed, but Zoom to does nothing. Key schedules ignore part categories.</li>
@@ -626,6 +686,7 @@ pi() * Radius ^ 2</pre>
 <h3 id="segments-polylines">Polylines and 3D polylines</h3>
 <table>
 <tr><th>Category</th><th>Objects</th><th>One row per</th></tr>
+<tr><td>Line entities, Line points</td><td>lines</td><td>line; start and end point</td></tr>
 <tr><td>Polyline entities</td><td>polylines (lightweight) and 2D polylines, arcs included</td><td>segment (a closed polyline has a closing segment)</td></tr>
 <tr><td>Polyline points</td><td>the same</td><td>vertex</td></tr>
 <tr><td>3D polyline entities</td><td>3D polylines</td><td>segment</td></tr>
@@ -658,43 +719,64 @@ pi() * Radius ^ 2</pre>
 <p><strong>Which profiles are listed:</strong> profiles are not drawing objects of their own. A schedule collects the <strong>alignments</strong> of its scope (model space, the whole drawing, or the selection: select the alignment, not a profile view) and lists every profile of each of them (existing ground, layouts ...). Filter on <em>Entity: Profile type</em> or <em>Point: Profile type</em>, or on the profile's name, to keep only some. Stations are raw numbers everywhere; <em>Station text</em> shows them with equations. Surface profiles with thousands of PVIs work (one row per PVI). Zoom to on a profile row goes to its position along the alignment.</p>
 
 <h3 id="stations">Rows at a step along linear objects</h3>
-<p>With a step on the <a href="#tab-step">Step tab</a>, a linear object gets a row at its start, at every step and at its end. A step of 20 along an alignment of 100 gives 0, 20, 40, 60, 80 and 100.</p>
+<p>With a step on the <a href="#tab-step">Step/Range tab</a>, a linear object gets a row at its start, at every step and at its end. A step of 20 along an alignment of 100 gives 0, 20, 40, 60, 80 and 100.</p>
 <table>
 <tr><th>Ticked type</th><th>Rows with a step</th></tr>
 <tr><td><code>Line</code>, <code>Arc</code>, <code>Polyline</code>, <code>Polyline2d</code>, <code>Polyline3d</code> and the categories of their entities and points</td><td>along each object, arcs included</td></tr>
 <tr><td><code>Alignment</code>, <em>Alignment entities</em>, <em>Alignment points</em></td><td>at round stations of each alignment</td></tr>
-<tr><td><em>Profile entities</em>, <em>Profile points</em></td><td>at round stations of each profile of the alignments in the scope, with elevation and grade</td></tr>
+<tr><td><code>Profile</code></td><td>at round stations of each profile, with elevation and grade</td></tr>
+<tr><td><em>Profile entities</em>, <em>Profile points</em></td><td>the same, for the profiles of the alignments in the scope</td></tr>
 <tr><td><code>FeatureLine</code>, <em>Feature line entities</em>, <em>Feature line points</em>, <code>AutoCorridorFeatureLine</code>, <code>SurveyFigure</code></td><td>along each line</td></tr>
-<tr><td><code>Parcel</code></td><td>along the boundary of the parcel (no elevation of its own: use a surface reference)</td></tr>
+<tr><td><code>Parcel</code></td><td>along the boundary of the parcel (no elevation of its own: use a surface reference). Without a step, <code>Area</code> is the area of the parcel and <code>Geometry: Length</code> its perimeter.</td></tr>
 <tr><td><code>Pipe</code>, <code>PressurePipe</code></td><td>along the centre line, with invert, crown and the outside of the pipe</td></tr>
-<tr><td><em>Corridor baselines</em>, <em>Corridor feature lines</em></td><td>at round stations of the baseline, see <a href="#corridors">Corridors</a></td></tr>
+<tr><td><code>Corridor</code>, <em>Corridor baselines</em>, <em>Corridor feature lines</em></td><td>along the baselines or feature lines of each corridor, at round stations of the baseline, see <a href="#corridors">Corridors</a></td></tr>
 </table>
-<p>The fields of these rows start with <code>Point: </code>: Station, X, Y, Z, Direction, Grade, Type (Start, Station, End, PC ...), Index, Count, Is first, Is last and more; those that mean something for the object are listed. The fields <code>Entity: ...</code> describe the line, arc, spiral or curve the row lies on. Properties of the whole object (Layer, Name, property sets ...) are available too.</p>
+<p>The fields of these rows start with <code>Step: </code>: Station, X, Y, Z, Direction, Grade, Type (Start, Station, End, PC ...), Index, Count, Is first, Is last and more; those that mean something for the object are listed. The fields <code>Entity: ...</code> describe the line, arc, spiral or curve the row lies on. Properties of the whole object (Layer, Name, property sets ...) are available too.</p>
 <ul>
-<li>Alignments, profiles and corridor lines count in stations: an alignment that starts at 0+012 has rows at 0+012, 0+020, 0+040 ... The step counts raw stations; <em>Point: Station text</em> shows the station as Civil 3D writes it, with station equations. For other objects the station is the distance from the start.</li>
+<li>Alignments, profiles and corridor lines count in stations: an alignment that starts at 0+012 has rows at 0+012, 0+020, 0+040 ... The step counts raw stations; <em>Step: Station text</em> shows the station as Civil 3D writes it, with station equations. For other objects the station is the distance from the start.</li>
 <li>Distances are measured in plan. A vertical line or pipe has one row.</li>
 <li>The radius inside a spiral is given for clothoids only.</li>
 <li>Splines, ellipses and circles have no step; with one, they are listed as usual, one row per object.</li>
-<li>The rows are read only. Set <em>As it is</em> to edit the objects.</li>
+<li>The <code>Step: ...</code> values are read only. Properties of the object, such as its name, style or layer, can be edited in any of its rows and change in all of them.</li>
 </ul>
 <p><strong>Alignment with the elevation of a profile, every 20 m:</strong></p>
 <ol>
 <li>New schedule, Scope tab: tick <code>Alignment</code>. To list one alignment only, use the scope <em>Selected objects</em> or a filter on its name.</li>
-<li>Step tab: <em>A row every</em> 20.</li>
+<li>Step/Range tab: <em>A row every</em> 20.</li>
 <li>References tab: <em>Add profile reference</em> and choose the profile, for example <em>FG (Main road)</em>.</li>
-<li>Fields tab: add <code>Point: Station text</code>, <code>Point: X</code>, <code>Point: Y</code> and, from the group References, <code>Elevation</code> and <code>Grade</code>. Add a second profile or a surface as a further reference to compare, for example design and existing ground.</li>
+<li>Fields tab: add <code>Step: Station text</code>, <code>Step: X</code>, <code>Step: Y</code> and, from the group References, <code>Elevation</code> and <code>Grade</code>. Add a second profile or a surface as a further reference to compare, for example design and existing ground.</li>
 </ol>
-<p>A profile belongs to one alignment, so a profile reference fits objects along that alignment. For the profiles of many alignments in one schedule tick <em>Profile points</em> with a step and filter on <em>Point: Profile type</em> or the profile's name.</p>
+<p>A profile belongs to one alignment, so a profile reference fits objects along that alignment. For the profiles of many alignments in one schedule tick <em>Profile points</em> with a step and filter on <em>Step: Profile type</em> or the profile's name.</p>
 <p><strong>Cover depth of a pipe, every 10 m:</strong></p>
 <ol>
 <li>Tick <code>Pipe</code> or <code>PressurePipe</code> and set the step 10.</li>
-<li>References tab: add the ground surface and name it, for example <em>Ground</em>.</li>
-<li>Fields tab: add <code>Point: Station</code>, <code>Point: Invert</code> and the ground elevation <code>Ref: Ground.Z</code>, then a calculated field with the formula <code>[Ref: Ground.Z] - [Point: Outside top]</code>.</li>
+<li>References tab: add the ground surface, for example <em>Ground</em>.</li>
+<li>Fields tab: add <code>Step: Station</code>, <code>Step: Invert</code> and the ground elevation <code>Ref: Ground.Z</code>, then a calculated field with the formula <code>[Ref: Ground.Z] - [Step: Outside top]</code>.</li>
 </ol>
 <p>Invert, crown and outside are half of the inner or outer height of the pipe below or above its centre line, measured vertically; for egg-shaped pipes this is an approximation.</p>
 
+<h3 id="ranges">Rows for ranges</h3>
+<p>Choose <em>Ranges</em> on the <a href="#tab-step">Step/Range tab</a> to list parts of alignments, corridors, 3D polylines and the other linear objects above: one row for each range of the table.</p>
+<table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td>Object</td><td>The object the range is for, or <em>All objects</em>: every listed object then has a row for it. The list shows the objects of the ticked types.</td></tr>
+<tr><td>Range Name</td><td><em>Range 1</em>, <em>Range 2</em> ... until you type another name. The schedule gets the column <em>Range Name</em> (field <code>Range: Name</code>) by itself when you choose <em>Ranges</em>; remove it on the Fields tab if you do not need it.</td></tr>
+<tr><td>Start station, End station</td><td>At first those of the object itself. Type another station to shorten the range: <code>150</code> or <code>0+150</code>. Alignments, profiles and corridors count in stations (the station equations of an alignment are not used), other objects by the distance from their start, measured in plan.</td></tr>
+<tr><td>Start, End (check boxes)</td><td>Ticked: the range starts (ends) where the object starts (ends), also after the object has changed. Typing a station unticks the box; ticking it again puts the station of the object back. With <em>All objects</em> the box stays empty: every object has its own stations.</td></tr>
+<tr><td>Length</td><td>The length of the range, cut at the ends of the object.</td></tr>
+</table>
+<ul>
+<li>The last row of the table is always empty. Choose an object there (or type a name or station) to add a range; a new empty row follows. The first range of an object is the whole object. After a range that you shortened at its end comes the next piece: after 0 - 100 comes 100 - 200, up to the end of the object.</li>
+<li>When you change the end of a range, the next range of the same object that starts there moves along, so there is no gap or overlap. Type another start station if you want one.</li>
+<li><strong>Pick in drawing</strong> closes the dialog. Select an object: the dialog opens again and the table has a row for it. For the ranges of a profile select the profile, or its alignment for all its profiles.</li>
+<li>The fields are <code>Range: Start station</code>, <code>End station</code>, <code>Length</code>, <code>Start X</code>, <code>End X</code> ..., and for objects with elevations <code>Start Z</code>, <code>End Z</code>, <code>Elevation difference</code> and <code>Grade</code> (from the start to the end of the range). References measure both ends, for example <code>Ref: Ground.Start Z</code>.</li>
+<li>A range that goes beyond the end of an object is cut there. A range without a row, because it is outside or its object is missing, is named in the messages of the schedule.</li>
+<li>A corridor with several baselines has a row for the range on each of them; <code>Corridor line: Baseline</code> tells them apart.</li>
+<li>Objects of xrefs only get the ranges for <em>All objects</em>. In a template the objects are found by their names; objects without a name, such as polylines, have to be chosen again.</li>
+</ul>
+
 <h3 id="slopes">Slopes</h3>
-<p>Every slope field (slopes of entities, points and stations, grades, or any field whose <em>Dimension</em> is <em>Slope (rise / run)</em>) is shown in the slope notation chosen in the <em>Slopes</em> row of the Units tab (also per field on the Formatting tab). New schedules show percent with 2 decimals; existing schedules keep the plain ratio.</p>
+<p>Slope and <strong>grade</strong> stand side by side: everything that has one of them has the other too. It is the same value, each written the way the drawing settings say (Civil 3D: <em>Drawing Settings &gt; Ambient Settings</em>, for example <em>Grade</em> 2.50 % and <em>Slope</em> 40.00:1). The notation can be changed for the schedule in the <em>Slopes</em> row of the Units tab and per field on the Formatting tab; a property set or calculated value becomes a slope with the <em>Dimension</em> <em>Slope (rise / run)</em>. Schedules of earlier versions keep their notation.</p>
 <table>
 <tr><th>Choice</th><th>A 2.5 % slope shows as</th><th>Number in Excel</th></tr>
 <tr><td>Decimal ratio</td><td>0.025</td><td>number</td></tr>
@@ -708,7 +790,7 @@ pi() * Radius ^ 2</pre>
 <p>Decimals: the <em>Slopes</em> decimals of the Units tab (automatic = up to 3, trailing zeros removed) or the field's own format. Slopes are never added up in totals (Maximum / Minimum can be chosen). Filters on slope fields accept any notation (<code>2.5%</code>, <code>25&permil;</code>, <code>1:40</code>, <code>1.4&deg;</code> or a plain number in the shown unit), and so does typing into an editable slope cell (for example a property-set field declared as Slope); the drawing receives the ratio.</p>
 
 <h2 id="corridors">12c. Corridor regions and applied assemblies (Civil 3D)</h2>
-<p>Civil 3D adds five categories (group <em>Corridor</em>) to the object types of the Scope tab. Their rows belong to the corridor: Select and Highlight act on the corridor; <em>Zoom to</em> goes to the point of the row. Every other property of the corridor (Layer, Name, Description, property sets, key values ...) is shown on each of its rows. The rows are read only.</p>
+<p>Civil 3D adds five categories (group <em>Corridor</em>) to the object types of the Scope tab. Their rows belong to the corridor: Select and Highlight act on the corridor; <em>Zoom to</em> goes to the point of the row. Every other property of the corridor (Layer, Name, Description, property sets, key values ...) is shown on each of its rows and can be edited there. Of a region you can change the <strong>name</strong> (also with <em>Renumber</em>), the <strong>start and end station</strong> and the <strong>assembly</strong> (from a list), as in Corridor Properties. A station moved into the next region moves the end of that region too. The corridor is then out of date: rebuild it. The other values of the regions, assemblies and lines are read only.</p>
 <table>
 <tr><th>Category</th><th>One row per</th></tr>
 <tr><td>Corridor regions</td><td>region of every baseline</td></tr>
@@ -717,7 +799,7 @@ pi() * Radius ^ 2</pre>
 <tr><td>Corridor baselines</td><td>baseline: alignment, profile, stations, length, coordinates (fields <code>Corridor line: ...</code>)</td></tr>
 <tr><td>Corridor feature lines</td><td>feature line of a point code along a baseline, for example ETW; a line with gaps gives one row per piece</td></tr>
 </table>
-<p>Corridor baselines and corridor feature lines can have a <a href="#stations">step</a>: a row every 10 or 20 along them, with coordinates and elevation. Between two assemblies a corridor feature line runs straight, as Civil 3D draws it.</p>
+<p>Corridors (along their baselines), corridor baselines and corridor feature lines can have a <a href="#stations">step</a>, a row every 10 or 20 along them with coordinates and elevation, or <a href="#ranges">ranges</a>. Between two assemblies a corridor feature line runs straight, as Civil 3D draws it.</p>
 <table>
 <tr><th>Category</th><th>Properties</th></tr>
 <tr><td>Corridor regions (<code>Region: ...</code>)</td><td>Corridor, Baseline, Baseline type (alignment and profile / feature line), Name, Index, Count, Alignment, Profile, Feature line, Start / End station, Length, Start / End elevation (profile), Start / End X / Y / Z (on the baseline), Average grade, Assembly, Applied assembly count, First / Last applied station, the application frequencies (along tangents, curves, spirals, profile curves, target curves, at geometry points, high / low points, superelevation critical points ...), Additional and Overridden stations (counts), Offset baselines (count), Targets (all target parameters) and the names of the target surfaces / alignments / profiles / offsets / elevations, Targets not set, Needs processing, GUID (2024+), Baseline GUID (2025+)</td></tr>
@@ -732,6 +814,18 @@ pi() * Radius ^ 2</pre>
 <li>Elevations and Z come from the profile of the baseline; feature-line baselines and rows outside the profile have no Z (X / Y are still given).</li>
 </ul>
 
+<h2 id="civil">12d. More Civil 3D data</h2>
+<table>
+<tr><th>Fields</th><th>What they are</th></tr>
+<tr><td><code>Pipe elevation: Start / End ...</code>, <code>Pipe depth: Start / End ...</code></td><td>Pipes and pressure pipes: elevation, and depth below the reference surface, of both ends, each to the outer top (cover), inner top (crown), centerline, inner bottom (invert) and outer bottom. All can be edited: that end of the pipe moves, the other stays.</td></tr>
+<tr><td><code>Part data: ...</code></td><td>Pipes and structures: wall thickness, inner diameter, Manning coefficient, frame, material ... with the lists of the parts catalog.</td></tr>
+<tr><td><code>Grading: ...</code>, <code>Grading criteria: ...</code></td><td>Gradings: group, target surface, base line, projection distances, and the values of the Grading Editor (target, distance, projection, slope, interior corner overlap ...). The criteria values can be edited, the grading is regraded. The name of the criteria is shown only, and what has a closed lock in the Grading Editor is locked here too. <em>Grading Criteria</em> is also an object type: the criteria of all criteria sets of the drawing.</td></tr>
+<tr><td><code>Statistics: ...</code></td><td>Surfaces: number of points and triangles, elevations, 2D and 3D area, grades and volumes, as on the Statistics tab of Surface Properties. Read only.</td></tr>
+<tr><td><code>User-defined: Classification.Property</code></td><td>COGO points, and parcels from Civil 3D 2024: the properties of the <em>User-Defined Property Classifications</em> of the drawing. They can be edited; enumerations have a list and limits are checked.</td></tr>
+<tr><td><code>Data Shortcut: Is Reference</code>, <code>Data Shortcut: Source Drawing</code></td><td>Whether an object comes from a data shortcut, and from which file. Filter on <em>Is Reference</em> to keep or leave out references.</td></tr>
+</table>
+<p>Properties that depend on each other are checked as in the dialogs of Civil 3D: a value another setting decides about is locked, and its tooltip names that setting. Values Civil 3D silently does not take are reported.</p>
+
 <h2 id="key-schedules">13. Key schedules</h2>
 <p>A key schedule is a schedule whose rows are <strong>keys</strong>: you make the rows yourself, and every key is a named set of values. An object that is given a key gets all of its values at once. Example: the keys "Concrete" and "Steel" of the key "Pipe Style" set the layer, the colour and an attribute; choosing a key for a pipe sets all three.</p>
 <h3 id="key-new">Create a key schedule</h3>
@@ -744,10 +838,13 @@ pi() * Radius ^ 2</pre>
 </ol>
 <p>Key schedules are in the same list as all other schedules, with a key in front of the name. Duplicate, Rename, Delete, folders, export and tables work the same way.</p>
 <h3 id="key-apply">Give objects a key</h3>
-<ul>
-<li><strong>In a schedule of the objects:</strong> add the field <strong>Key: &lt;key name&gt;</strong> (Schedule Properties &gt; Fields) and choose the key of each object from the list in its cell. Several cells at once: see <a href="#edit-several">One value for several cells</a>. <strong>(none)</strong> takes the key away; the object keeps its values.</li>
-<li><strong>In the drawing:</strong> select one key row in the key schedule and click <strong>Assign to objects</strong>: the selected objects get the key, or you pick them. <strong>Remove from objects</strong> takes the key away, <strong>Select objects</strong> selects the objects of the selected keys.</li>
-</ul>
+<p>Objects get their keys in the schedules that list them, not in the key schedule:</p>
+<ol>
+<li>Open a schedule of the objects (or make one) and add the field <strong>Key: &lt;key name&gt;</strong> (Schedule Properties &gt; Fields).</li>
+<li>Choose the key of each object from the list in its cell. Several cells at once: see <a href="#edit-several">One value for several cells</a>.</li>
+<li><strong>(none)</strong> takes the key away; the object keeps its values.</li>
+</ol>
+<p>To find the objects that have a key, sort or filter that schedule by the key.</p>
 <h3 id="key-rules">What a key does</h3>
 <ul>
 <li>Changing a value in the key schedule changes every object that has the key, in one undo step.</li>
@@ -759,15 +856,16 @@ pi() * Radius ^ 2</pre>
 <li>Columns made with <em>Add parameter</em> can be shown in schedules of objects as <strong>&lt;key name&gt;: &lt;column&gt;</strong> (read only).</li>
 <li>Values changed outside the schedules, for example in the Properties palette of AutoCAD, are not prevented; the key writes its values again when it is assigned or changed.</li>
 </ul>
-<p>The key of an object is stored in the object (extended data), the key schedules are stored in the drawing and are part of templates. <em>Select in drawing</em> and <em>Zoom to</em> on a key row use the objects that have the key.</p>
+<p>The key of an object is stored in the object (extended data), the key schedules are stored in the drawing and are part of templates. The rows of a key schedule are keys, not objects, so they cannot be highlighted, selected or zoomed to in the drawing.</p>
 
 <h2 id="preview">14. Highlighting and selecting objects</h2>
 <ul>
 <li><strong>Click a row</strong> of the schedule: the objects of the row are highlighted in the drawing (several rows: <kbd>Ctrl</kbd> / <kbd>Shift</kbd> click).
-Up to 5 000 objects are highlighted at once. Objects of xrefs and of other layouts are not highlighted.</li>
+Up to 5 000 objects are highlighted at once. Objects of xrefs are not highlighted.</li>
 <li><strong>Double-click a row</strong>: the objects of the row are selected in the drawing (they become the current selection, as with <em>Select in drawing</em> in the right-click menu) and the view zooms to them. This also works on a cell you can edit: the first click opens the editor, the second closes it again unchanged.</li>
-<li><strong>Right-click</strong> one row or several selected rows: <em>Select in drawing</em> and <em>Zoom to</em> are at the top of the menu and act on all selected rows; <em>Highlight in drawing</em> is further down. A right click on a row that is not selected selects only that row.</li>
+<li><strong>Right-click</strong> one row or several selected rows: <em>Select in drawing</em> and <em>Zoom to</em> are at the top of the menu and act on all selected rows; <em>Highlight in drawing</em> is further down. If the objects lie on another layout, or in model space, that space is opened first. A right click on a row that is not selected selects only that row.</li>
 <li><strong>Settings</strong>: switch the highlighting of selected rows in the drawing on or off. <em>Highlight in drawing</em> in the menu works in any case. With <em>Zoom to the objects of the selected rows</em> (off by default) one click on a row, or the arrow keys, already moves the view to its objects.</li>
+<li><strong>Settings &gt; Text size</strong>: makes the table of a schedule and the list of schedules bigger or smaller; rows, headings and columns grow with the text. AutoCAD tables in the drawing have a text height of their own (<a href="#tables">Table settings</a>).</li>
 </ul>
 <p>The highlight is taken off when you select other rows, rebuild the schedule, switch the drawing or close Schedules. A <code>REGEN</code> or a command that redraws
 the drawing can remove it as well; select the row again.</p>
@@ -779,14 +877,15 @@ the drawing can remove it as well; select the row again.</p>
 <table>
 <tr><th>Option</th><th>Meaning</th></tr>
 <tr><td>Place in</td><td>Model space or a layout. The layout is opened for picking the point.</td></tr>
+<tr><td>Layer</td><td>The layer of the table. <em>Current (name)</em> is the current layer. Type a part of the name to search the layers of the drawing.</td></tr>
+<tr><td>Style and text: Table style</td><td>The AutoCAD table style; <em>Current (name)</em> is the current one. The table looks as this style says (fonts, heights, margins, borders, colours).</td></tr>
+<tr><td>Override</td><td>Tick it to give this one table other texts than its style: for title, headers and data the text style, font, height, <strong>B</strong>old, <em>I</em>talic, <u>U</u>nderline and alignment, and the <em>Cell margins</em> (horizontal and vertical). Empty boxes for heights and margins show in grey the size in use. When you type a height and no margin, the margin is as large as the text height. An alignment chosen for <em>Data</em> goes before the alignments of the fields.</td></tr>
+<tr><td>Save as new style... / Replace style...</td><td>With <em>Override</em> on: saves these settings as a new table style of the drawing, or writes them into the selected one after a question (every table that uses it changes). Colours and borders are those of the style you started from; underlining cannot be part of a table style and stays with the table.</td></tr>
 <tr><td>Scale in model space</td><td>See <a href="#table-scale">Text size on paper</a>.</td></tr>
-<tr><td>Title / Headers / Data</td><td>For each: text style, font, height, <strong>B</strong>old, <em>I</em>talic, <u>U</u>nderline. Empty = as the table style says. Data also covers group headers, footers and totals.</td></tr>
 <tr><td>Show (title, headers)</td><td>Shows or hides the title row and the column headers of this table only.</td></tr>
-<tr><td>Table style</td><td>The AutoCAD table style (fonts, borders, colours).</td></tr>
-<tr><td>Layer</td><td>The layer of the table. Type a part of the name to search the layers of the drawing.</td></tr>
-<tr><td>Rows per table</td><td>Longer schedules are split into several tables side by side; empty = one table.</td></tr>
-<tr><td>Repeat the title in every part / Repeat the column headers in every part</td><td>For split tables.</td></tr>
-<tr><td>Group headers / Group footers and grand total / Blank rows</td><td>Which kinds of rows go into the table.</td></tr>
+<tr><td>Sample</td><td>The first columns and rows of the schedule as the table will show them: fonts, text heights, alignments, margins, column widths and background colours. Lines and text colours are simplified.</td></tr>
+<tr><td>Columns</td><td>See <a href="#table-widths">Column widths</a>.</td></tr>
+<tr><td>Rows per table</td><td>Empty = one table with all rows, however many are added later; the number in grey is how many the schedule has now. Type a number to split a longer schedule into several tables side by side, with the title and the headers repeated in every part if you like.</td></tr>
 <tr><td>Update this table automatically when the drawing changes</td><td>Off = only <em>Refresh</em> updates this table.</td></tr>
 </table>
 <p>Click <strong>Insert</strong>, then pick the upper left corner in the drawing (<kbd>Esc</kbd> cancels). The window hides while you pick.</p>
@@ -803,8 +902,8 @@ For the other scale insert a second table with a fixed scale and freeze its laye
 <h3>Where the look comes from</h3>
 <ul>
 <li><strong>The AutoCAD table style (recommended).</strong> Schedules writes only the content, the cell style of every row (<code>_TITLE</code>, <code>_HEADER</code>, <code>_DATA</code>) and the column widths.
-Text height, colours, margins, alignment and borders come from the table style: change them in <code>TABLESTYLE</code>, then click <em>Refresh</em>. The text settings of the dialog replace those of the table style.
-Fields you aligned to the centre or right keep that alignment; colours from conditional formats stay.</li>
+Text height, colours, margins, alignment and borders come from the table style: change them in <code>TABLESTYLE</code>, then click <em>Refresh</em>. With <em>Override</em> on, the text, alignment and margin settings of the dialog replace those of the table style.
+Fields you aligned to the centre or right keep that alignment, unless the dialog has an alignment for <em>Data</em>; colours from conditional formats stay.</li>
 <li><strong>The schedule formatting.</strong> Text height, striped rows and field alignments of the schedule are written to the cells.</li>
 </ul>
 <h3>Spark cell styles</h3>
@@ -812,7 +911,7 @@ Fields you aligned to the centre or right keep that alignment; colours from cond
 the grand total and blank rows use them (otherwise the data cell style). Create them in <code>TABLESTYLE</code> (New cell style, exactly these names), or click
 <strong>Add Spark cell styles to this style</strong> in the table options. <strong>Create table style 'Spark Schedule'</strong> makes a complete style (title, shaded header, fine grid) with these cell styles.
 AutoCAD's programming interface cannot set colours, bold text or borders of a cell style it creates: finish them in <code>TABLESTYLE</code>.</p>
-<h3>Column widths</h3>
+<h3 id="table-widths">Column widths</h3>
 <ul>
 <li><strong>Fit to the longest cell</strong> (default): every column is as wide as its longest text, heading or value, in the chosen font and height.</li>
 <li><strong>Set manually</strong>: type a width per column, in the units of the text height; an empty width fits the longest cell.</li>
@@ -820,14 +919,13 @@ AutoCAD's programming interface cannot set colours, bold text or borders of a ce
 <h3>Update</h3>
 <p>The table keeps a link to its schedule, and the options it was made with are stored in the table. The same table object keeps its position, layer and table style; rows and columns are adjusted and parts are added or erased when the number of rows changes.</p>
 <ul>
-<li><strong>By itself</strong> (<em>Settings &gt; Update the schedule and its AutoCAD tables when the drawing changes</em>, on by default): about a second after a change, when no command is running, the tables that are out of date are updated; only the cells that changed are written.
-Switch it off there for all tables, or in the table settings for one table. Schedules with the scope <em>Selected objects</em> are not updated by themselves.
-The update is an undo step of its own: the first <kbd>U</kbd> may undo only the table update. If an update takes longer than 3 seconds, live updating pauses for that drawing and its tables are updated before saving and plotting instead.</li>
+<li><strong>By itself</strong> (<em>Settings &gt; Automatic update of schedules and tables</em>, on by default): a moment after a change (up to a second in large drawings), when no command is running, the tables you can see, or have selected, are updated; only the cells that changed are written. Tables out of sight follow when you pan or zoom to them, open their layout or select them, and always before saving and plotting. The <em>Tables</em> tab says which ones are waiting.
+Switch it off there for all tables, or in the table settings for one table. A change made in Schedules and the update of the tables are one undo step. After a change made with an AutoCAD command the update is a step of its own, <em>Update schedule tables</em>: the first <kbd>U</kbd> may undo only that. If an update takes longer than 3 seconds, live updating pauses for that drawing and its tables are updated before saving and plotting instead.</li>
 <li><strong>Refresh</strong> in the toolbar updates every schedule table of the drawing, key schedules included, with the settings stored in each table.</li>
 <li>When automatic updating is off, a bar above the grid tells you when tables of the selected schedule are out of date.</li>
-<li><strong>Table settings...</strong> (right-click a table in the <a href="#window-tables">Tables tab</a>) changes tables that are already in the drawing: pick the table by its name in <em>Table</em> (for example <em>Blocks - AutoCAD Table</em>), change its layer, text, scale, widths or style, and click <strong>Update table</strong>. With <strong>Update multiple tables...</strong> the same settings go to other schedule tables too: tick the ones you want in the next step, then <strong>Update</strong>. Column widths typed by hand are used for tables of the same schedule only.</li>
+<li><strong>Table settings...</strong> (right-click a table in the <a href="#window-tables">Tables tab</a>) changes tables that are already in the drawing: pick the table by its name in <em>Table</em> (for example <em>Blocks - AutoCAD Table</em>), change its layer, text, alignment, margins, scale, widths or style, and click <strong>Update table</strong>. With <strong>Update multiple tables...</strong> the same settings go to other schedule tables too: tick the ones you want in the next step, then <strong>Update</strong>. Column widths typed by hand are used for tables of the same schedule only.</li>
 <li><strong>Settings &gt; Update schedule tables automatically before saving and plotting</strong> (off by default) updates the out-of-date tables before <code>QSAVE</code>, <code>SAVE</code>, <code>SAVEAS</code>, <code>PLOT</code>, <code>PUBLISH</code> and <code>EXPORTPDF</code>.
-Both are active in sessions where Schedules was opened (the add-in loads on demand), only changes tables whose content changed, and never stops saving or plotting. On very large drawings it can make saving slower.</li>
+Automatic updating works in sessions where Schedules was opened (the add-in loads on demand), changes only tables whose content changed, and never stops saving or plotting. On very large drawings it can make saving slower.</li>
 </ul>
 <h3>Change the look of a table in AutoCAD</h3>
 <p>Change a schedule table like any AutoCAD table: drag column widths and row heights, or select cells and set their alignment in the <em>Table Cell</em> ribbon. An update keeps these changes:</p>
@@ -835,12 +933,13 @@ Both are active in sessions where Schedules was opened (the add-in loads on dema
 <li><strong>Column width</strong>: a column you made wider stays so; one you made narrower than its longest text is fitted again, unless the widths are <em>Set manually</em>.</li>
 <li><strong>Row height</strong>: rows you made higher stay so (all rows of that kind: data, headers, title ...).</li>
 <li><strong>Alignment</strong>: aligned most cells of a column? Then the whole column keeps that alignment, new rows too. Single cells keep theirs while the rows of the table stay the same. If you change the alignment of the field in the schedule later, the schedule wins.</li>
-<li><em>Table settings</em> decides about the sizes again; the alignments stay.</li>
+<li><em>Table settings</em> decides about the sizes again. The alignments stay, except where you change the <em>Alignment</em> in the dialog: then the dialog wins.</li>
 </ul>
-<p><strong>Texts belong to the schedule.</strong> The cells of the table are locked (the pointer shows a lock over them), because they only reflect the schedule; cells of a table made by an earlier version are locked at the next <em>Refresh</em>. To change a value of an object, edit it in the schedule.</p>
+<p><strong>Texts belong to the schedule.</strong> The cells of the table are locked (the pointer shows a lock over them), because they only reflect the schedule; cells of a table made by an earlier version are locked at the next <em>Refresh</em>. To change a value of an object, edit it in the schedule. To edit the table itself, use <strong>Disconnect from Schedule</strong> on the <a href="#window-tables">Tables tab</a>: it is an ordinary table from then on.</p>
 
 <h2 id="export">16. Excel and CSV export</h2>
-<p>The <strong>Export and import</strong> button opens the export window, then asks for the file name. This is also the case for a key schedule. What you choose is remembered.</p>
+<p>The <strong>Export and import</strong> button opens a window with two tabs. <strong>Export</strong> writes schedules to a file and does not change the drawing. <strong>Import</strong> reads a file into the drawing: <a href="#import-values">edited values</a> or <a href="#templates">schedules of another drawing</a>.</p>
+<p>On the <em>Export</em> tab choose what to export, click <strong>Export</strong> and give the file a name. This is the same for a key schedule. What you choose is remembered.</p>
 <table>
 <tr><th>Choice</th><th>Effect</th></tr>
 <tr><td>Format</td><td><strong>Excel (.xlsx)</strong>, <strong>Excel 97-2003 (.xls)</strong>, <strong>CSV (.csv)</strong> or <strong>tab separated text (.txt)</strong>, or <strong>Schedule settings (template)</strong> to use the schedules in other drawings (see <a href="#templates">Templates</a>). The export does not need Excel to be installed.</td></tr>
@@ -861,22 +960,23 @@ Both are active in sessions where Schedules was opened (the add-in loads on dema
 <ol>
 <li>Click <strong>Export and import</strong>, tick <strong>I will edit this file and import the changes back</strong>, and export.</li>
 <li>Change values in the file and save it. Rows can be sorted and columns moved; keep the headings as they are.</li>
-<li>Click <strong>Export and import</strong> again, then <strong>Import values...</strong>, and choose the file (or several).</li>
-<li>A window lists every changed value with the one in the drawing now. Untick what you do not want, then click <strong>Write</strong>. One <code>U</code> takes everything back.</li>
+<li>Click <strong>Export and import</strong> again, open the <strong>Import</strong> tab, click <strong>Import values...</strong> and choose the file (or several).</li>
+<li>A window lists every changed value with the one in the drawing now. Nothing is written yet. Values that cannot be written come first, with the reason. Untick what you do not want, then click <strong>Write</strong>. One <code>U</code> takes everything back.</li>
 </ol>
 <p><strong>What the tick does.</strong> The file remembers which object each row belongs to and which values were exported. Your headings stay as you named them. In Excel (<code>.xlsx</code>, <code>.xls</code>) this is in a hidden column. CSV and text files cannot hide anything: one more column, <code>SparkLink</code>, is added at the end; leave it as it is. The column headers are always written. Without the tick (default) the file has nothing extra, and cannot be imported.</p>
 <table>
 <tr><th>Status</th><th>Meaning</th></tr>
 <tr><td>Change</td><td>Changed in the file only. Ticked.</td></tr>
 <tr><td>Conflict</td><td>Changed in the file, and in the drawing since the export. Not ticked: tick it to use the value of the file.</td></tr>
-<tr><td>Check</td><td>Probably not what you meant: no number in a column of numbers, zeros that Excel dropped (<code>0010</code> became <code>10</code>), or a date Excel made of <code>1-2</code>. Not ticked.</td></tr>
-<tr><td>Not possible</td><td>Calculated and read-only values, xrefs, entities, points and stations, values given by a key, names of blocks. The note says why.</td></tr>
+<tr><td>Check</td><td>Probably not what you meant: no number in a column of numbers, zeros that Excel dropped (<code>0010</code> became <code>10</code>), or a date Excel made of <code>1-2</code>. Also when only some objects of a row can take the value, or two rows give one object different values. Not ticked.</td></tr>
+<tr><td>Not possible</td><td>Calculated and read-only values, xrefs, geometry values of entities, points and stations, values given by a key, one new name for a row of different blocks. Also every value the drawing does not accept: a layer, linetype or style it does not have, a name that is taken, an object on a locked layer. The note says why.</td></tr>
 </table>
 <ul>
 <li>Import into the same drawing. It may have been saved or renamed since; another drawing is refused.</li>
 <li>Rows you add to the file are ignored: an import changes objects, it does not make or erase any. Objects that are no longer in the schedule are named below the list.</li>
 <li>When the unit, the number format or the property of a column was changed after the export, the column is left out: export again.</li>
 <li>A row that stands for several objects writes to all of them. Fields <code>Layer: ...</code> and <code>Type: ...</code> change the layer or style itself; the note says so.</li>
+<li>Names can be changed too: alignments, surfaces, networks and other objects that have a name. When an object has several rows (stations, entities, points), changing the name in one of them is enough. A new name of a block renames the block definition, for all its references; the note says how many. A name that is taken already is refused.</li>
 <li>Values of manual columns are imported too. Key schedules cannot be imported back: change them in the window.</li>
 <li>CSV: Excel may turn texts such as <code>1-2</code> into dates and drop leading zeros. Use <code>.xlsx</code> when you want to edit.</li>
 </ul>
@@ -885,15 +985,16 @@ Both are active in sessions where Schedules was opened (the add-in loads on dema
 <p>A template is a file with one or more schedule definitions (fields, filters, sorting, formatting, units; no drawing data), with the extension <code>.sparkschedules.json</code>. Key schedules are part of it.</p>
 <ul>
 <li><strong>Export</strong>: click <strong>Export and import</strong> in the toolbar, choose which schedules and the format <em>Schedule settings (template)</em>. Or right-click the selected schedules (<kbd>Ctrl</kbd> / <kbd>Shift</kbd> for several) and choose <em>Export settings...</em>.</li>
-<li><strong>Import</strong>: <em>Import settings...</em> in the same window, or right-click a free place of the schedule list. Choose one or more template files. Imported schedules are added to the drawing; a name that already exists gets a number added. Files that cannot be read are reported in the notes and skipped. Older template files still import.</li>
+<li><strong>Import</strong>: <em>Import settings...</em> on the <em>Import</em> tab of the same window, or right-click a free place of the schedule list. Choose one or more template files. Imported schedules are added to the drawing; a name that already exists gets a number added. Files that cannot be read are reported in the notes and skipped. Older template files still import.</li>
 <li><strong>Into an existing schedule</strong>: right-click it and choose <em>Import settings into this schedule...</em>: the object types, fields, filters, sorting / grouping, totals, formatting and units of this schedule are replaced with those of a schedule of a template file (the one with the same name, else you choose); the schedule keeps its name. It is one change in the drawing (one undo step).</li>
 </ul>
 <p>Use templates to share standard schedules (door list, layer list, pipe list ...) between drawings and colleagues. A template can use property sets that exist only in some drawings; fields that do not exist there are reported.</p>
 <h3 id="settings-file">Settings file</h3>
-<p>The settings dialog (<strong>Settings</strong> at the bottom left) has <strong>Export settings...</strong> and <strong>Import settings...</strong>. The file (<code>.sparkschedulesettings</code>) holds your choices: palette or window, export options, table options and the other options of the dialog. It does not hold window sizes or folders of your computer. When you import, values that are not valid become the defaults, unknown entries (from a newer version) are ignored, and a summary tells what was imported. The settings are saved at once.</p>
+<p>The settings dialog (<strong>Settings</strong> at the bottom left) has <strong>Export settings...</strong> and <strong>Import settings...</strong>. The file (<code>.sparkschedulesettings</code>) holds your choices: palette or window, light or dark theme, export options, table options and the other options of the dialog. It does not hold window sizes or folders of your computer. When you import, values that are not valid become the defaults, unknown entries (from a newer version) are ignored, and a summary tells what was imported. The settings are saved at once.</p>
 
 <h2 id="psets">18. Civil 3D property sets</h2>
 <p>In Civil 3D and in the AutoCAD verticals that have property sets (such as AutoCAD Architecture and MEP), the property set values attached to objects appear in <em>Available fields</em> in the group <strong>Property sets</strong>, named <code>PSet: Set.Property</code> (for example <code>PSet: Pipes.Material</code>). You can use them as fields, in filters, sorting, formulas, conditional formatting and templates, and edit them if the property set definition allows it.</p>
+<p>Click a cell to edit it. Text, whole and decimal numbers take what you type; yes / no and properties with a list of values open their list. When the object does not have the set yet, typing a value attaches it. Automatic properties (such as <em>Volume</em> of <em>Corridor Shape Information</em>), formulas and properties that are read only in the definition of the set are locked. Property sets of styles are not listed.</p>
 <p>In plain AutoCAD there are no property sets, so the group does not appear and nothing else changes. No setting is needed; the support is detected automatically when you open the window.</p>
 
 <h2 id="shortcuts">19. Keyboard shortcuts and mouse</h2>
@@ -911,8 +1012,8 @@ Both are active in sessions where Schedules was opened (the add-in loads on dema
 <tr><td>Right-click selected rows</td><td><em>Select in drawing</em>, <em>Zoom to</em> (all selected rows)</td></tr>
 <tr><td>Double-click a schedule in the list</td><td>Open its Schedule Properties</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> in the grid</td><td>Copy the selected rows (tab separated)</td></tr>
-<tr><td><kbd>Ctrl</kbd> / <kbd>Shift</kbd> + click</td><td>Select several rows or schedules</td></tr>
-<tr><td>Right-click</td><td>Context menu (copy, sort, hide, highlight, select, zoom)</td></tr>
+<tr><td><kbd>Ctrl</kbd> / <kbd>Shift</kbd> + click</td><td>Select several rows or schedules; a click on a cell of the selected rows then edits all of them</td></tr>
+<tr><td>Right-click</td><td>Context menu (edit, sort, hide, remove column, highlight, select, zoom)</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Esc</kbd> in the schedule list</td><td>Search the list / clear the search</td></tr>
 <tr><td><kbd>Esc</kbd> in a dialog</td><td>Close the dialog like Cancel</td></tr>
 <tr><td><kbd>Enter</kbd> in a dialog</td><td>Default button (OK / Insert)</td></tr>
@@ -922,14 +1023,15 @@ Both are active in sessions where Schedules was opened (the add-in loads on dema
 <h2 id="troubleshooting">20. Troubleshooting</h2>
 <table>
 <tr><th>Problem</th><th>What to do</th></tr>
-<tr><td>The panel <em>Spark Schedules</em> is not on the Add-ins tab</td><td>Check that the folder <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> exists. Restart AutoCAD. Type <code>SPKSCHEDULES</code> to test the command. If the workspace has no Add-ins tab, the panel is on a tab of its own, <em>Spark Schedules</em>.</td></tr>
+<tr><td>The panel <em>Spark Live Schedules</em> is not on the Add-ins tab</td><td>Check that the folder <code>%AppData%\Autodesk\ApplicationPlugins\Spark.Schedule.bundle</code> exists. Restart AutoCAD. Type <code>SPKSCHEDULES</code> to test the command. (The installer of the store may use <code>%ProgramData%\Autodesk\ApplicationPlugins</code> instead.) If the workspace has no Add-ins tab, the panel is on a tab of its own, <em>Spark Live Schedules</em>.</td></tr>
 <tr><td>AutoCAD says the command is unknown</td><td>The bundle is not found or AutoCAD blocked it. Check <code>SECURELOAD</code> / <code>TRUSTEDPATHS</code>: the Autodesk ApplicationPlugins folders are trusted by default. Reinstall the app.</td></tr>
 <tr><td>"Open a drawing to see its schedules."</td><td>The window needs an active drawing.</td></tr>
 <tr><td>The schedule is empty</td><td>Check <em>Scope</em> (types ticked, scope, selection) and the <em>Filter</em> tab. The summary under the grid shows how many objects were read and how many passed the filter. Click <em>Refresh</em>.</td></tr>
 <tr><td>A column is empty</td><td>The property does not exist for those objects, or it has no value. Block attributes appear only for block references that have them.</td></tr>
-<tr><td>A cell cannot be edited</td><td>Hover over it for the reason (calculated, read only, xref, data shortcut, total, locked layer).</td></tr>
+<tr><td>A cell cannot be edited</td><td>Hover over it for the reason (calculated, read only, xref, data shortcut, total, locked layer, or another setting of the object that decides about it).</td></tr>
 <tr><td>The AutoCAD table is out of date</td><td>Click <em>Refresh</em>. Tables update by themselves only in a session in which Schedules was opened, and if automatic updating is on in the Settings and in the table settings.</td></tr>
-<tr><td>Refresh does not change a table</td><td>The tables must still exist in the drawing and must have been created by Spark Schedules. A schedule that was deleted can no longer update its tables.</td></tr>
+<tr><td>Blocks of an attached drawing, or the xref itself, are missing</td><td>Attached drawings are the type <em>External Reference</em>, not <em>Block Reference</em>. For the objects inside them tick <em>Include objects of xrefs</em> on the Scope tab.</td></tr>
+<tr><td>Refresh does not change a table</td><td>The tables must still exist in the drawing and must have been created by Spark Live Schedules. A schedule that was deleted can no longer update its tables.</td></tr>
 <tr><td>A text I typed into the AutoCAD table is gone</td><td>Tables are written from the schedule. Edit the value in the schedule (click the cell or press <kbd>F2</kbd>); it is written to the object and the table follows.</td></tr>
 <tr><td>The schedules are gone after reopening the drawing</td><td>They are stored in the drawing; save the drawing after creating them. A drawing saved by a program that drops unknown data may lose them.</td></tr>
 <tr><td>A formula is rejected</td><td>Read the message under the box. Use <code>[brackets]</code> around names with operators; use a dot for decimals and commas between arguments.</td></tr>
@@ -950,7 +1052,7 @@ Both are active in sessions where Schedules was opened (the add-in loads on dema
 <h4>Does it work in AutoCAD LT?</h4>
 <p>No. AutoCAD LT does not load .NET plug-ins.</p>
 <h4>Is it the same app for AutoCAD and Civil 3D?</h4>
-<p>Yes, one installer and one bundle serve AutoCAD and Civil 3D 2022 - 2027. In Civil 3D the property sets are added.</p>
+<p>Yes, one installer and one bundle serve AutoCAD and Civil 3D 2022 - 2027. In Civil 3D its objects, design data and property sets are added.</p>
 <h4>Do my colleagues need the app to open my drawing?</h4>
 <p>No. The drawing opens normally; the stored schedules are simply not shown without the app. Tables are ordinary AutoCAD tables.</p>
 <h4>Where are my schedules stored?</h4>
@@ -958,16 +1060,16 @@ Both are active in sessions where Schedules was opened (the add-in loads on dema
 <h4>Does it send data anywhere?</h4>
 <p>No drawing data is sent. To check the subscription, your Autodesk user id and the app's number are sent to <code>apps.autodesk.com</code>. Outside the App Store edition the optional <a href="#updates">automatic update</a> also asks <code>braileee.github.io</code> for the newest version; it can be switched off. See the <a href="PrivacyPolicy.html">Privacy Policy</a>.</p>
 <h4>Can it list objects inside blocks or xrefs?</h4>
-<p>Objects of xrefs can be included (read only). Use the type <code>BlockReference</code> to list blocks and their attributes.</p>
-<h4>Is Spark Schedules free?</h4>
-<p>No. It is a subscription app with a 30-day trial from the Autodesk App Store; without a subscription it is view only (see <a href="#subscription">Subscription</a> and the <a href="../eula.html">license agreement</a>).</p>
+<p>Objects of xrefs can be included (read only). Use the type <em>Block Reference</em> to list blocks and their attributes, and <em>External Reference</em> to list the attached drawings.</p>
+<h4>Is Spark Live Schedules free?</h4>
+<p>The first 7 days are free. After that it is a yearly subscription, with a 30-day trial from the Autodesk App Store; without a subscription it is view only (see <a href="#subscription">Subscription</a> and the <a href="../eula.html">license agreement</a>).</p>
 <h4>Does it conflict with Spark.BIM?</h4>
 <p>No. Command names, bundle folder and assembly names are different, so both can be installed together.</p>
 
 <h2 id="logs">22. Log files and settings</h2>
 <ul>
-<li>Log files: <code>%LocalAppData%\Spark\Logs</code> (prefix <em>Schedules</em>). They contain technical messages and errors only (no drawing contents), kept on your computer.</li>
-<li>Settings: <code>%LocalAppData%\Spark\Schedules\settings.json</code> (palette or window, window size, last export and template folders, schedule list view, export and table options). You can export and import it from the settings dialog (<a href="#settings-file">Settings file</a>).</li>
+<li>Log files: <code>%LocalAppData%\Spark\Logs</code> (prefix <em>Schedules</em>). One file per session, deleted after 30 days. They say which windows were opened, which buttons and lists were used, how long things took, what failed, and when the program did not respond. They do not contain what you type or the contents of the drawing; an error message may name the object it is about. They stay on your computer.</li>
+<li>Settings: <code>%LocalAppData%\Spark\Schedules\settings.json</code> (palette or window, theme, window size, text sizes, last export and template folders, schedule list view, export and table options). You can export and import it from the settings dialog (<a href="#settings-file">Settings file</a>).</li>
 <li>Update settings and state: <code>%LocalAppData%\Spark\Schedules\update.json</code>; downloaded installer: <code>%LocalAppData%\Spark\Schedules\Updates</code> (see <a href="#updates">Automatic updates</a>).</li>
 <li>Subscription state: <code>%LocalAppData%\Spark\Schedules\license.dat</code> (protected; no Autodesk user id in clear text) and the date of the first start in the registry under <code>HKEY_CURRENT_USER\Software\Spark\Schedules</code>.</li>
 <li>Delete these folders at any time; they are created again when needed. Without <code>license.dat</code> the subscription is checked again at the next start.</li>
@@ -1002,16 +1104,16 @@ Online: <a href="https://braileee.github.io/Spark.Schedule.Pages/">product page<
 <p>When you write, please include the app version (1.0.0), the product and year (for example Civil 3D 2026), what you did and the latest log file.</p>
 
 <h2 id="privacy">25. Privacy</h2>
-<p>Spark Schedules never sends drawing data. It sends your Autodesk user id and the app's number to <code>apps.autodesk.com</code> to check the <a href="#subscription">subscription</a>; outside the App Store edition it can also update itself (<a href="#updates">Automatic updates</a>). Read the <a href="PrivacyPolicy.html">Privacy Policy</a> and the <a href="../eula.html">license agreement</a>.</p>
+<p>Spark Live Schedules never sends drawing data. It sends your Autodesk user id and the app's number to <code>apps.autodesk.com</code> to check the <a href="#subscription">subscription</a>; outside the App Store edition it can also update itself (<a href="#updates">Automatic updates</a>). Read the <a href="PrivacyPolicy.html">Privacy Policy</a> and the <a href="../eula.html">license agreement</a>.</p>
 
 <h2 id="history">26. Version history</h2>
 <table>
 <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
-<tr><td>1.0.0</td><td>2026-12-17</td><td>Initial release: schedules for AutoCAD and Civil 3D 2022 - 2027 with property, calculated, percentage, combined and count fields; filters; sorting, grouping and totals; formatting and conditional colours; writing edited values back; AutoCAD tables (insert, update, apply edits); Excel/CSV export; templates; Civil 3D property sets; Autodesk autoloader bundle with ribbon panel on the Add-ins tab; per-user installer (no administrator rights); subscription with a 30-day trial, view only without it.</td></tr>
+<tr><td>1.0.0</td><td>2026-12</td><td>First release: live schedules for AutoCAD and Civil 3D 2022 - 2027 with property, calculated, percentage, combined, count and manual columns; filters, sorting, grouping and totals; units, slopes and conditional colours; editing in the schedule, renumbering, key schedules; AutoCAD tables that follow the drawing; export to Excel and CSV and import of edited values; templates; Civil 3D property sets, points and entities, corridors, pipes, gradings, surfaces and references. Yearly subscription with a 30-day trial, view only without it.</td></tr>
 </table>
 
 </main>
 </div>
-<footer>Spark Schedules 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski &middot; <a href="../eula.html">License agreement</a> &middot; <a href="PrivacyPolicy.html">Privacy Policy</a> &middot; <a href="../">Home</a> &middot; <a href="../#support">Support</a></footer>
+<footer>Spark Live Schedules 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski &middot; <a href="../eula.html">License agreement</a> &middot; <a href="PrivacyPolicy.html">Privacy Policy</a> &middot; <a href="../">Home</a> &middot; <a href="../#support">Support</a></footer>
 </body>
 </html>

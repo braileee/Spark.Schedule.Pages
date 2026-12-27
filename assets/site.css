@@ -1,4 +1,4 @@
-/* Spark Schedules site - one stylesheet for every page. No external resources. */
+/* Spark Live Schedules site - one stylesheet for every page. No external resources. */
 :root {
   --accent: #1f6feb; --accent-strong: #143a7b; --accent-soft: #e8f0fe;
   --text: #1f2933; --muted: #5f6c7b; --border: #d6dde6; --code: #f3f5f8; --bg: #ffffff; --bg-alt: #f6f8fb;
@@ -47,10 +47,9 @@ h3 { font-size: 19px; margin: 0 0 6px; }
 .card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.shot { border: 2px dashed var(--border); border-radius: 10px; aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px; color: var(--muted); background: var(--bg); }
-.shot strong { color: var(--text); }
-.shot figcaption { font-size: 14px; }
-figure.shot { margin: 0; }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; border: 1px solid var(--border); border-radius: 10px; }
+.shot figcaption { font-size: 14px; color: var(--muted); padding-top: 6px; }
 table { border-collapse: collapse; width: 100%; font-size: 15px; }
 th, td { border: 1px solid var(--border); padding: 7px 11px; text-align: left; vertical-align: top; }
 th { background: var(--accent-soft); }
@@ -58,6 +57,8 @@ th { background: var(--accent-soft); }
 .note { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 8px 14px; border-radius: 0 6px 6px 0; }
 
 main.page { max-width: 860px; margin: 0 auto; padding: 24px 20px 56px; }
+main.page .button { background: #1f6feb; color: #fff; }
+main.page .button:hover { background: #143a7b; }
 main.page h1 { font-size: 32px; margin: 12px 0 4px; }
 main.page h2 { font-size: 22px; margin: 32px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--accent-soft); }
 pre.eula { white-space: pre-wrap; word-wrap: break-word; font: 14px/1.6 ui-monospace, Consolas, monospace; background: var(--code); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
