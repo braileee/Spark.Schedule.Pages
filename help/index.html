@@ -241,7 +241,7 @@ footer a{margin:0 4px}
 <h3 id="palette">Palette or window</h3>
 <p>By default Spark Live Schedules opens as a <strong>dockable palette</strong> like Properties or Tool Palettes: dock it to the left, right, top or bottom of AutoCAD, float it or auto-hide it. AutoCAD remembers where you put it. If you prefer a normal window, click the <strong>Settings</strong> button at the bottom left, choose <em>A separate window</em> and click <strong>OK</strong>. Schedules says that it is switching, opens in the other form with the same schedule, and the status line confirms it. The command <code>SPKSCHEDULES</code> shows the palette (or window) that is already open instead of opening a second one. Closing the palette only hides it; while it is hidden it does not follow the drawing and refreshes when you show it again.</p>
 <p>The interface has a Material Design look (rounded buttons, outlined fields, switches for on / off settings, thin scroll bars) in light and dark. It follows the colour theme of AutoCAD until you choose the other one with the <strong>moon</strong> / <strong>sun</strong> icon at the bottom left (see <a href="#window-footer">Status bar and footer</a>).</p>
-<p>Everything described below is the same in both. <kbd>F1</kbd> opens this help from the palette, the window and every dialog. Dialogs opened from the palette are AutoCAD modal dialogs; while one is open the drawing window waits.</p>
+<p>Everything described below is the same in both. <kbd>F1</kbd> opens this help from the palette, the window and every dialog; for the palette and the window it is enough that the mouse is over them. Dialogs opened from the palette are AutoCAD modal dialogs; while one is open the drawing window waits.</p>
 <p>The palette or window is modeless: it can stay open while you draw. Its size and the width of the schedule list are remembered. When you switch to another drawing the window shows the schedules of that drawing.</p>
 
 <h3 id="window-browser">Schedule list (left)</h3>
@@ -1035,7 +1035,7 @@ Automatic updating works in sessions where Schedules was opened (the add-in load
 <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Esc</kbd> in the schedule list</td><td>Search the list / clear the search</td></tr>
 <tr><td><kbd>Esc</kbd> in a dialog</td><td>Close the dialog like Cancel</td></tr>
 <tr><td><kbd>Enter</kbd> in a dialog</td><td>Default button (OK / Insert)</td></tr>
-<tr><td><kbd>F1</kbd></td><td>Opens this help online (<a href="https://braileee.github.io/Spark.Schedule.Pages/help/">braileee.github.io/Spark.Schedule.Pages/help</a>) in the Schedules palette, the Schedules window and in every dialog, and while the command <code>SPKSCHEDULES</code> is active. Without a browser the copy installed with the app opens. The <em>Help</em> button (?) at the bottom left of the Schedules window does the same.</td></tr>
+<tr><td><kbd>F1</kbd></td><td>Opens this help online (<a href="https://braileee.github.io/Spark.Schedule.Pages/help/">braileee.github.io/Spark.Schedule.Pages/help</a>) in the Schedules palette, the Schedules window (the mouse over it is enough, you do not have to click first) and in every dialog, and while the command <code>SPKSCHEDULES</code> is active. Without a browser the copy installed with the app opens. The <em>Help</em> button (?) at the bottom left of the Schedules window does the same.</td></tr>
 </table>
 
 <h2 id="troubleshooting">20. Troubleshooting</h2>
